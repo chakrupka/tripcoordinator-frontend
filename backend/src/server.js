@@ -2,6 +2,8 @@ import express from 'express';
 import cors from 'cors';
 import path from 'path';
 import morgan from 'morgan';
+import mongoose from 'mongoose';
+import router from './router';
 
 const app = express();
 
@@ -16,9 +18,14 @@ app.use(express.json());
 app.get('/', (req, res) => {
   res.send('Success');
 });
+app.use('/api', router);
 
 const startServer = async () => {
   try {
+    const mongoURI =
+      process.env.MONGODB_URI || 'mongodb://localhost/tripcoordinator';
+    await mongoose.connect(mongoURI);
+    console.log(`Mongoose connected to: ${mongoURI}`);
     const port = process.env.PORT || 9090;
     app.listen(port);
 

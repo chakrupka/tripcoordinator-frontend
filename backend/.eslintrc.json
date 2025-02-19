@@ -8,17 +8,12 @@
   },
   "rules": {
     "strict": 0,
-    "quotes": [
-      2,
-      "single"
-    ],
+    "quotes": [2, "single"],
     "no-else-return": 0,
     "new-cap": [
       "error",
       {
-        "capIsNewExceptions": [
-          "Router"
-        ]
+        "capIsNewExceptions": ["Router"]
       }
     ],
     "no-console": 0,
@@ -37,21 +32,11 @@
       }
     ],
     "no-underscore-dangle": 0,
-    "arrow-body-style": [
-      "error",
-      "always"
-    ],
+    "arrow-body-style": ["error", "always"],
     "no-shadow": [
       "error",
       {
-        "allow": [
-          "done",
-          "res",
-          "cb",
-          "err",
-          "resolve",
-          "reject"
-        ]
+        "allow": ["done", "res", "cb", "err", "resolve", "reject"]
       }
     ],
     "no-use-before-define": [
@@ -61,9 +46,8 @@
       }
     ],
     "max-len": 0,
-    "no-param-reassign": 0
+    "no-param-reassign": 0,
+    "operator-linebreak": 0
   },
-  "plugins": [
-    "import"
-  ]
+  "plugins": ["import"]
 }
