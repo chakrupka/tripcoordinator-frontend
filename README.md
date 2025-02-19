@@ -13,7 +13,7 @@ TODO: descriptions of code organization and tools and libraries used
 
 ### Installation
 
-1. `cd frontend && npm install`
+1. `npm install`
 2. `npm run dev`
 
 ### Formatting
