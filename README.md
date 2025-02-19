@@ -19,7 +19,10 @@ TODO: descriptions of code organization and tools and libraries used
 ### Formatting
 
 For consistent styling across team members, I recommend everyone install the Prettier Code Formatter ([extension in VSCode](https://marketplace.visualstudio.com/items?itemName=esbenp.prettier-vscode))  
-I also recommend adding the following rules to your VSCode settings.json file (same steps as above) if they aren't already:
+I also recommend adding the following rules to your VSCode settings.json file if they aren't already. You can access your settings.json file with the following shortcut:
+1. CMD+Shift+P to open command palette
+2. Search "user settings"
+3. Select "Preferences: Open User Settings (JSON)"
 
 ```json
 "[javascript]": {
@@ -43,6 +46,7 @@ I also recommend adding the following rules to your VSCode settings.json file (s
 "prettier.trailingComma": "all",
 "prettier.singleQuote": true,
 ```
+
 
 ## Deployment
 
