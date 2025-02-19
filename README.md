@@ -15,7 +15,7 @@ TODO:  descriptions of code organization and tools and libraries used
 2. `npm run dev`
 
 ### Backend
-1. `cd backened && npm install`
+1. `cd backend && npm install`
 2. `npm run start`
 
 **Note:** If you are using VSCode you may get an eslint error in backend/server.js relating to a babel config file. If you do, do the following:
