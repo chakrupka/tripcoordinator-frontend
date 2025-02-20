@@ -99,11 +99,13 @@ nav {
       transform: scale(2) rotate(20deg);
     }
 
-    .tagline {
-      @include fontQuestrial($black, normal);
-      font-size: 50px;
-      text-align: left;
-      cursor: default;
+    .tagline-wrapper {
+      div {
+        @include fontQuestrial($black, normal);
+        font-size: 50px;
+        text-align: left;
+        cursor: default;
+      }
     }
 
     .button-wrapper {
@@ -112,7 +114,7 @@ nav {
       justify-content: end;
       margin-top: 50px;
 
-      .create-button {
+      button {
         background-color: $blue;
         padding: 10px 40px;
         border: none;
@@ -123,9 +125,8 @@ nav {
         transition: all 0.2s ease;
       }
 
-      .create-button:hover {
+      button:hover {
         background-color: $blue-light;
-        transform: scale(1.05);
       }
     }
   }
