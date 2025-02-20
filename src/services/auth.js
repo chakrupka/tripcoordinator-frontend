@@ -6,76 +6,47 @@ import {
   signOut,
   updateProfile,
 } from 'firebase/auth';
-import app from '../configs/firebase_config';
-import useStore from '../store';
+import { initializeApp } from 'firebase/app';
 
+const firebaseConfig = {
+  apiKey: 'AIzaSyAfdjonzjPNHeACInT0Y4ftVHJ3JLQLWrk',
+  authDomain: 'tripcoordinator-ddba3.firebaseapp.com',
+  projectId: 'tripcoordinator-ddba3',
+  storageBucket: 'tripcoordinator-ddba3.firebasestorage.app',
+  messagingSenderId: '497258050108',
+  appId: '1:497258050108:web:378ceaf4b3890088fc4939',
+};
+
+const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
-const { newError } = useStore(({ errorSlice }) => errorSlice);
 
-const newUser = async (email, password) => {
-  try {
-    const createdUser = await createUserWithEmailAndPassword(
-      auth,
-      email,
-      password,
-    );
-    return createdUser.user;
-  } catch (err) {
-    newError(err);
-    return null;
-  }
+const createUser = (email, password) => {
+  return createUserWithEmailAndPassword(auth, email, password);
 };
 
-const setDisplayName = async (displayName) => {
-  try {
-    await updateProfile(auth.currentUser, {
-      displayName,
-    });
-    return auth.currentUser;
-  } catch (err) {
-    newError(err);
-    return null;
-  }
+const updateDisplayName = (displayName) => {
+  return updateProfile(auth.currentUser, { displayName });
 };
 
-const signIn = async (email, password) => {
-  try {
-    const signedInUser = await signInWithEmailAndPassword(
-      auth,
-      email,
-      password,
-    );
-    return signedInUser.user;
-  } catch (err) {
-    newError(err);
-    return null;
-  }
+const signInUser = (email, password) => {
+  return signInWithEmailAndPassword(auth, email, password);
 };
 
-const signOutUser = async () => {
-  try {
-    await signOut(auth);
-    return true;
-  } catch (err) {
-    newError(err);
-    return false;
-  }
+const signOutUser = () => {
+  return signOut(auth);
 };
 
-const subscribeToUser = (callback) => {
-  return onAuthStateChanged(auth, callback);
-};
+const subscribeToUser = (callback) => onAuthStateChanged(auth, callback);
 
 const getUser = () => {
-  const user = auth.currentUser;
-  return user || null;
+  return auth.currentUser;
 };
 
 export default {
-  newUser,
-  signIn,
+  createUser,
+  updateDisplayName,
+  signInUser,
   signOutUser,
   subscribeToUser,
   getUser,
-  setDisplayName,
 };
