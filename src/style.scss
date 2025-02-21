@@ -8,6 +8,7 @@ $blue-light: #75c2f6;
 $orange: #ffa953;
 $gold: #f4d160;
 $gold-light: #fbeead;
+$soft-blue: #E5F5FF;
 
 @mixin fontQuestrial($color, $weight) {
   font-family: 'Questrial', serif;
@@ -214,5 +215,51 @@ nav {
         }
       }
     }
+  }
+}
+
+.left-nav {
+  position: fixed;
+  left: 0;
+  top: 60px;
+  height: 100vh;
+  width: 150px;
+  background-color: $soft-blue;
+  padding: 20px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+
+  .nav-main {
+    margin-top: 5vh; // Adjust this percentage to position items vertically as desired
+  }
+
+  .nav-item {
+    text-align: center;
+    margin-bottom: 20px;
+
+    .nav-logo {
+      width: 50px; // Adjust as needed
+      height: auto;
+      margin-bottom: 5px;
+      cursor: pointer;
+    }
+
+    .nav-text {
+      display: block;
+      color: #333333;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: bold;
+    }
+  }
+
+  .nav-item.leave {
+    margin-top: auto; // Keeps the "Leave Group" item at the bottom
+  }
+
+  button {
+    cursor: pointer;
   }
 }
