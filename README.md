@@ -1,7 +1,6 @@
-# Project Name
+Trip Coordinator
 
-![Team Photo](Insert a Team Photo URL here)
-[_how?_](https://help.github.com/articles/about-readmes/#relative-links-and-image-paths-in-readme-files)
+![Team Photo](https://github.com/user-attachments/assets/1bc7dd95-9a44-4531-a615-6a86f4e7dac8)
 
 TODO: short project description, some sample screenshots or mockups
 
@@ -15,6 +14,11 @@ TODO: descriptions of code organization and tools and libraries used
 
 1. `npm install`
 2. `npm run dev`
+
+### Image Upload
+Two options:
+* Use the provided script by running the command `cd scripts && bash image_uploader.sh && cd ..` from the root directory
+* Upload from [the dedicated site](https://tripcoordinator-upload.onrender.com/)
 
 ### Formatting
 
@@ -54,6 +58,6 @@ TODO: how to deploy the project
 
 ## Authors
 
-TODO: list of authors
+Andrew Ellis, Cha Krupka, Jake Olsen, Josh Wolfson
 
 ## Acknowledgments
