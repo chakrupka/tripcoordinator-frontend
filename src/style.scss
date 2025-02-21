@@ -1,9 +1,133 @@
-body,
-html {
-  font-family: Roboto, sans-serif;
-  height: 100%;
+$black: #000000;
+$black-soft: #333333;
+$white: #ffffff;
+$white-soft: #f4f4f4;
+$blue: #0077b6;
+$blue-dark: #1d5d9b;
+$blue-light: #75c2f6;
+$orange: #ffa953;
+$gold: #f4d160;
+$gold-light: #fbeead;
+
+@mixin fontQuestrial($color, $weight) {
+  font-family: 'Questrial', serif;
+  color: $color;
+  font-weight: $weight;
+  font-style: normal;
 }
 
-.active {
-  color: pink;
+@mixin fontNunito($color, $weight) {
+  font-family: 'Nunito', serif;
+  font-optical-sizing: auto;
+  color: $color;
+  font-weight: $weight;
+  font-style: normal;
+}
+
+%flexRowCentered {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+%flexColCentered {
+  @extend %flexRowCentered;
+  flex-direction: column;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body,
+html {
+  height: 100%;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  background-color: $white;
+}
+
+#main {
+  height: 100%;
+  width: 100%;
+}
+
+nav {
+  height: 60px;
+  width: 100%;
+  background-color: $blue-dark;
+  display: flex;
+  padding: 0 40px;
+  align-items: center;
+  justify-content: space-between;
+  position: relative;
+  z-index: 100;
+
+  a {
+    @include fontNunito($white, 600);
+    text-decoration: none;
+    font-size: 20px;
+    cursor: pointer;
+  }
+}
+
+.landing-page {
+  height: calc(100% - 60px);
+  width: 100%;
+
+  .home-screen {
+    height: 100%;
+    width: 100%;
+    @extend %flexColCentered;
+    padding-bottom: 150px;
+    position: relative;
+    overflow: hidden;
+
+    * {
+      position: relative;
+      z-index: 2;
+    }
+
+    img {
+      position: absolute;
+      height: 661px;
+      top: 15%;
+      left: 48%;
+      object-fit: contain;
+      z-index: 1;
+      transform: scale(2) rotate(20deg);
+    }
+
+    .tagline-wrapper {
+      div {
+        @include fontQuestrial($black, normal);
+        font-size: 50px;
+        text-align: left;
+        cursor: default;
+      }
+    }
+
+    .button-wrapper {
+      width: 650px;
+      display: flex;
+      justify-content: end;
+      margin-top: 50px;
+
+      button {
+        background-color: $blue;
+        padding: 10px 40px;
+        border: none;
+        @include fontNunito($white, normal);
+        font-size: 25px;
+        border-radius: 5px;
+        cursor: pointer;
+        transition: all 0.2s ease;
+      }
+
+      button:hover {
+        background-color: $blue-light;
+      }
+    }
+  }
 }

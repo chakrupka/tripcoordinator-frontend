@@ -1,14 +1,43 @@
 import React from 'react';
-import { NavLink } from 'react-router';
+import { Link, useNavigate } from 'react-router';
+import useStore from '../store';
 
 const Nav = () => {
+  const { user, signOut } = useStore(({ userSlice }) => userSlice);
+  const navigate = useNavigate();
+
+  const handleLogOut = async () => {
+    await signOut();
+    if (!user) {
+      navigate('/');
+    }
+  };
+
+  const renderOptions = () => {
+    if (!user) {
+      return (
+        <Link
+          style={user === undefined ? { visibility: 'hidden' } : {}}
+          to="/login"
+        >
+          Sign In
+        </Link>
+      );
+    }
+    return (
+      <div>
+        <Link to="/trips">My Trips</Link>
+        <button type="button" onClick={handleLogOut}>
+          Sign Out
+        </button>
+      </div>
+    );
+  };
+
   return (
     <nav>
-      <ul>
-        <li>
-          <NavLink to="/">Home</NavLink>
-        </li>
-      </ul>
+      <Link to="/">Trip Coordinator</Link>
+      {renderOptions()}
     </nav>
   );
 };

@@ -1,0 +1,39 @@
+import React from 'react';
+import { useNavigate } from 'react-router';
+import useStore from '../store';
+
+const LandingPage = () => {
+  const { user } = useStore(({ userSlice }) => userSlice);
+  const navigate = useNavigate();
+
+  const handleStartJourney = () => {
+    if (user) {
+      navigate('trips');
+    } else {
+      navigate('/login');
+    }
+  };
+
+  return (
+    <div className="landing-page">
+      <div className="home-screen">
+        <img
+          src="https://tripcoordinator.s3.us-east-1.amazonaws.com/landingpage-background.png"
+          alt="background"
+        />
+        <div className="tagline-wrapper">
+          <div>From Scattered to There.</div>
+          <div>Seamless Trip Planning</div>
+          <div>for Friends.</div>
+        </div>
+        <div className="button-wrapper">
+          <button type="button" onClick={handleStartJourney}>
+            Create a Trip
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default LandingPage;
