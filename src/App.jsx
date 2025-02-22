@@ -7,6 +7,7 @@ import Fallback from './components/Fallback';
 import Trips from './components/Trips';
 import LandingPage from './components/LandingPage';
 import Login from './components/Login';
+// import SideNav from './components/SideNav';
 
 const App = () => {
   const { setUser } = useStore(({ userSlice }) => userSlice);
@@ -18,6 +19,7 @@ const App = () => {
   return (
     <BrowserRouter>
       <Nav />
+      {/* <SideNav /> */}
       <Routes>
         <Route path="/" element={<LandingPage />} />
         <Route path="/trips" element={<Trips />} />
