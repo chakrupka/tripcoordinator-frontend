@@ -17,6 +17,7 @@ const Nav = () => {
     if (!user) {
       return (
         <Link
+          className="navButton"
           style={user === undefined ? { visibility: 'hidden' } : {}}
           to="/login"
         >
@@ -36,7 +37,7 @@ const Nav = () => {
 
   return (
     <nav>
-      <Link to="/">Trip Coordinator</Link>
+      <Link className="navButton" to="/">Trip Coordinator</Link>
       {renderOptions()}
     </nav>
   );

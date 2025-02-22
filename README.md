@@ -3,6 +3,7 @@ Trip Coordinator
 ![Team Photo](https://github.com/user-attachments/assets/1bc7dd95-9a44-4531-a615-6a86f4e7dac8)
 
 TODO: short project description, some sample screenshots or mockups
+The Trip Coordiator app is designed to help you get your trip off the ground. Our app easily allows you to input your trip window and see when your trip companions are available. From there, it immediately provides you with a base cost of travel, allowing you to judge the feasability of the trip and sell it to your friends.
 
 ## Architecture
 
@@ -58,6 +59,6 @@ TODO: how to deploy the project
 
 ## Authors
 
-Andrew Ellis, Cha Krupka, Jake Olsen, Josh Wolfson
+Andrew Ellis, Cha Krupka, Jake Olson, Josh Wolfson
 
 ## Acknowledgments
