@@ -132,6 +132,15 @@ nav {
   }
 }
 
+.navButton:hover {
+  color:rgb(156, 156, 156);
+  transition: color 0.2s ease;
+}
+
+.navButton {
+  transition: color 0.2s ease;
+}
+
 .login-page {
   display: flex;
   align-items: center;
