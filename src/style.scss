@@ -2,13 +2,16 @@ $black: #000000;
 $black-soft: #333333;
 $white: #ffffff;
 $white-soft: #f4f4f4;
+$white-grey: #c2c2c2;
 $blue: #0077b6;
 $blue-dark: #1d5d9b;
 $blue-light: #75c2f6;
 $orange: #ffa953;
 $gold: #f4d160;
 $gold-light: #fbeead;
-$soft-blue: #E5F5FF;
+$blue-soft: #e5f5ff;
+
+$shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
 
 @mixin fontQuestrial($color, $weight) {
   font-family: 'Questrial', serif;
@@ -59,29 +62,54 @@ nav {
   width: 100%;
   background-color: $blue-dark;
   display: flex;
-  padding: 0 40px;
+  padding: 0 2.5rem;
   align-items: center;
   justify-content: space-between;
-  position: relative;
+  position: absolute;
   z-index: 100;
 
-  a {
+  div {
+    @extend %flexRowCentered;
+    gap: 2.5rem;
+
+    button {
+      color: $white-grey;
+      transition: all 0.2s ease;
+
+      &:hover {
+        opacity: 0.5;
+      }
+    }
+  }
+
+  button {
+    all: unset;
+  }
+
+  a,
+  button {
     @include fontNunito($white, 600);
     text-decoration: none;
-    font-size: 20px;
+    font-size: 1.25rem;
     cursor: pointer;
+    transition: color 0.2s ease;
+
+    &:hover {
+      color: $white-grey;
+    }
   }
 }
 
 .landing-page {
-  height: calc(100% - 60px);
+  height: 100%;
   width: 100%;
+  padding-top: 3.75rem;
 
   .home-screen {
     height: 100%;
     width: 100%;
     @extend %flexColCentered;
-    padding-bottom: 150px;
+    padding-bottom: 9.37rem;
     position: relative;
     overflow: hidden;
 
@@ -90,94 +118,97 @@ nav {
       z-index: 2;
     }
 
-    img {
+    .background-img-wrapper {
       position: absolute;
-      height: 661px;
-      top: 15%;
-      left: 48%;
-      object-fit: contain;
-      z-index: 1;
-      transform: scale(2) rotate(20deg);
+      @extend %flexRowCentered;
+      height: 100%;
+      top: 0;
+
+      img {
+        height: 1323px;
+        margin: 5% 0 0 45%;
+        object-fit: contain;
+        z-index: 1;
+        transform: rotate(20deg);
+      }
     }
 
     .tagline-wrapper {
       div {
         @include fontQuestrial($black, normal);
-        font-size: 50px;
+        font-size: 3.15rem;
         text-align: left;
         cursor: default;
       }
     }
 
     .button-wrapper {
-      width: 650px;
+      width: 40rem;
       display: flex;
       justify-content: end;
-      margin-top: 50px;
+      margin-top: 3.15rem;
 
       button {
         background-color: $blue;
-        padding: 10px 40px;
+        padding: 0.63rem 2.5rem;
         border: none;
         @include fontNunito($white, normal);
-        font-size: 25px;
+        font-size: 1.56rem;
         border-radius: 5px;
         cursor: pointer;
+        box-shadow: $shadow;
         transition: all 0.2s ease;
-      }
 
-      button:hover {
-        background-color: $blue-light;
+        &:hover {
+          background: $blue-dark;
+        }
       }
     }
   }
 }
 
-.navButton:hover {
-  color:rgb(156, 156, 156);
-  transition: color 0.2s ease;
-}
-
-.navButton {
-  transition: color 0.2s ease;
-}
-
 .login-page {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  height: 100vh;
+  @extend %flexRowCentered;
+  height: 100%;
+  width: 100%;
   background-image: url('https://tripcoordinator.s3.us-east-1.amazonaws.com/landingpage-background.png');
   background-size: cover;
   background-position: center;
 
   .login-container {
-    background: rgba(255, 255, 255, 0.95);
+    background: $white;
+    opacity: 0.95;
     padding: 2.5rem;
     border-radius: 10px;
     text-align: center;
-    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+    box-shadow: $shadow;
     max-width: 400px;
     width: 90%;
 
-    .login-title {
+    h2 {
+      @include fontNunito($black-soft, bold);
       font-size: 1.8rem;
-      font-weight: bold;
       color: #333;
       margin-bottom: 1.5rem;
+      margin-top: 0;
     }
 
     .login-error {
+      @include fontNunito($black-soft, normal);
       color: #d9534f;
       font-size: 0.9rem;
       margin-bottom: 1rem;
     }
 
-    .login-form {
+    form {
       display: flex;
       flex-direction: column;
 
-      .login-input {
+      * {
+        @include fontNunito($black, normal);
+      }
+
+      input {
         width: 100%;
         padding: 0.9rem;
         margin-bottom: 0.8rem;
@@ -186,17 +217,9 @@ nav {
         font-size: 1rem;
       }
 
-      .login-email {
-        border: 1px solid #007bff;
-      }
-
-      .login-password {
-        border: 1px solid #28a745;
-      }
-
-      .login-button {
-        background: #007bff;
-        color: white;
+      button {
+        color: $white;
+        background: $blue;
         padding: 0.9rem;
         border: none;
         border-radius: 5px;
@@ -205,22 +228,23 @@ nav {
         transition: background 0.3s ease-in-out;
 
         &:hover {
-          background: #0056b3;
+          background: $blue-dark;
         }
       }
     }
 
-    .login-footer {
+    p {
+      @include fontNunito($black, normal);
       font-size: 0.9rem;
       margin-top: 1rem;
 
-      .login-signup-link {
-        color: #007bff;
+      a {
+        @include fontNunito($blue, bold);
         text-decoration: none;
-        font-weight: bold;
+        transition: color 0.2s ease;
 
         &:hover {
-          text-decoration: underline;
+          color: $blue-dark;
         }
       }
     }
@@ -233,7 +257,7 @@ nav {
   top: 60px;
   height: 100vh;
   width: 150px;
-  background-color: $soft-blue;
+  background-color: $blue-soft;
   padding: 20px;
   box-sizing: border-box;
   display: flex;
@@ -241,7 +265,7 @@ nav {
   justify-content: flex-start;
 
   .nav-main {
-    margin-top: 5vh; // Adjust this percentage to position items vertically as desired
+    margin-top: 5vh;
   }
 
   .nav-item {
@@ -249,7 +273,7 @@ nav {
     margin-bottom: 20px;
 
     .nav-logo {
-      width: 50px; // Adjust as needed
+      width: 50px;
       height: auto;
       margin-bottom: 5px;
       cursor: pointer;
@@ -265,7 +289,7 @@ nav {
   }
 
   .nav-item.leave {
-    margin-top: auto; // Keeps the "Leave Group" item at the bottom
+    margin-top: auto;
   }
 
   button {
