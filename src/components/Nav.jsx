@@ -7,8 +7,8 @@ const Nav = () => {
   const navigate = useNavigate();
 
   const handleLogOut = async () => {
-    await signOut();
-    if (!user) {
+    const signedOut = await signOut();
+    if (signedOut) {
       navigate('/');
     }
   };
@@ -17,7 +17,6 @@ const Nav = () => {
     if (!user) {
       return (
         <Link
-          className="navButton"
           style={user === undefined ? { visibility: 'hidden' } : {}}
           to="/login"
         >
@@ -37,7 +36,7 @@ const Nav = () => {
 
   return (
     <nav>
-      <Link className="navButton" to="/">Trip Coordinator</Link>
+      <Link to="/">Trip Coordinator</Link>
       {renderOptions()}
     </nav>
   );
