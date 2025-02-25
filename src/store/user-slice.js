@@ -59,15 +59,25 @@ const createUserSlice = (set, get) => ({
   },
   setAndFetchUser: async (user) => {
     try {
-      const idToken = await user.getIdToken();
-      const databaseUser = await tcApi.fetchOwnUser(idToken);
-      set(
-        ({ userSlice }) => {
-          userSlice.user = databaseUser;
-        },
-        false,
-        'user/setAndFetchUser',
-      );
+      if (user) {
+        const idToken = await user.getIdToken();
+        const databaseUser = await tcApi.fetchOwnUser(idToken);
+        set(
+          ({ userSlice }) => {
+            userSlice.user = databaseUser;
+          },
+          false,
+          'user/setAndFetchUser',
+        );
+      } else {
+        set(
+          ({ userSlice }) => {
+            userSlice.user = null;
+          },
+          false,
+          'user/setAndFetchUser',
+        );
+      }
     } catch (err) {
       get().errorSlice.newError(err);
       throw err;
