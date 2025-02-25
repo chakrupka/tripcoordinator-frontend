@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router';
 import useStore from '../store';
 
 const SignUp = () => {
-  const { newUser } = useStore(({ userSlice }) => userSlice);
+  const { createUser } = useStore((store) => store.userSlice);
   const navigate = useNavigate();
   const [userDetails, setUserDetails] = useState({
     email: '',
@@ -24,7 +24,7 @@ const SignUp = () => {
     }
 
     try {
-      const user = await newUser(
+      const user = await createUser(
         userDetails.email,
         userDetails.password,
         userDetails.firstName,
@@ -45,6 +45,8 @@ const SignUp = () => {
         <form onSubmit={handleSignUp}>
           <input
             type="email"
+            name="Email"
+            autoComplete="on"
             placeholder="Email"
             value={userDetails.email}
             onChange={(e) =>
@@ -54,6 +56,8 @@ const SignUp = () => {
           />
           <input
             type="password"
+            name="Password"
+            autoComplete="on"
             placeholder="Password"
             value={userDetails.password}
             onChange={(e) =>
@@ -63,6 +67,8 @@ const SignUp = () => {
           />
           <input
             type="password"
+            name="Confirm password"
+            autoComplete="on"
             placeholder="Confirm password"
             value={userDetails.confirmPassword}
             onChange={(e) =>
@@ -75,6 +81,9 @@ const SignUp = () => {
           />
           <input
             type="text"
+            name="First name"
+            autoComplete="on"
+            autoCapitalize="words"
             placeholder="First name"
             value={userDetails.firstName}
             onChange={(e) =>
@@ -87,6 +96,9 @@ const SignUp = () => {
           />
           <input
             type="text"
+            name="Last name"
+            autoCapitalize="words"
+            autoComplete="on"
             placeholder="Last name"
             value={userDetails.lastName}
             onChange={(e) =>

@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router';
 import useStore from '../store';
 
 const LandingPage = () => {
-  const { user } = useStore(({ userSlice }) => userSlice);
+  const { user } = useStore((store) => store.userSlice);
   const navigate = useNavigate();
 
   const handleStartJourney = () => {

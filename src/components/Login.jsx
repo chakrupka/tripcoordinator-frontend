@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router';
 import useStore from '../store';
 
 const Login = () => {
-  const { user, signIn } = useStore(({ userSlice }) => userSlice);
+  const { user, signIn } = useStore((store) => store.userSlice);
   const navigate = useNavigate();
 
   const [email, setEmail] = useState('');
@@ -37,14 +37,18 @@ const Login = () => {
         <form onSubmit={handleLogin}>
           <input
             type="email"
+            name="Email"
             placeholder="Email"
+            autoComplete="on"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             required
           />
           <input
             type="password"
+            name="Password"
             placeholder="Password"
+            autoComplete="on"
             value={password}
             onChange={(e) => setPassword(e.target.value)}
             required

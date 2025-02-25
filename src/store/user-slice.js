@@ -1,23 +1,22 @@
 import * as Auth from '../services/auth';
-import * as Api from '../services/api';
+import * as tcApi from '../services/tripcoordinator-api';
 
 const createUserSlice = (set, get) => ({
-  user: undefined,
-  newUser: async (email, password, firstName, lastName) => {
+  user: null,
+  createUser: async (email, password, firstName, lastName) => {
     try {
       const idToken = await Auth.createUser(email, password);
-      const databaseUser = await Api.createUser(idToken, {
+      const databaseUser = await tcApi.createUser(idToken, {
         email,
         firstName,
         lastName,
       });
-      console.log(databaseUser);
       set(
         ({ userSlice }) => {
           userSlice.user = databaseUser;
         },
         false,
-        'user/newUser',
+        'user/createUser',
       );
       return databaseUser;
     } catch (err) {
@@ -28,7 +27,7 @@ const createUserSlice = (set, get) => ({
   signIn: async (email, password) => {
     try {
       const idToken = await Auth.signInUser(email, password);
-      const databaseUser = await Api.fetchUser(idToken);
+      const databaseUser = await tcApi.fetchOwnUser(idToken);
       set(
         ({ userSlice }) => {
           userSlice.user = databaseUser;
@@ -58,17 +57,16 @@ const createUserSlice = (set, get) => ({
       throw err;
     }
   },
-  setUser: async (user) => {
+  setAndFetchUser: async (user) => {
     try {
       const idToken = await user.getIdToken();
-      const databaseUser = await Api.fetchUser(idToken);
-      console.log(databaseUser);
+      const databaseUser = await tcApi.fetchOwnUser(idToken);
       set(
         ({ userSlice }) => {
           userSlice.user = databaseUser;
         },
         false,
-        'user/setUser',
+        'user/setAndFetchUser',
       );
     } catch (err) {
       get().errorSlice.newError(err);
