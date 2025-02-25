@@ -158,10 +158,10 @@ nav {
         cursor: pointer;
         box-shadow: $outer-shadow;
         transition: all 0.2s ease;
-      }
 
-      &:hover {
-        background: $blue-dark;
+        &:hover {
+          background: $blue-dark;
+        }
       }
     }
   }
