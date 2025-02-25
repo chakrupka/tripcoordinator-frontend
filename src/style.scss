@@ -67,8 +67,6 @@ nav {
   padding: 0 2.5rem;
   align-items: center;
   justify-content: space-between;
-  position: absolute;
-  z-index: 100;
 
   div {
     @extend %flexRowCentered;
@@ -162,16 +160,15 @@ nav {
         transition: all 0.2s ease;
       }
 
-        &:hover {
-          background: $blue-dark;
-        }
+      &:hover {
+        background: $blue-dark;
       }
     }
   }
 }
 
 .navButton:hover {
-  color:rgb(156, 156, 156);
+  color: rgb(156, 156, 156);
   transition: color 0.2s ease;
 }
 
