@@ -1,5 +1,7 @@
 Trip Coordinator
 
+[Deployed URL](https://project-trip-coordinator.onrender.com/trips)
+
 ![Team Photo](https://github.com/user-attachments/assets/1bc7dd95-9a44-4531-a615-6a86f4e7dac8)
 
 TODO: short project description, some sample screenshots or mockups
