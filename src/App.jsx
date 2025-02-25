@@ -30,7 +30,7 @@ const App = () => {
         <Route path="/signup" element={<SignUp />} />
         <Route path="/trips" element={<Trips />} />
         <Route path="/trips/newtrip" element={<CreateTrip />} />
-        <Route path="/trip/:tripId" element={<Trip />} />
+        <Route path="/trips/:tripId" element={<Trip />} />
         <Route path="*" element={<Fallback />} />
       </Routes>
     </BrowserRouter>
