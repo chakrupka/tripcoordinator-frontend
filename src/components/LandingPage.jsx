@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router';
 import useStore from '../store';
 
 const LandingPage = () => {
-  const { user } = useStore(({ userSlice }) => userSlice);
+  const { user } = useStore((store) => store.userSlice);
   const navigate = useNavigate();
 
   const handleStartJourney = () => {
@@ -17,10 +17,12 @@ const LandingPage = () => {
   return (
     <div className="landing-page">
       <div className="home-screen">
-        <img
-          src="https://tripcoordinator.s3.us-east-1.amazonaws.com/landingpage-background.png"
-          alt="background"
-        />
+        <div className="background-img-wrapper">
+          <img
+            src="https://tripcoordinator.s3.us-east-1.amazonaws.com/landingpage-background.png"
+            alt="background"
+          />
+        </div>
         <div className="tagline-wrapper">
           <div>From Scattered to There.</div>
           <div>Seamless Trip Planning</div>

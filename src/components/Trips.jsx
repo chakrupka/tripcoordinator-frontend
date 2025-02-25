@@ -1,82 +1,72 @@
-import React from 'react';
+import { faPlus } from '@fortawesome/free-solid-svg-icons';
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import React, { useEffect } from 'react';
+import { useNavigate } from 'react-router';
+import useStore from '../store';
+import * as dateLib from '../libraries/date';
 
 const Trips = () => {
+  const { user } = useStore((store) => store.userSlice);
+  const { trips, getTrips } = useStore((store) => store.tripSlice);
+  const navigate = useNavigate();
+
+  useEffect(() => {
+    if (user) {
+      getTrips();
+    }
+  }, [user]);
+
+  const renderTripWidget = (tripDetails) => {
+    const { _id, coverUrl, tripName, location, startDate, members } =
+      tripDetails;
+    const numMembers = members.length;
+    return (
+      <button
+        type="button"
+        className="trip-widget"
+        key={_id}
+        onClick={() => navigate(`/trips/${_id}`)}
+      >
+        <img alt="thumbnail" src={coverUrl} />
+        <div className="info">
+          <div className="overview">
+            <div className="name">{tripName}</div>
+            <div className="location-date">
+              {`${location.split(',')[0]}, ${dateLib.monthString(
+                startDate,
+              )} ${dateLib.yearString(startDate)}`}
+            </div>
+          </div>
+          <div className="status">
+            <div className="availability">
+              &nbsp;{/* not yet implemented */}
+            </div>
+            <div className="members">
+              {numMembers} member{numMembers > 1 ? 's' : ''}
+            </div>
+          </div>
+        </div>
+      </button>
+    );
+  };
+
   return (
-    <div className="trip-container">
-      <div className="trip-heading">
-        <img className="trip-image" src="https://thevoyagemagazine.com/wp-content/uploads/2023/04/Explore-The-Best-Of-Cancun-With-This-Luxury-Travel.jpg" alt="destination" />
-        <div className="trip-details">
-          <div className="trip-info">
-            <h1>Spring Break 2025</h1>
-            <h2>Cancun, March 2025</h2>
-          </div>
-          <div className="trip-progress">
-            Progress Bar coming here
-          </div>
-        </div>
+    <div className="trips-screen">
+      <div className="header">
+        <div className="title">My Trips</div>
+        <button
+          type="button"
+          onClick={() => navigate('/trips/newtrip')}
+          className="new-trip-button"
+        >
+          Create a Trip
+          <FontAwesomeIcon icon={faPlus} />
+        </button>
       </div>
-      <div className="trip-slider">
-        <div className="trip-member">
-          <div className="trip-member-name">
-            Person Name
-          </div>
-          <div className="trip-member-details">
-            <p>Status: Booked</p>
-            <p>Flight Departure Info</p>
-            <p>Flight Arrival Info</p>
-          </div>
-        </div>
-        <div className="trip-member">
-          <div className="trip-member-name">
-            Person Name
-          </div>
-          <div className="trip-member-details">
-            <p>Status: Booked</p>
-            <p>Flight Departure Info</p>
-            <p>Flight Arrival Info</p>
-          </div>
-        </div>
-        <div className="trip-member">
-          <div className="trip-member-name">
-            Person Name
-          </div>
-          <div className="trip-member-details">
-            <p>Status: Booked</p>
-            <p>Flight Departure Info</p>
-            <p>Flight Arrival Info</p>
-          </div>
-        </div>
-        <div className="trip-member">
-          <div className="trip-member-name">
-            Person Name
-          </div>
-          <div className="trip-member-details">
-            <p>Status: Booked</p>
-            <p>Flight Departure Info</p>
-            <p>Flight Arrival Info</p>
-          </div>
-        </div>
-        <div className="trip-member">
-          <div className="trip-member-name">
-            Person Name
-          </div>
-          <div className="trip-member-details">
-            <p>Status: Booked</p>
-            <p>Flight Departure Info</p>
-            <p>Flight Arrival Info</p>
-          </div>
-        </div>
-        <div className="trip-member">
-          <div className="trip-member-name">
-            Person Name
-          </div>
-          <div className="trip-member-details">
-            <p>Status: Booked</p>
-            <p>Flight Departure Info</p>
-            <p>Flight Arrival Info</p>
-          </div>
-        </div>
+      <div className="carousel">
+        {trips.length > 0 && trips.map((trip) => renderTripWidget(trip))}
       </div>
+      {/* table: todo */}
     </div>
   );
 };

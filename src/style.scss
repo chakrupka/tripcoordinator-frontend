@@ -2,12 +2,18 @@ $black: #000000;
 $black-soft: #333333;
 $white: #ffffff;
 $white-soft: #f4f4f4;
+$white-grey: #c2c2c2;
 $blue: #0077b6;
 $blue-dark: #1d5d9b;
 $blue-light: #75c2f6;
+$orange-dark: #ff9327;
 $orange: #ffa953;
 $gold: #f4d160;
 $gold-light: #fbeead;
+$blue-soft: #e5f5ff;
+
+$outer-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+$input-shadow: inset 0 1px 4px 0 rgba(0, 0, 0, 0.25);
 
 @mixin fontQuestrial($color, $weight) {
   font-family: 'Questrial', serif;
@@ -58,29 +64,54 @@ nav {
   width: 100%;
   background-color: $blue-dark;
   display: flex;
-  padding: 0 40px;
+  padding: 0 2.5rem;
   align-items: center;
   justify-content: space-between;
-  position: relative;
+  position: absolute;
   z-index: 100;
 
-  a {
+  div {
+    @extend %flexRowCentered;
+    gap: 2.5rem;
+
+    button {
+      color: $white-grey;
+      transition: all 0.2s ease;
+
+      &:hover {
+        opacity: 0.5;
+      }
+    }
+  }
+
+  button {
+    all: unset;
+  }
+
+  a,
+  button {
     @include fontNunito($white, 600);
     text-decoration: none;
-    font-size: 20px;
+    font-size: 1.25rem;
     cursor: pointer;
+    transition: color 0.2s ease;
+
+    &:hover {
+      color: $white-grey;
+    }
   }
 }
 
 .landing-page {
-  height: calc(100% - 60px);
+  height: 100%;
   width: 100%;
+  padding-top: 3.75rem;
 
   .home-screen {
     height: 100%;
     width: 100%;
     @extend %flexColCentered;
-    padding-bottom: 150px;
+    padding-bottom: 9.37rem;
     position: relative;
     overflow: hidden;
 
@@ -89,51 +120,58 @@ nav {
       z-index: 2;
     }
 
-    img {
+    .background-img-wrapper {
       position: absolute;
-      height: 661px;
-      top: 15%;
-      left: 48%;
-      object-fit: contain;
-      z-index: 1;
-      transform: scale(2) rotate(20deg);
+      @extend %flexRowCentered;
+      height: 100%;
+      top: 0;
+
+      img {
+        height: 1323px;
+        margin: 5% 0 0 45%;
+        object-fit: contain;
+        z-index: 1;
+        transform: rotate(20deg);
+      }
     }
 
     .tagline-wrapper {
       div {
         @include fontQuestrial($black, normal);
-        font-size: 50px;
+        font-size: 3.15rem;
         text-align: left;
         cursor: default;
       }
     }
 
     .button-wrapper {
-      width: 650px;
+      width: 40rem;
       display: flex;
       justify-content: end;
-      margin-top: 50px;
+      margin-top: 3.15rem;
 
       button {
         background-color: $blue;
-        padding: 10px 40px;
+        padding: 0.63rem 2.5rem;
         border: none;
         @include fontNunito($white, normal);
-        font-size: 25px;
+        font-size: 1.56rem;
         border-radius: 5px;
         cursor: pointer;
+        box-shadow: $outer-shadow;
         transition: all 0.2s ease;
       }
 
-      button:hover {
-        background-color: $blue-light;
+        &:hover {
+          background: $blue-dark;
+        }
       }
     }
   }
 }
 
 .navButton:hover {
-  color: rgb(156, 156, 156);
+  color:rgb(156, 156, 156);
   transition: color 0.2s ease;
 }
 
@@ -142,60 +180,59 @@ nav {
 }
 
 .login-page {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  height: 100vh;
+  @extend %flexRowCentered;
+  height: 100%;
+  width: 100%;
   background-image: url('https://tripcoordinator.s3.us-east-1.amazonaws.com/landingpage-background.png');
   background-size: cover;
   background-position: center;
 
   .login-container {
-    background: rgba(255, 255, 255, 0.95);
+    background: $white;
+    opacity: 0.95;
     padding: 2.5rem;
     border-radius: 10px;
     text-align: center;
-    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+    box-shadow: $outer-shadow;
     max-width: 400px;
     width: 90%;
 
-    .login-title {
+    h2 {
+      @include fontNunito($black-soft, bold);
       font-size: 1.8rem;
-      font-weight: bold;
       color: #333;
       margin-bottom: 1.5rem;
+      margin-top: 0;
     }
 
     .login-error {
+      @include fontNunito($black-soft, normal);
       color: #d9534f;
       font-size: 0.9rem;
       margin-bottom: 1rem;
     }
 
-    .login-form {
+    form {
       display: flex;
       flex-direction: column;
 
-      .login-input {
+      * {
+        @include fontNunito($black, normal);
+      }
+
+      input {
         width: 100%;
         padding: 0.9rem;
         margin-bottom: 0.8rem;
         border: 1px solid #ccc;
         border-radius: 5px;
         font-size: 1rem;
+        box-shadow: $input-shadow;
       }
 
-      .login-email {
-        border: 1px solid #007bff;
-      }
-
-      .login-password {
-        border: 1px solid #28a745;
-      }
-
-      .login-button {
-        background: #007bff;
-        color: white;
+      button {
+        color: $white;
+        background: $blue;
         padding: 0.9rem;
         border: none;
         border-radius: 5px;
@@ -204,22 +241,303 @@ nav {
         transition: background 0.3s ease-in-out;
 
         &:hover {
-          background: #0056b3;
+          background: $blue-dark;
         }
       }
     }
 
-    .login-footer {
+    p {
+      @include fontNunito($black, normal);
       font-size: 0.9rem;
       margin-top: 1rem;
 
-      .login-signup-link {
-        color: #007bff;
+      a {
+        @include fontNunito($blue, bold);
         text-decoration: none;
-        font-weight: bold;
+        transition: color 0.2s ease;
 
         &:hover {
-          text-decoration: underline;
+          color: $blue-dark;
+        }
+      }
+    }
+  }
+}
+
+.left-nav {
+  position: fixed;
+  left: 0;
+  top: 60px;
+  height: 100vh;
+  width: 150px;
+  background-color: $blue-soft;
+  padding: 20px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+
+  .nav-main {
+    margin-top: 5vh;
+  }
+
+  .nav-item {
+    text-align: center;
+    margin-bottom: 20px;
+
+    .nav-logo {
+      width: 50px;
+      height: auto;
+      margin-bottom: 5px;
+      cursor: pointer;
+    }
+
+    .nav-text {
+      display: block;
+      color: #333333;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: bold;
+    }
+  }
+
+  .nav-item.leave {
+    margin-top: auto;
+  }
+
+  button {
+    cursor: pointer;
+  }
+}
+
+.trips-screen {
+  width: 100%;
+  padding-top: 3.75rem;
+  @extend %flexColCentered;
+
+  .header {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 2rem 3rem;
+
+    .title {
+      @include fontQuestrial($black, normal);
+      font-size: 3rem;
+    }
+
+    .new-trip-button {
+      border: none;
+      background-color: $orange;
+      @include fontNunito($white, normal);
+      font-size: 1.5rem;
+      border-radius: 10px;
+      height: 3rem;
+      transition: all 0.2s ease;
+      cursor: pointer;
+      padding: 0 1.2rem;
+
+      svg {
+        margin-left: 0.75rem;
+      }
+
+      &:hover {
+        background-color: $orange-dark;
+      }
+    }
+  }
+
+  .carousel {
+    display: flex;
+    justify-content: start;
+    align-items: center;
+    height: 425px;
+    width: 100%;
+    padding-left: 3rem;
+    gap: 2rem;
+    overflow-y: scroll;
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+
+    &::-webkit-scrollbar {
+      display: none;
+    }
+
+    .trip-widget {
+      all: unset;
+      height: 90%;
+      width: 20%;
+      min-width: 250px;
+      box-shadow: $outer-shadow;
+      border-radius: 20px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+
+      &:hover {
+        transform: scale(1.01);
+      }
+
+      img {
+        width: 100%;
+        height: 45%;
+        object-fit: cover;
+        border-radius: 20px 20px 0 0;
+      }
+
+      .info {
+        width: 100%;
+        height: 55%;
+        padding: 0.8rem 0 1.5rem 1.5rem;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        align-items: flex-start;
+
+        .overview {
+          .name {
+            @include fontNunito($black, bold);
+            font-size: 1.3rem;
+            display: inline-block; // or block
+            max-width: 16.5rem;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+          }
+
+          .location-date {
+            @include fontNunito(grey, 600);
+          }
+        }
+
+        .status {
+          .availability {
+            visibility: hidden;
+            // todo, will likely need a .available subclass
+          }
+
+          .members {
+            @include fontNunito(grey, 600);
+          }
+        }
+      }
+    }
+  }
+}
+
+.create-trip-screen {
+  width: 100%;
+  height: 100%;
+  padding-top: 3.75rem;
+  @extend %flexColCentered;
+
+  .container {
+    background: $white;
+    opacity: 0.95;
+    padding: 2.5rem;
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: $outer-shadow;
+    width: 90%;
+    max-width: 600px;
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+
+    h2 {
+      @include fontNunito($black-soft, bold);
+    }
+
+    .title {
+      font-size: 2rem;
+      margin: -4rem 0 0 0;
+      padding: 0;
+    }
+
+    .back-button-wrapper {
+      width: 100%;
+      display: flex;
+      align-items: start;
+
+      svg {
+        cursor: pointer;
+        height: 1.75rem;
+        position: relative;
+        z-index: 2;
+      }
+    }
+
+    .cover-img-upload {
+      padding: 0 2rem;
+
+      #preview {
+        cursor: pointer;
+        max-height: 275px;
+        width: 100%;
+        max-width: 100%;
+        object-fit: cover;
+        border-radius: 10px;
+      }
+
+      label {
+        width: 90%;
+        div {
+          @extend %flexRowCentered;
+          width: 100%;
+          height: 275px;
+          background-color: $white-soft;
+          border: 2px dashed $white-grey;
+          @include fontQuestrial(grey, normal);
+          font-size: 1.2rem;
+          cursor: pointer;
+
+          svg {
+            height: 1.1rem;
+            margin-right: 0.75rem;
+          }
+        }
+
+        input {
+          display: none;
+        }
+      }
+    }
+
+    form {
+      width: 100%;
+      @extend %flexColCentered;
+      padding: 0 2rem;
+
+      input {
+        box-shadow: $input-shadow;
+        border: 2px solid $white-grey;
+        border-radius: 5px;
+        padding: 0.5rem;
+        width: 100%;
+        margin: 1rem 0;
+      }
+
+      input,
+      .react-datepicker-wrapper {
+        @include fontQuestrial(grey, normal);
+        width: 100%;
+        font-size: 1rem;
+      }
+
+      .submit {
+        border: none;
+        background-color: $orange;
+        @include fontNunito($white, normal);
+        font-size: 1.5rem;
+        border-radius: 10px;
+        transition: all 0.2s ease;
+        cursor: pointer;
+        padding: 0.25rem 3rem;
+        margin-top: 1rem;
+        transition: all 0.2s ease;
+
+        &:hover {
+          background-color: $orange-dark;
         }
       }
     }

@@ -4,7 +4,6 @@ import {
   onAuthStateChanged,
   signInWithEmailAndPassword,
   signOut,
-  updateProfile,
 } from 'firebase/auth';
 import { initializeApp } from 'firebase/app';
 
@@ -20,33 +19,32 @@ const firebaseConfig = {
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 
-const createUser = (email, password) => {
-  return createUserWithEmailAndPassword(auth, email, password);
+export const createUser = async (email, password) => {
+  const userCredential = await createUserWithEmailAndPassword(
+    auth,
+    email,
+    password,
+  );
+  const idToken = await userCredential.user.getIdToken();
+  return idToken;
 };
 
-const updateDisplayName = (displayName) => {
-  return updateProfile(auth.currentUser, { displayName });
+export const signInUser = async (email, password) => {
+  const userCredential = await signInWithEmailAndPassword(
+    auth,
+    email,
+    password,
+  );
+  const idToken = await userCredential.user.getIdToken();
+  return idToken;
 };
 
-const signInUser = (email, password) => {
-  return signInWithEmailAndPassword(auth, email, password);
-};
-
-const signOutUser = () => {
+export const signOutUser = () => {
   return signOut(auth);
 };
 
-const subscribeToUser = (callback) => onAuthStateChanged(auth, callback);
+export const subscribeToUser = (callback) => onAuthStateChanged(auth, callback);
 
-const getUser = () => {
+export const getUser = () => {
   return auth.currentUser;
-};
-
-export default {
-  createUser,
-  updateDisplayName,
-  signInUser,
-  signOutUser,
-  subscribeToUser,
-  getUser,
 };

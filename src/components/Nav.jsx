@@ -1,14 +1,15 @@
 import React from 'react';
-import { Link, useNavigate } from 'react-router';
+import { Link, useLocation, useNavigate } from 'react-router';
 import useStore from '../store';
 
 const Nav = () => {
-  const { user, signOut } = useStore(({ userSlice }) => userSlice);
+  const { user, signOut } = useStore((store) => store.userSlice);
   const navigate = useNavigate();
+  const location = useLocation();
 
   const handleLogOut = async () => {
-    await signOut();
-    if (!user) {
+    const signedOut = await signOut();
+    if (signedOut) {
       navigate('/');
     }
   };
@@ -17,8 +18,8 @@ const Nav = () => {
     if (!user) {
       return (
         <Link
-          className="navButton"
-          style={user === undefined ? { visibility: 'hidden' } : {}}
+          // need to fix flicker - might need a site wide custom hook
+          // style={user === undefined ? { visibility: 'hidden' } : {}}
           to="/login"
         >
           Sign In
@@ -27,7 +28,7 @@ const Nav = () => {
     }
     return (
       <div>
-        <Link to="/trips">My Trips</Link>
+        {location.pathname !== '/trips' && <Link to="/trips">My Trips</Link>}
         <button type="button" onClick={handleLogOut}>
           Sign Out
         </button>
@@ -37,7 +38,7 @@ const Nav = () => {
 
   return (
     <nav>
-      <Link className="navButton" to="/">Trip Coordinator</Link>
+      <Link to="/">Trip Coordinator</Link>
       {renderOptions()}
     </nav>
   );
