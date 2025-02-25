@@ -7,7 +7,7 @@ read image_path
 image_path="${image_path#\'}"
 image_path="${image_path%\'}"
 
-image_url=$(curl -X POST -F "image=@$image_path" https://aws-upload-gkgt.onrender.com/upload)
+image_url=$(curl -X POST -F "image=@$image_path" https://aws-upload-gkgt.onrender.com/api/upload)
 
 echo -e "\n$image_url"
 echo $image_url | pbcopy

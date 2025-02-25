@@ -1,53 +1,49 @@
-import firebaseAuth from '../services/auth';
+import * as Auth from '../services/auth';
+import * as tcApi from '../services/tripcoordinator-api';
 
 const createUserSlice = (set, get) => ({
-  user: undefined,
-  newUser: async (email, password) => {
+  user: null,
+  createUser: async (email, password, firstName, lastName) => {
     try {
-      const createdUser = await firebaseAuth.createUser(email, password);
+      const idToken = await Auth.createUser(email, password);
+      const databaseUser = await tcApi.createUser(idToken, {
+        email,
+        firstName,
+        lastName,
+      });
       set(
         ({ userSlice }) => {
-          userSlice.user = createdUser.user;
+          userSlice.user = databaseUser;
         },
         false,
-        'user/newUser',
+        'user/createUser',
       );
+      return databaseUser;
     } catch (err) {
       get().errorSlice.newError(err);
-    }
-  },
-  setDisplayName: async (displayName) => {
-    try {
-      await firebaseAuth.updateDisplayName(displayName);
-      const user = firebaseAuth.getUser();
-      set(
-        ({ userSlice }) => {
-          userSlice.user = user;
-        },
-        false,
-        'user/setDisplayName',
-      );
-    } catch (err) {
-      get().errorSlice.newError(err);
+      throw err;
     }
   },
   signIn: async (email, password) => {
     try {
-      const signedInUser = await firebaseAuth.signInUser(email, password);
+      const idToken = await Auth.signInUser(email, password);
+      const databaseUser = await tcApi.fetchOwnUser(idToken);
       set(
         ({ userSlice }) => {
-          userSlice.user = signedInUser.user;
+          userSlice.user = databaseUser;
         },
         false,
         'user/signInUser',
       );
+      return databaseUser;
     } catch (err) {
       get().errorSlice.newError(err);
+      throw err;
     }
   },
   signOut: async () => {
     try {
-      await firebaseAuth.signOutUser();
+      await Auth.signOutUser();
       set(
         ({ userSlice }) => {
           userSlice.user = null;
@@ -55,18 +51,27 @@ const createUserSlice = (set, get) => ({
         false,
         'user/signOutUser',
       );
+      return true;
     } catch (err) {
       get().errorSlice.newError(err);
+      throw err;
     }
   },
-  setUser: (user) => {
-    set(
-      ({ userSlice }) => {
-        userSlice.user = user;
-      },
-      false,
-      'user/setUser',
-    );
+  setAndFetchUser: async (user) => {
+    try {
+      const idToken = await user.getIdToken();
+      const databaseUser = await tcApi.fetchOwnUser(idToken);
+      set(
+        ({ userSlice }) => {
+          userSlice.user = databaseUser;
+        },
+        false,
+        'user/setAndFetchUser',
+      );
+    } catch (err) {
+      get().errorSlice.newError(err);
+      throw err;
+    }
   },
 });
 
