@@ -232,15 +232,15 @@ nav {
   justify-content: flex-start;
 
   .nav-main {
-    margin-top: 5vh; // Adjust this percentage to position items vertically as desired
+    margin-top: 3vh;
   }
 
   .nav-item {
     text-align: center;
-    margin-bottom: 20px;
+    margin-bottom: 6vh;
 
     .nav-logo {
-      width: 50px; // Adjust as needed
+      width: 50px;
       height: auto;
       margin-bottom: 5px;
       cursor: pointer;
@@ -250,16 +250,32 @@ nav {
       display: block;
       color: #333333;
       text-decoration: none;
-      font-size: 14px;
+      font-size: 1.3vw;
       font-weight: bold;
     }
   }
 
   .nav-item.leave {
     margin-top: auto; // Keeps the "Leave Group" item at the bottom
+    margin-bottom: 8vh;
   }
 
   button {
     cursor: pointer;
   }
 }
+
+.icon-link {
+  display: inline-block;
+  .icon-wrapper {
+    padding: 8px 24px;    
+    border-radius: 20px;  
+    transition: background-color 0.3s ease;
+
+    &:hover {
+      background-color: #CBE0EE; 
+      scale: 1.1;
+    }
+  }
+}
+
