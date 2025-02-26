@@ -10,15 +10,15 @@ const Trips = () => {
   const navigate = useNavigate();
 
   const renderTripWidget = (tripDetails) => {
-    const { id, coverUrl, tripName, location, startDate, members } =
+    const { _id, coverUrl, tripName, location, startDate, members } =
       tripDetails;
     const numMembers = members.length;
     return (
       <button
         type="button"
         className="trip-widget"
-        key={id}
-        onClick={() => navigate(`/trips/${id}`)}
+        key={_id}
+        onClick={() => navigate(`/trips/${_id}`)}
       >
         <img alt="thumbnail" src={coverUrl} />
         <div className="info">
