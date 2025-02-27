@@ -1,6 +1,7 @@
 import axios from 'axios';
 
-const BACKEND_URL = import.meta.env.VITE_BACKEND_URL;
+const BASE_URL = import.meta.env.VITE_BACKEND_URL;
+const BACKEND_URL = `${BASE_URL}/api`;
 
 export const createUser = async (idToken, userData) => {
   const response = await axios.post(`${BACKEND_URL}/users`, userData, {

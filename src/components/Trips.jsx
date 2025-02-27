@@ -1,20 +1,13 @@
 import { faPlus } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import React, { useEffect } from 'react';
+import React from 'react';
 import { useNavigate } from 'react-router';
 import useStore from '../store';
 import * as dateLib from '../libraries/date';
 
 const Trips = () => {
   const { user } = useStore((store) => store.userSlice);
-  const { trips, getTrips } = useStore((store) => store.tripSlice);
   const navigate = useNavigate();
-
-  useEffect(() => {
-    if (user) {
-      getTrips();
-    }
-  }, [user]);
 
   const renderTripWidget = (tripDetails) => {
     const { _id, coverUrl, tripName, location, startDate, members } =
@@ -64,7 +57,10 @@ const Trips = () => {
         </button>
       </div>
       <div className="carousel">
-        {trips.length > 0 && trips.map((trip) => renderTripWidget(trip))}
+        {/* We should add a screen encouraging trip creation if they have none */}
+        {user && user.trips &&
+          user.trips.length > 0 &&
+          user.trips.map((trip) => renderTripWidget(trip))}
       </div>
       {/* table: todo */}
     </div>
