@@ -58,7 +58,7 @@ const Trips = () => {
       </div>
       <div className="carousel">
         {/* We should add a screen encouraging trip creation if they have none */}
-        {user &&
+        {user && user.trips &&
           user.trips.length > 0 &&
           user.trips.map((trip) => renderTripWidget(trip))}
       </div>
