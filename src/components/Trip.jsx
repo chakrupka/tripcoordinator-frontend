@@ -2,6 +2,7 @@ import React, { useEffect } from 'react';
 import { useParams } from 'react-router';
 import useStore from '../store';
 import ProgressBar from './Stepper';
+import LeftNav from './SideNav';
 
 const Trip = () => {
   const { user } = useStore((store) => store.userSlice);
@@ -68,7 +69,9 @@ const Trip = () => {
 
   return current ? (
     <div className="trip-screen">
-      <div className="main-sidebar">PLACEHOLDER</div>
+      <div className="main-sidebar">
+        <LeftNav />
+      </div>
       <div className="trip-container">
         <div className="trip-heading-wrapper">
           <div className="trip-heading">
