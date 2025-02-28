@@ -18,7 +18,7 @@ const Trips = () => {
         type="button"
         className="trip-widget"
         key={_id}
-        onClick={() => navigate(`/trips/${_id}`)}
+        onClick={() => navigate(`/trips/${_id}/overview`)}
       >
         <img alt="thumbnail" src={coverUrl} />
         <div className="info">

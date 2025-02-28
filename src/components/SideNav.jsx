@@ -1,61 +1,44 @@
 /* eslint-disable import/no-extraneous-dependencies */
 import React from 'react';
 import { Link } from 'react-router-dom';
+import { useParams } from 'react-router';
 import '../style.scss';
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import { faLayerGroup, faCalendar, faMap, faPersonWalkingArrowRight } from '@fortawesome/free-solid-svg-icons';
 
 const LeftNav = () => {
+  const params = useParams();
+  const { view } = params;
+
   return (
     <nav className="left-nav">
       <div className="nav-main">
-        <div className="nav-item">
-          <Link to="/overview-logo">
-            <img
-              src="/path/to/overview-logo.png"
-              alt="Overview Logo"
-              className="nav-logo"
-            />
-          </Link>
-          <Link to="/overview" className="nav-text">
-            Overview
-          </Link>
-        </div>
-        <div className="nav-item">
-          <Link to="/dates-logo">
-            <img
-              src="/path/to/dates-logo.png"
-              alt="Dates Logo"
-              className="nav-logo"
-            />
-          </Link>
-          <Link to="/dates" className="nav-text">
-            Dates
-          </Link>
-        </div>
-        <div className="nav-item">
-          <Link to="/map-logo">
-            <img
-              src="/path/to/map-logo.png"
-              alt="Map Logo"
-              className="nav-logo"
-            />
-          </Link>
-          <Link to="/map" className="nav-text">
-            Map View
-          </Link>
-        </div>
-      </div>
-      <div className="nav-item leave">
-        <Link to="/leave-logo">
-          <img
-            src="/path/to/leave-logo.png"
-            alt="Leave Group Logo"
-            className="nav-logo"
+        <Link style={{ color: view === 'overview' ? '#1d5d9b' : 'black' }} to="./../overview" className="nav-item">
+          <FontAwesomeIcon
+            icon={faLayerGroup}
           />
+          <p>Overview</p>
         </Link>
-        <Link to="/trips" className="nav-text">
-          Leave Group
+        <Link style={{ color: view === 'dates' ? '#1d5d9b' : 'black' }} to="./../dates" className="nav-item">
+          <FontAwesomeIcon
+            icon={faCalendar}
+          />
+          <p>Dates</p>
+        </Link>
+        <Link style={{ color: view === 'map' ? '#1d5d9b' : 'black' }} to="./../map" className="nav-item">
+          <FontAwesomeIcon
+            icon={faMap}
+          />
+          <p>Map View</p>
         </Link>
       </div>
+      <Link className="nav-item leave" to="/#">
+        <FontAwesomeIcon
+          icon={faPersonWalkingArrowRight}
+        />
+        <p>Leave Group</p>
+      </Link>
+
     </nav>
   );
 };

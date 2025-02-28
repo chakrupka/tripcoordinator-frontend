@@ -10,7 +10,6 @@ import Login from './components/Login';
 import SignUp from './components/SignUp';
 import Trip from './components/Trip';
 import CreateTrip from './components/CreateTrip';
-// import SideNav from './components/SideNav';
 
 const App = () => {
   const { setAndFetchUser } = useStore(({ userSlice }) => userSlice);
@@ -30,7 +29,7 @@ const App = () => {
         <Route path="/signup" element={<SignUp />} />
         <Route path="/trips" element={<Trips />} />
         <Route path="/trips/newtrip" element={<CreateTrip />} />
-        <Route path="/trips/:tripId" element={<Trip />} />
+        <Route path="/trips/:tripId/:view" element={<Trip />} />
         <Route path="*" element={<Fallback />} />
       </Routes>
     </BrowserRouter>
