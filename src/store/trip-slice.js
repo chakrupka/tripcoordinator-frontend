@@ -1,13 +1,13 @@
-import * as Auth from '../services/auth';
-import * as tcApi from '../services/tripcoordinator-api';
+import AuthApi from '../services/auth';
+import TripsApi from '../services/trips';
 
 const createTripSlice = (set, get) => ({
   current: null,
   createTrip: async (tripFields) => {
     try {
-      const user = Auth.getUser();
+      const user = AuthApi.getUser();
       const idToken = await user.getIdToken();
-      const createdTrip = await tcApi.createTrip(idToken, tripFields);
+      const createdTrip = await TripsApi.createTrip(idToken, tripFields);
       set(
         ({ tripSlice }) => {
           tripSlice.current = createdTrip;
@@ -24,8 +24,8 @@ const createTripSlice = (set, get) => ({
   },
   getTrip: async (tripId, passedIdToken = null) => {
     try {
-      const idToken = passedIdToken || (await Auth.getUser().getIdToken());
-      const trip = await tcApi.fetchTrip(idToken, tripId);
+      const idToken = passedIdToken || (await AuthApi.getUser().getIdToken());
+      const trip = await TripsApi.fetchTrip(idToken, tripId);
       set(
         ({ tripSlice }) => {
           tripSlice.current = trip;
@@ -38,6 +38,28 @@ const createTripSlice = (set, get) => ({
       get().errorSlice.newError(err);
       throw err;
     }
+  },
+  inviteMemberByEmail: async (tripId, email) => {
+    const idToken = await AuthApi.getUser().getIdToken();
+    const updatedTrip = await TripsApi.inviteMember(idToken, tripId, email);
+    set(
+      ({ tripSlice }) => {
+        tripSlice.current = updatedTrip;
+      },
+      false,
+      'trip/inviteTripMember',
+    );
+  },
+  addMemberFlight: async (tripId, flightData) => {
+    const idToken = await AuthApi.getUser().getIdToken();
+    const updatedTrip = await TripsApi.addFlight(idToken, tripId, flightData);
+    set(
+      ({ tripSlice }) => {
+        tripSlice.current = updatedTrip;
+      },
+      false,
+      'trip/inviteTripMember',
+    );
   },
   setTrip: (trip) => {
     set(
