@@ -1,8 +1,7 @@
 import React, { useEffect } from 'react';
 import { useParams } from 'react-router';
-import useStore from '../store';
-
-import ProgressBar from './Stepper';
+import useStore from '../../store';
+import ProgressBar from './ProgressBar';
 
 const Overview = () => {
   const { user } = useStore((store) => store.userSlice);
@@ -92,9 +91,7 @@ const Overview = () => {
         ))}
       </div>
     </div>
-  ) : (
-    <div>Loading</div>
-  );
+  ) : null;
 };
 
 export default Overview;
