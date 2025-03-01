@@ -4,7 +4,7 @@ import { Link } from 'react-router-dom';
 import { useParams } from 'react-router';
 import '../style.scss';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faLayerGroup, faCalendar, faMap, faPersonWalkingArrowRight } from '@fortawesome/free-solid-svg-icons';
+import { faLayerGroup, faCalendarDays, faMap, faPersonWalkingArrowRight } from '@fortawesome/free-solid-svg-icons';
 
 const LeftNav = () => {
   const params = useParams();
@@ -21,7 +21,7 @@ const LeftNav = () => {
         </Link>
         <Link style={{ color: view === 'dates' ? '#1d5d9b' : 'black' }} to="./../dates" className="nav-item">
           <FontAwesomeIcon
-            icon={faCalendar}
+            icon={faCalendarDays}
           />
           <p>Dates</p>
         </Link>

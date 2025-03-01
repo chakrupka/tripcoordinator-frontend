@@ -1,7 +1,6 @@
 import React, { useEffect } from 'react';
 import { useParams } from 'react-router';
 import useStore from '../store';
-
 import ProgressBar from './Stepper';
 
 const Overview = () => {
