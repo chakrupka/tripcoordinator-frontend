@@ -19,7 +19,7 @@ const firebaseConfig = {
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 
-export const createUser = async (email, password) => {
+const createUser = async (email, password) => {
   const userCredential = await createUserWithEmailAndPassword(
     auth,
     email,
@@ -29,7 +29,7 @@ export const createUser = async (email, password) => {
   return idToken;
 };
 
-export const signInUser = async (email, password) => {
+const signInUser = async (email, password) => {
   const userCredential = await signInWithEmailAndPassword(
     auth,
     email,
@@ -39,12 +39,20 @@ export const signInUser = async (email, password) => {
   return idToken;
 };
 
-export const signOutUser = () => {
+const signOutUser = () => {
   return signOut(auth);
 };
 
-export const subscribeToUser = (callback) => onAuthStateChanged(auth, callback);
+const subscribeToUser = (callback) => onAuthStateChanged(auth, callback);
 
-export const getUser = () => {
+const getUser = () => {
   return auth.currentUser;
+};
+
+export default {
+  createUser,
+  signInUser,
+  signOutUser,
+  subscribeToUser,
+  getUser,
 };
