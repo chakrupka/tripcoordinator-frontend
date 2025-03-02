@@ -15,14 +15,14 @@ const Trip = () => {
   };
 
   useEffect(() => {
-    if (!viewMap[view]) {
-      navigate(`/trips/${tripId}`);
+    if (!view || !viewMap[view]) {
+      navigate(`/trips/${tripId}/overview`);
     }
-  });
+  }, [view]);
 
   return (
     <div className="trip-screen">
-      <LeftNav view={view} />
+      {view && <LeftNav view={view} />}
       {viewMap[view]}
     </div>
   );
