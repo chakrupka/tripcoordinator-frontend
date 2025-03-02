@@ -16,6 +16,8 @@ $blue-soft: #e5f5ff;
 $outer-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
 $input-shadow: inset 0 1px 4px 0 rgba(0, 0, 0, 0.25);
 
+@import 'leaflet/dist/leaflet.css';
+
 @mixin fontQuestrial($color, $weight) {
   font-family: 'Questrial', serif;
   color: $color;
@@ -727,4 +729,9 @@ nav {
   background-color: #4caf50 !important;
   color: white !important;
   border-radius: 50%;
+}
+
+#mapContainer {
+  width: 90%;
+  height: 100%;
 }

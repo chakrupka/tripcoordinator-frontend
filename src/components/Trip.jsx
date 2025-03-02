@@ -3,6 +3,7 @@ import { useParams } from 'react-router';
 import LeftNav from './SideNav';
 import Overview from './Overview';
 import Dates from './Dates';
+import MapView from './MapView';
 
 const Trip = () => {
   const params = useParams();
@@ -12,6 +13,7 @@ const Trip = () => {
   const viewMap = new Map();
   viewMap.set('overview', <Overview />);
   viewMap.set('dates', <Dates />);
+  viewMap.set('map', <MapView />);
 
   /*
   Populate the members carousel for styling purposes
