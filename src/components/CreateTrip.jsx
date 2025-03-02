@@ -26,7 +26,7 @@ const CreateTrip = () => {
     try {
       const coverImgUrl = await uploadImage(img.file);
       const trip = await createTrip({ ...tripDetails, coverUrl: coverImgUrl });
-      navigate(`/trips/${trip._id}`);
+      navigate(`/trips/${trip._id}/overview`);
     } catch (err) {
       console.log(err);
     }

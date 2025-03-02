@@ -18,8 +18,7 @@ const Nav = () => {
     if (!user) {
       return (
         <Link
-          // need to fix flicker - might need a site wide custom hook
-          // style={user === undefined ? { visibility: 'hidden' } : {}}
+          style={user === undefined ? { visibility: 'hidden' } : {}}
           to="/login"
         >
           Sign In
