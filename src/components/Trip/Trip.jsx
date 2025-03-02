@@ -1,0 +1,31 @@
+import React, { useEffect } from 'react';
+import { useNavigate, useParams } from 'react-router';
+import LeftNav from './LeftNav';
+import Overview from './Overview';
+import Dates from './Dates';
+
+const Trip = () => {
+  const params = useParams();
+  const navigate = useNavigate();
+  const { tripId, view } = params;
+
+  const viewMap = {
+    overview: <Overview />,
+    dates: <Dates />,
+  };
+
+  useEffect(() => {
+    if (!viewMap[view]) {
+      navigate(`/trips/${tripId}`);
+    }
+  });
+
+  return (
+    <div className="trip-screen">
+      <LeftNav view={view} />
+      {viewMap[view]}
+    </div>
+  );
+};
+
+export default Trip;
