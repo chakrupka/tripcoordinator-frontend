@@ -1,3 +1,17 @@
+/**
+ * AnimatedFlightPath Component
+ *
+ * React-Leaflet component creates an animated flight path between two points
+ * using a straight line. The path is animated using `leaflet-ant-path`, and arrows
+ * are added along the path using `leaflet-polylinedecorator` to indicate direction.
+ *
+ * Features:
+ * - Draws an animated dashed flight path.
+ * - Uses a straight-line connection between two coordinates.
+ * - Adds an arrow at the midpoint of the path to show direction.
+ * - Automatically cleans up layers when unmounted.
+ */
+
 import { useEffect } from 'react';
 import { useMap } from 'react-leaflet';
 import L from 'leaflet';
