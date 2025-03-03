@@ -49,7 +49,7 @@ const inviteMember = async (idToken, tripId, email) => {
  */
 const addFlight = async (idToken, tripId, flightData) => {
   const response = await axios.post(
-    `${BACKEND_URL}/${tripId}/flights`,
+    `${BACKEND_URL}/${tripId}/members/flight`,
     flightData,
     {
       headers: {
