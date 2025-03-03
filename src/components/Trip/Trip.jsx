@@ -1,13 +1,17 @@
-import React, { useEffect } from 'react';
-import { useNavigate, useParams } from 'react-router';
+import React, { useEffect, useState } from 'react';
+import { Link, useNavigate, useParams, useSearchParams } from 'react-router';
 import LeftNav from './LeftNav';
 import Overview from './Overview';
 import Dates from './Dates';
+import AuthApi from '../../services/auth';
+import useStore from '../../store';
 
 const Trip = () => {
-  const params = useParams();
+  const { user, anonymous } = useStore((store) => store.userSlice);
+  const { tripId, view } = useParams();
+  const [searchParams] = useSearchParams();
+  const [showPopup, setShowPopup] = useState(false);
   const navigate = useNavigate();
-  const { tripId, view } = params;
 
   const viewMap = {
     overview: <Overview />,
@@ -17,14 +21,74 @@ const Trip = () => {
 
   useEffect(() => {
     if (!view || !viewMap[view]) {
-      navigate(`/trips/${tripId}/overview`);
+      if (searchParams.get('sharing')) {
+        navigate(`/trips/${tripId}/overview?sharing=true`);
+      } else {
+        navigate(`/trips/${tripId}/overview`);
+      }
     }
   }, [view]);
+
+  useEffect(() => {
+    if (user === null && !anonymous && searchParams.get('sharing')) {
+      AuthApi.signInAnonymousUser();
+    }
+  }, [user, searchParams]);
+
+  const renderForceSignUp = () => {
+    return (
+      showPopup && (
+        <div className="trip-sign-up">
+          <div className="encourager-title">One moment!</div>
+          <div className="encourager-text">
+            You need to sign in to get full access to this trip.
+          </div>
+          <div className="options">
+            <button
+              type="button"
+              className="trip-stay"
+              onClick={(e) => {
+                e.stopPropagation();
+                setShowPopup(false);
+              }}
+            >
+              Keep looking
+            </button>
+            <Link className="trip-sign-in" to={`/login?redirect=${tripId}`}>
+              Sign in
+            </Link>
+          </div>
+        </div>
+      )
+    );
+  };
+
+  const renderControlledView = () => {
+    if (anonymous) {
+      return (
+        <div
+          className="trip-prevent-access"
+          role="button"
+          tabIndex={0}
+          onClick={() => setShowPopup(true)}
+          onKeyDown={(e) => {
+            if (e.key === 'Enter') {
+              setShowPopup(true);
+            }
+          }}
+        >
+          {renderForceSignUp()}
+          {viewMap[view]}
+        </div>
+      );
+    }
+    return viewMap[view];
+  };
 
   return (
     <div className="trip-screen">
       {view && <LeftNav view={view} />}
-      {viewMap[view]}
+      {renderControlledView()}
     </div>
   );
 };
