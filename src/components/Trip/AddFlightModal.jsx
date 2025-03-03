@@ -4,9 +4,9 @@ import useStore from '../../store';
 import AuthApi from '../../services/auth';
 import TripsApi from '../../services/trips';
 
-const { API_KEY } = import.meta.env;
+const API_KEY = import.meta.env.VITE_API_KEY;
 
-const AddFlightModal = ({ member, onClose }) => {
+const AddFlightModal = ({ member, onClose, onFlightUpdate }) => {
   const { current } = useStore((store) => store.tripSlice);
   const [flightNumber, setFlightNumber] = useState('');
   const [loading, setLoading] = useState(false);
@@ -53,8 +53,6 @@ const AddFlightModal = ({ member, onClose }) => {
 
       const idToken = await user.getIdToken();
       const tripId = current._id;
-      console.log('Trip ID:', tripId);
-      console.log('Current trip object:', current);
 
       await TripsApi.addFlight(idToken, tripId, {
         flightNumber: flightData.flight.iata,
@@ -67,6 +65,7 @@ const AddFlightModal = ({ member, onClose }) => {
         longitude: flightData.longitude,
       });
 
+      onFlightUpdate();
       onClose();
     } catch (err) {
       setError('Failed to update flight. Please try again.');

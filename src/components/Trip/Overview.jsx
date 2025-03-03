@@ -10,11 +10,15 @@ const Overview = () => {
   const params = useParams();
   const [selectedMember, setSelectedMember] = useState(null);
 
-  useEffect(() => {
+  const refreshTrip = () => {
     if (user) {
       getTrip(params.tripId);
     }
-    return setTrip(null);
+  };
+
+  useEffect(() => {
+    refreshTrip(); // Fetch trip data on mount
+    return () => setTrip(null);
   }, [params.tripId, user]);
 
   const openModal = (member) => {
@@ -121,7 +125,7 @@ const Overview = () => {
         ))}
       </div>
 
-      {selectedMember && <AddFlightModal member={selectedMember} onClose={closeModal} />}
+      {selectedMember && <AddFlightModal member={selectedMember} onClose={closeModal} onFlightUpdate={refreshTrip} />}
     </div>
   );
 };
