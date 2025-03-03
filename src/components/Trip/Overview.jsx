@@ -36,14 +36,33 @@ const Overview = () => {
     return <span className="status-inactive">Inactive</span>;
   };
 
-  const renderFlightInfo = (member) => {
-    if (member.flight) {
-      return <div className="flight-info">{/* once we have api set */}</div>;
-    } else {
-      return (
-        <div className="no-flight-info">Has not submitted flight info</div>
-      );
+  const formatDateTime = (isoString) => {
+    return new Date(isoString).toLocaleString('en-US', {
+      weekday: 'long',
+      year: 'numeric',
+      month: 'long',
+      day: 'numeric',
+      hour: 'numeric',
+      minute: '2-digit',
+      hour12: true,
+      timeZoneName: 'short',
+    });
+  };
+
+  const renderFlightInfo = (member, type) => {
+    if (!member.flight) {
+      return <div className="no-flight-info">{type}: Has not submitted flight info</div>;
     }
+
+    const airport = type === 'Arrival' ? member.flight.arrivalAirport : member.flight.departAirport;
+    const time = type === 'Arrival' ? member.flight.landingTime : member.flight.takeoffTime;
+
+    return (
+      <div className="flight-info">
+        <p><strong>{type}:</strong> {airport}</p>
+        <p>{formatDateTime(time)}</p>
+      </div>
+    );
   };
 
   const renderMemberName = (member) => {
@@ -95,8 +114,8 @@ const Overview = () => {
             {renderMemberName(member)}
             <div className="trip-member-details">
               <div className="member-status">Status: {renderStatus(member)}</div>
-              <div className="arrival-departure">Arrival: {renderFlightInfo(member)}</div>
-              <div className="arrival-departure">Departure: {renderFlightInfo(member)}</div>
+              <div className="arrival-departure">Arrival: {renderFlightInfo(member, 'Arrival')}</div>
+              <div className="arrival-departure">Departure: {renderFlightInfo(member, 'Departure')}</div>
             </div>
           </button>
         ))}
