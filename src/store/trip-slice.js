@@ -3,6 +3,7 @@ import TripsApi from '../services/trips';
 
 const createTripSlice = (set, get) => ({
   current: null,
+  trips: [],
   createTrip: async (tripFields) => {
     try {
       const user = AuthApi.getUser();
@@ -10,7 +11,7 @@ const createTripSlice = (set, get) => ({
       const createdTrip = await TripsApi.createTrip(idToken, tripFields);
       set(
         ({ tripSlice }) => {
-          tripSlice.current = createdTrip;
+          tripSlice.current = { ...createdTrip, flights: [] };
         },
         false,
         'trip/newTrip',
@@ -28,7 +29,7 @@ const createTripSlice = (set, get) => ({
       const trip = await TripsApi.fetchTrip(idToken, tripId);
       set(
         ({ tripSlice }) => {
-          tripSlice.current = trip;
+          tripSlice.current = trip ? { ...trip, flights: trip.flights || [] } : { flights: [] };
         },
         false,
         'trip/getTrip',
@@ -39,6 +40,7 @@ const createTripSlice = (set, get) => ({
       throw err;
     }
   },
+
   inviteMemberByEmail: async (tripId, email) => {
     const idToken = await AuthApi.getUser().getIdToken();
     const updatedTrip = await TripsApi.inviteMember(idToken, tripId, email);
@@ -56,6 +58,7 @@ const createTripSlice = (set, get) => ({
     set(
       ({ tripSlice }) => {
         tripSlice.current = updatedTrip;
+        tripSlice.current.flights = [...(tripSlice.current.flights || []), flightData];
       },
       false,
       'trip/inviteTripMember',
@@ -64,10 +67,46 @@ const createTripSlice = (set, get) => ({
   setTrip: (trip) => {
     set(
       ({ tripSlice }) => {
-        tripSlice.current = trip;
+        tripSlice.current = trip ? { ...trip, flights: trip.flights || [] } : { flights: [] };
       },
       false,
       'trip/setTrip',
+    );
+  },
+
+  addFlightToTrip: async (flightData) => {
+    try {
+      set(
+        ({ tripSlice }) => {
+          if (!tripSlice.current) return;
+          tripSlice.current.flights = [...(tripSlice.current.flights || []), flightData];
+        },
+        false,
+        'trip/addFlightToTrip',
+      );
+    } catch (err) {
+      console.error('Error adding flight:', err);
+      throw err;
+    }
+  },
+
+  setShowFlightModal: (isOpen) => {
+    set(
+      ({ tripSlice }) => {
+        tripSlice.showFlightModal = isOpen;
+      },
+      false,
+      'trip/setShowFlightModal',
+    );
+  },
+
+  setFlightNumber: (number) => {
+    set(
+      ({ tripSlice }) => {
+        tripSlice.flightNumber = number;
+      },
+      false,
+      'trip/setFlightNumber',
     );
   },
 });
