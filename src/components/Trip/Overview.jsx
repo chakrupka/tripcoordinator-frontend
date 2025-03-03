@@ -3,6 +3,7 @@ import { useParams } from 'react-router';
 import useStore from '../../store';
 import ProgressBar from './ProgressBar';
 import AddFlightModal from './AddFlightModal';
+import dateLib from '../../libraries/date';
 
 const Overview = () => {
   const { user, anonymous } = useStore((store) => store.userSlice);
@@ -40,19 +41,6 @@ const Overview = () => {
     return <span className="status-inactive">Inactive</span>;
   };
 
-  const formatDateTime = (isoString) => {
-    return new Date(isoString).toLocaleString('en-US', {
-      weekday: 'long',
-      year: 'numeric',
-      month: 'long',
-      day: 'numeric',
-      hour: 'numeric',
-      minute: '2-digit',
-      hour12: true,
-      timeZoneName: 'short',
-    });
-  };
-
   const renderFlightInfo = (member, type) => {
     if (!member.flight) {
       return (
@@ -72,7 +60,7 @@ const Overview = () => {
     return (
       <div className="flight-info">
         <div className="airport">{airport}</div>
-        <div className="timing">{formatDateTime(time)}</div>
+        <div className="timing">{dateLib.formatDateTime(time)}</div>
       </div>
     );
   };
