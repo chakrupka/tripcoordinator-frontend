@@ -39,6 +39,27 @@ const createTripSlice = (set, get) => ({
       throw err;
     }
   },
+  updateDates: async (tripId, tripDates) => {
+    try {
+      const user = AuthApi.getUser();
+      const idToken = await user.getIdToken();
+      const updatedTrip = await TripsApi.updateDates(
+        idToken,
+        tripId,
+        tripDates,
+      );
+      set(
+        ({ tripSlice }) => {
+          tripSlice.current = updatedTrip;
+        },
+        false,
+        'trip/updateDates',
+      );
+    } catch (err) {
+      get().errorSlice.newError(err);
+      throw err;
+    }
+  },
   inviteMemberByEmail: async (tripId, email) => {
     const idToken = await AuthApi.getUser().getIdToken();
     const updatedTrip = await TripsApi.inviteMember(idToken, tripId, email);

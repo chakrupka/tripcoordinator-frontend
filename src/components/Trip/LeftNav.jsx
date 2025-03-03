@@ -6,7 +6,7 @@ import '../../style.scss';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import {
   faLayerGroup,
-  faCalendar,
+  faCalendarDays,
   faMap,
   faPersonWalkingArrowRight,
 } from '@fortawesome/free-solid-svg-icons';
@@ -31,7 +31,7 @@ const LeftNav = () => {
           to="./../dates"
           className="nav-item"
         >
-          <FontAwesomeIcon icon={faCalendar} />
+          <FontAwesomeIcon icon={faCalendarDays} />
           <p>Dates</p>
         </Link>
         <Link
