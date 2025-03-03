@@ -23,6 +23,20 @@ const fetchTrip = async (idToken, tripId) => {
   return response.data;
 };
 
+const updateDates = async (idToken, tripId, tripDates) => {
+  const response = await axios.post(
+    `${BACKEND_URL}/${tripId}/members/dates`,
+    tripDates,
+    {
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `Bearer ${idToken}`,
+      },
+    },
+  );
+  return response.data;
+};
+
 const inviteMember = async (idToken, tripId, email) => {
   const response = await axios.get(
     `${BACKEND_URL}/${tripId}/members/invite`,
@@ -64,6 +78,7 @@ const addFlight = async (idToken, tripId, flightData) => {
 export default {
   createTrip,
   fetchTrip,
+  updateDates,
   inviteMember,
   addFlight,
 };
