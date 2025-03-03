@@ -23,8 +23,9 @@ const Trip = () => {
     if (!view || !viewMap[view]) {
       if (searchParams.get('sharing')) {
         navigate(`/trips/${tripId}/overview?sharing=true`);
+      } else {
+        navigate(`/trips/${tripId}/overview`);
       }
-      navigate(`/trips/${tripId}/overview`);
     }
   }, [view]);
 
