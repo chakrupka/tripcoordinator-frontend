@@ -1,12 +1,14 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import { useParams } from 'react-router';
 import useStore from '../../store';
 import ProgressBar from './ProgressBar';
+import AddFlightModal from './AddFlightModal';
 
 const Overview = () => {
   const { user } = useStore((store) => store.userSlice);
   const { current, getTrip, setTrip } = useStore((store) => store.tripSlice);
   const params = useParams();
+  const [selectedMember, setSelectedMember] = useState(null);
 
   useEffect(() => {
     if (user) {
@@ -14,6 +16,14 @@ const Overview = () => {
     }
     return setTrip(null);
   }, [params.tripId, user]);
+
+  const openModal = (member) => {
+    setSelectedMember(member);
+  };
+
+  const closeModal = () => {
+    setSelectedMember(null);
+  };
 
   const renderStatus = (member) => {
     if (member.flight) {
@@ -52,15 +62,15 @@ const Overview = () => {
     );
   };
 
-  return current ? (
+  if (!current || !current.members) {
+    return null;
+  }
+
+  return (
     <div className="trip-container">
       <div className="trip-heading-wrapper">
         <div className="trip-heading">
-          <img
-            className="trip-image"
-            src={current.coverUrl}
-            alt="destination"
-          />
+          <img className="trip-image" src={current.coverUrl} alt="destination" />
           <div className="trip-details">
             <div className="trip-info">
               <h1>{current.tripName}</h1>
@@ -72,26 +82,29 @@ const Overview = () => {
           </div>
         </div>
       </div>
+
       <div className="trip-slider">
         {current.members.map((member) => (
-          <div className="trip-member" key={member.profile._id}>
+          <button
+            type="button"
+            className="trip-member"
+            key={member.profile._id}
+            onClick={() => openModal(member)}
+            style={{ background: 'none', border: 'none', cursor: 'pointer', textAlign: 'left' }}
+          >
             {renderMemberName(member)}
             <div className="trip-member-details">
-              <div className="member-status">
-                Status: {renderStatus(member)}
-              </div>
-              <div className="arrival-departure">
-                Arrival:{renderFlightInfo(member)}
-              </div>
-              <div className="arrival-departure">
-                Departure:{renderFlightInfo(member)}
-              </div>
+              <div className="member-status">Status: {renderStatus(member)}</div>
+              <div className="arrival-departure">Arrival: {renderFlightInfo(member)}</div>
+              <div className="arrival-departure">Departure: {renderFlightInfo(member)}</div>
             </div>
-          </div>
+          </button>
         ))}
       </div>
+
+      {selectedMember && <AddFlightModal member={selectedMember} onClose={closeModal} />}
     </div>
-  ) : null;
+  );
 };
 
 export default Overview;
