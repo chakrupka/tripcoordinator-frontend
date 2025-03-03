@@ -6,10 +6,20 @@ import useStore from '../../store';
 
 const Dates = () => {
   const [selectedDates, setSelectedDates] = useState([]);
+  const [selected, setSelected] = useState();
   const { updateDates } = useStore((store) => store.tripSlice);
   const { user } = useStore((store) => store.userSlice);
   const { current, getTrip, setTrip } = useStore((store) => store.tripSlice);
   const params = useParams();
+
+  const colorMap = new Map();
+
+  // Adding key-value pairs
+  colorMap.set(0, ['least-viable', 'No members available', 'white']);
+  colorMap.set(1, ['somewhat-viable', 'Some members available', '#af4c4c']);
+  colorMap.set(2, ['medium-viable', 'Half of members available', '#af9e4c']);
+  colorMap.set(3, ['fairly-viable', 'Most members available', '#91af4c']);
+  colorMap.set(4, ['most-viable', 'All members available', '#4caf50']);
 
   useEffect(() => {
     if (user) {
@@ -21,12 +31,10 @@ const Dates = () => {
         const date = new Date(dateStr); // Convert string to Date object
         return date.toDateString(); // Format as "Wed Mar 19 2025"
       });
-      console.log(formattedDates);
+      setSelected(!!formattedDates.length);
       setSelectedDates(formattedDates);
     }
 
-    console.log(current);
-    console.log(user);
     return setTrip(null);
   }, [params.tripId, user]);
 
@@ -35,12 +43,15 @@ const Dates = () => {
 
     e.preventDefault();
     try {
-      console.log(selectedDates);
-      console.log(...selectedDates);
       await updateDates(params.tripId, { selectedDates });
+      setSelected(true);
     } catch (err) {
       console.log(err);
     }
+  };
+
+  const handleEdit = () => {
+    setSelected(false);
   };
 
   const handleDateClick = (date) => {
@@ -53,6 +64,25 @@ const Dates = () => {
     );
   };
 
+  const renderGroupDates = ({ date, view }) => {
+    if (view === 'month') {
+      let count = 0;
+      let total = 0;
+      current.members.forEach((member) => {
+        if (member.availability.includes(new Date(date).toISOString())) {
+          count += 1;
+        }
+        if (member.availability) {
+          total += 1;
+        }
+      });
+      const result = Math.ceil((count / total) * 4);
+
+      return colorMap.get(result)[0];
+    }
+    return null;
+  };
+
   const tileClassName = ({ date, view }) => {
     if (view === 'month') {
       return selectedDates.includes(date.toDateString()) ? 'selected' : 'unselected';
@@ -61,14 +91,60 @@ const Dates = () => {
   };
 
   return current ? (
-    <div className="dates-container">
-      <div className="dates-header">
-        <h1><span>{current.tripName}</span> Possible Dates:</h1>
-      </div>
-      <Calendar onClickDay={handleDateClick} tileClassName={tileClassName} />
-      <button onClick={handleUpdateDates} className="dates-submit" type="submit">Submit Dates</button>
-
-      <p>Selected Dates: {selectedDates.join(', ')}</p>
+    <div className="dates-screen">
+      {selected ? (
+        <div className="dates-container">
+          <div className="dates-content">
+            <div className="dates-header">
+              <h1><span>{current.tripName}</span> Possible Dates:</h1>
+            </div>
+            <h2>Group Availability:</h2>
+            <Calendar tileClassName={renderGroupDates} />
+          </div>
+          <div className="dates-info">
+            <p>Best Dates for this Trip:</p>
+            <h2>Placeholder</h2>
+            <p>Availability:</p>
+            {Array.from(colorMap).reverse().map(([key, value]) => (
+              <div className="availabilities">
+                <p
+                  style={{
+                    display: 'inline-block',
+                    width: '20px',
+                    height: '20px',
+                    border: '1px solid black',
+                    borderRadius: '50%',
+                    backgroundColor: value[2],
+                    marginRight: '5px',
+                  }}
+                />
+                <p>{value[1]}</p>
+              </div>
+            ))}
+            <p>Members:</p>
+            {current.members.map((member) => (
+              <div className="availabilities">
+                <span>{member.profile.firstName}</span>
+                {member.profile._id === user._id ? (
+                  <button onClick={handleEdit} type="button">Edit your dates</button>
+                ) : (
+                  <p>{member.availability.length} {member.availability.length === 1 ? 'date' : 'dates'}</p>
+                )}
+              </div>
+            ))}
+          </div>
+        </div>
+      ) : (
+        <div className="dates-container">
+          <div className="dates-wrapper">
+            <div className="dates-header">
+              <h1><span>{current.tripName}</span> Possible Dates:</h1>
+            </div>
+            <Calendar onClickDay={handleDateClick} tileClassName={tileClassName} />
+            <button onClick={handleUpdateDates} className="dates-submit" type="submit">Submit Dates</button>
+          </div>
+        </div>
+      )}
     </div>
   ) : (<div>Loading</div>);
 };
