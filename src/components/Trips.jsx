@@ -18,7 +18,7 @@ const Trips = () => {
   const renderTripWidget = (tripDetails) => {
     const { _id, coverUrl, tripName, location, startDate, members } =
       tripDetails;
-    const numMembers = members.length;
+    const numMembers = members ? members.length : 0;
     return (
       <button
         type="button"
