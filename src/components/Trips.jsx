@@ -3,7 +3,7 @@ import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import React, { useEffect } from 'react';
 import { useNavigate } from 'react-router';
 import useStore from '../store';
-import * as dateLib from '../libraries/date';
+import dateLib from '../libraries/date';
 
 const Trips = () => {
   const { user } = useStore((store) => store.userSlice);

@@ -1,7 +1,9 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import { useParams } from 'react-router';
 import useStore from '../../store';
 import ProgressBar from './ProgressBar';
+import AddFlightModal from './AddFlightModal';
+import dateLib from '../../libraries/date';
 
 const Overview = () => {
   const { user, anonymous } = useStore((store) => store.userSlice);
@@ -9,6 +11,7 @@ const Overview = () => {
     (store) => store.tripSlice,
   );
   const params = useParams();
+  const [selectedMember, setSelectedMember] = useState(null);
 
   useEffect(() => {
     if (user) {
@@ -16,8 +19,16 @@ const Overview = () => {
     } else if (anonymous) {
       getTripAnonymously(params.tripId);
     }
-    return setTrip(null);
+    return () => setTrip(null);
   }, [params.tripId, user, anonymous]);
+
+  const openModal = (member) => {
+    setSelectedMember(member);
+  };
+
+  const closeModal = () => {
+    setSelectedMember(null);
+  };
 
   const renderStatus = (member) => {
     if (member.flight) {
@@ -30,14 +41,28 @@ const Overview = () => {
     return <span className="status-inactive">Inactive</span>;
   };
 
-  const renderFlightInfo = (member) => {
-    if (member.flight) {
-      return <div className="flight-info">{/* once we have api set */}</div>;
-    } else {
+  const renderFlightInfo = (member, type) => {
+    if (!member.flight) {
       return (
         <div className="no-flight-info">Has not submitted flight info</div>
       );
     }
+
+    const airport =
+      type === 'Arrival'
+        ? member.flight.arrivalAirport
+        : member.flight.departAirport;
+    const time =
+      type === 'Arrival'
+        ? member.flight.landingTime
+        : member.flight.takeoffTime;
+
+    return (
+      <div className="flight-info">
+        <div className="airport">{airport}</div>
+        <div className="timing">{dateLib.formatDateTime(time)}</div>
+      </div>
+    );
   };
 
   const renderMemberName = (member) => {
@@ -58,7 +83,11 @@ const Overview = () => {
     );
   };
 
-  return current ? (
+  if (!current || !current.members) {
+    return null;
+  }
+
+  return (
     <div className="trip-container">
       <div className="trip-heading-wrapper">
         <div className="trip-heading">
@@ -78,26 +107,36 @@ const Overview = () => {
           </div>
         </div>
       </div>
+
       <div className="trip-slider">
         {current.members.map((member) => (
-          <div className="trip-member" key={member.profile._id}>
+          <button
+            type="button"
+            className="trip-member"
+            key={member.profile._id}
+            onClick={() => openModal(member)}
+          >
             {renderMemberName(member)}
             <div className="trip-member-details">
               <div className="member-status">
                 Status: {renderStatus(member)}
               </div>
               <div className="arrival-departure">
-                Arrival:{renderFlightInfo(member)}
+                Arrival: {renderFlightInfo(member, 'Arrival')}
               </div>
               <div className="arrival-departure">
-                Departure:{renderFlightInfo(member)}
+                Departure: {renderFlightInfo(member, 'Departure')}
               </div>
             </div>
-          </div>
+          </button>
         ))}
       </div>
+
+      {selectedMember && (
+        <AddFlightModal member={selectedMember} onClose={closeModal} />
+      )}
     </div>
-  ) : null;
+  );
 };
 
 export default Overview;

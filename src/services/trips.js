@@ -75,16 +75,6 @@ const inviteMember = async (idToken, tripId, email) => {
   return response.data;
 };
 
-/**
- * flightData can only have the following fields:
- * - flightNumber: String (required)
- * - airline: String
- * - date: Date
- * - departCity: String
- * - destCity: String
- * - takeoffTime: Date
- * - landingTime: Date
- */
 const addFlight = async (idToken, tripId, flightData) => {
   const response = await axios.post(
     `${BACKEND_URL}/${tripId}/members/flight`,

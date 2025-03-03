@@ -26,7 +26,9 @@ const Dates = () => {
       getTrip(params.tripId);
     }
     if (current && user) {
-      const selectedMember = current.members.find((member) => member.profile._id === user._id);
+      const selectedMember = current.members.find(
+        (member) => member.profile._id === user._id,
+      );
       const formattedDates = selectedMember.availability.map((dateStr) => {
         const date = new Date(dateStr); // Convert string to Date object
         return date.toISOString().split('T')[0]; // Format back to a date
@@ -55,11 +57,11 @@ const Dates = () => {
   };
 
   const handleDateClick = (date) => {
-    const dateString = date.toISOString().split('T')[0]; // Normalize format for comparison
+    const dateString = date.toISOString().split('T')[0];
     setSelectedDates((prevDates) =>
       prevDates.includes(dateString)
-        ? prevDates.filter((d) => d !== dateString) // Remove if already selected
-        : [...prevDates, dateString], // Add if not selected
+        ? prevDates.filter((d) => d !== dateString)
+        : [...prevDates, dateString],
     );
   };
 
@@ -86,7 +88,9 @@ const Dates = () => {
 
   const tileClassName = ({ date, view }) => {
     if (view === 'month') {
-      return selectedDates.includes(new Date(date).toISOString().split('T')[0]) ? 'selected' : 'unselected';
+      return selectedDates.includes(new Date(date).toISOString().split('T')[0])
+        ? 'selected'
+        : 'unselected';
     }
     return null;
   };
@@ -97,7 +101,9 @@ const Dates = () => {
         <div className="dates-container">
           <div className="dates-content">
             <div className="dates-header">
-              <h1><span>{current.tripName}</span> Possible Dates:</h1>
+              <h1>
+                <span>{current.tripName}</span> Possible Dates:
+              </h1>
             </div>
             <h2>Group Availability:</h2>
             <Calendar tileClassName={renderGroupDates} />
@@ -106,30 +112,37 @@ const Dates = () => {
             <p>Best Dates for this Trip:</p>
             <h2>Placeholder</h2>
             <p>Availability:</p>
-            {Array.from(colorMap).reverse().map(([key, value]) => (
-              <div className="availabilities">
-                <p
-                  style={{
-                    display: 'inline-block',
-                    width: '20px',
-                    height: '20px',
-                    border: '1px solid black',
-                    borderRadius: '50%',
-                    backgroundColor: value[2],
-                    marginRight: '5px',
-                  }}
-                />
-                <p>{value[1]}</p>
-              </div>
-            ))}
+            {Array.from(colorMap)
+              .reverse()
+              .map(([key, value]) => (
+                <div className="availabilities">
+                  <p
+                    style={{
+                      display: 'inline-block',
+                      width: '20px',
+                      height: '20px',
+                      border: '1px solid black',
+                      borderRadius: '50%',
+                      backgroundColor: value[2],
+                      marginRight: '5px',
+                    }}
+                  />
+                  <p>{value[1]}</p>
+                </div>
+              ))}
             <p>Members:</p>
             {current.members.map((member) => (
               <div className="availabilities">
                 <span>{member.profile.firstName}</span>
                 {member.profile._id === user._id ? (
-                  <button onClick={handleEdit} type="button">Edit your dates</button>
+                  <button onClick={handleEdit} type="button">
+                    Edit your dates
+                  </button>
                 ) : (
-                  <p>{member.availability.length} {member.availability.length === 1 ? 'date' : 'dates'}</p>
+                  <p>
+                    {member.availability.length}{' '}
+                    {member.availability.length === 1 ? 'date' : 'dates'}
+                  </p>
                 )}
               </div>
             ))}
@@ -139,15 +152,28 @@ const Dates = () => {
         <div className="dates-container">
           <div className="dates-wrapper">
             <div className="dates-header">
-              <h1><span>{current.tripName}</span> Possible Dates:</h1>
+              <h1>
+                <span>{current.tripName}</span> Possible Dates:
+              </h1>
             </div>
-            <Calendar onClickDay={handleDateClick} tileClassName={tileClassName} />
-            <button onClick={handleUpdateDates} className="dates-submit" type="submit">Submit Dates</button>
+            <Calendar
+              onClickDay={handleDateClick}
+              tileClassName={tileClassName}
+            />
+            <button
+              onClick={handleUpdateDates}
+              className="dates-submit"
+              type="submit"
+            >
+              Submit Dates
+            </button>
           </div>
         </div>
       )}
     </div>
-  ) : (<div>Loading</div>);
+  ) : (
+    <div>Loading</div>
+  );
 };
 
 export default Dates;

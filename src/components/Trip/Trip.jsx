@@ -3,6 +3,7 @@ import { Link, useNavigate, useParams, useSearchParams } from 'react-router';
 import LeftNav from './LeftNav';
 import Overview from './Overview';
 import Dates from './Dates';
+import MapView from './MapView';
 import AuthApi from '../../services/auth';
 import useStore from '../../store';
 
@@ -16,7 +17,7 @@ const Trip = () => {
   const viewMap = {
     overview: <Overview />,
     dates: <Dates />,
-    map: <div>Loading</div>,
+    map: <MapView />,
   };
 
   useEffect(() => {
