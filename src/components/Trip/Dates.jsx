@@ -25,6 +25,8 @@ const Dates = () => {
     if (user && current === null) {
       getTrip(params.tripId);
     }
+    console.log(user);
+    console.log(current);
     if (current && user) {
       const selectedMember = current.members.find((member) => member.profile._id === user._id);
       const formattedDates = selectedMember.availability.map((dateStr) => {
@@ -36,7 +38,7 @@ const Dates = () => {
     }
 
     // return setTrip(trip);
-  }, [params.tripId, current, user]);
+  }, [params.tripId, current, user, selected]);
 
   const handleUpdateDates = async (e) => {
     // need to do better error handling / form verification here
@@ -69,7 +71,10 @@ const Dates = () => {
       let count = 0;
       let total = 0;
       current.members.forEach((member) => {
-        if (member.availability.includes(new Date(date).toISOString())) {
+        const isDateInAvailability = member.availability.some((tempDate) =>
+          tempDate.startsWith(new Date(date).toISOString().split('T')[0]),
+        );
+        if (isDateInAvailability) {
           count += 1;
         }
         if (member.availability) {
@@ -77,7 +82,6 @@ const Dates = () => {
         }
       });
       const result = Math.ceil((count / total) * 4);
-
       return colorMap.get(result)[0];
     }
     return null;
