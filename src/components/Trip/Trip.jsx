@@ -12,6 +12,7 @@ const Trip = () => {
   const viewMap = {
     overview: <Overview />,
     dates: <Dates />,
+    map: <div>Loading</div>,
   };
 
   useEffect(() => {
