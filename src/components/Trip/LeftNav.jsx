@@ -1,4 +1,3 @@
-/* eslint-disable import/no-extraneous-dependencies */
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { useParams } from 'react-router';
@@ -9,11 +8,33 @@ import {
   faCalendar,
   faMap,
   faPersonWalkingArrowRight,
+  faArrowRightToBracket,
 } from '@fortawesome/free-solid-svg-icons';
+import useStore from '../../store';
 
 const LeftNav = () => {
-  const params = useParams();
-  const { view } = params;
+  const { user, anonymous } = useStore((store) => store.userSlice);
+  const { view } = useParams();
+
+  const renderTripAction = () => {
+    if (user === undefined) {
+      return null;
+    } else if (anonymous) {
+      return (
+        <>
+          <FontAwesomeIcon icon={faArrowRightToBracket} />
+          <p>Join Group</p>
+        </>
+      );
+    } else {
+      return (
+        <>
+          <FontAwesomeIcon icon={faPersonWalkingArrowRight} />
+          <p>Leave Group</p>
+        </>
+      );
+    }
+  };
 
   return (
     <nav className="left-nav">
@@ -44,8 +65,7 @@ const LeftNav = () => {
         </Link>
       </div>
       <Link className="nav-item leave" to="/#">
-        <FontAwesomeIcon icon={faPersonWalkingArrowRight} />
-        <p>Leave Group</p>
+        {renderTripAction()}
       </Link>
     </nav>
   );

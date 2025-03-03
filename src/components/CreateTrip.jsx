@@ -32,7 +32,9 @@ const CreateTrip = () => {
     try {
       const coverImgUrl = await uploadImage(img.file);
       const trip = await createTrip({ ...tripDetails, coverUrl: coverImgUrl });
-      setTripUrl(`${window.location.origin}/trips/${trip._id}?shared=true`);
+      setTripUrl(
+        `${window.location.origin}/trips/${trip._id}/overview?sharing=true`,
+      );
       setViewNext(true);
     } catch (err) {
       console.log(err);

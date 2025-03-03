@@ -23,8 +23,32 @@ const fetchTrip = async (idToken, tripId) => {
   return response.data;
 };
 
+const fetchTripAnonymously = async (idToken, tripId) => {
+  const response = await axios.get(`${BACKEND_URL}/${tripId}?anonymous=true`, {
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${idToken}`,
+    },
+  });
+  return response.data;
+};
+
+const joinTrip = async (idToken, tripId) => {
+  const response = await axios.post(
+    `${BACKEND_URL}/${tripId}/members/join`,
+    {},
+    {
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `Bearer ${idToken}`,
+      },
+    },
+  );
+  return response.data;
+};
+
 const inviteMember = async (idToken, tripId, email) => {
-  const response = await axios.get(
+  const response = await axios.post(
     `${BACKEND_URL}/${tripId}/members/invite`,
     email,
     {
@@ -48,7 +72,7 @@ const inviteMember = async (idToken, tripId, email) => {
  * - landingTime: Date
  */
 const addFlight = async (idToken, tripId, flightData) => {
-  const response = await axios.get(
+  const response = await axios.post(
     `${BACKEND_URL}/${tripId}/members/invite`,
     flightData,
     {
@@ -64,6 +88,8 @@ const addFlight = async (idToken, tripId, flightData) => {
 export default {
   createTrip,
   fetchTrip,
+  fetchTripAnonymously,
+  joinTrip,
   inviteMember,
   addFlight,
 };
