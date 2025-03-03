@@ -1,10 +1,13 @@
 import React, { useEffect, useState } from 'react';
-import { useNavigate } from 'react-router';
+import { useNavigate, useSearchParams } from 'react-router';
 import useStore from '../store';
 
 const Login = () => {
-  const { user, signIn } = useStore((store) => store.userSlice);
+  const { user, signIn, signInAndJoinTrip } = useStore(
+    (store) => store.userSlice,
+  );
   const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
 
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -21,8 +24,12 @@ const Login = () => {
     setError(null);
 
     try {
-      const signedInUser = await signIn(email, password);
-      if (signedInUser) {
+      const tripId = searchParams.get('redirect');
+      if (tripId) {
+        await signInAndJoinTrip(email, password, tripId);
+        navigate(`/trips/${tripId}/overview`);
+      } else {
+        await signIn(email, password);
         navigate('/trips');
       }
     } catch (err) {
@@ -58,7 +65,15 @@ const Login = () => {
         {error && <p className="login-error">{error}</p>}
         <p className="login-footer">
           Don&apos;t have an account?&nbsp;
-          <a href="/signup">Sign up</a>
+          <a
+            href={
+              searchParams.get('redirect')
+                ? `/signup?redirect=${searchParams.get('redirect')}`
+                : '/signup'
+            }
+          >
+            Sign up
+          </a>
         </p>
       </div>
     </div>

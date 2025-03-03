@@ -16,9 +16,8 @@ const Trips = () => {
   }, [user]);
 
   const renderTripWidget = (tripDetails) => {
-    const { _id, coverUrl, tripName, location, startDate, members } =
+    const { _id, coverUrl, tripName, location, startDate, membersCount } =
       tripDetails;
-    const numMembers = members ? members.length : 0;
     return (
       <button
         type="button"
@@ -41,7 +40,7 @@ const Trips = () => {
               &nbsp;{/* not yet implemented */}
             </div>
             <div className="members">
-              {numMembers} member{numMembers > 1 ? 's' : ''}
+              {membersCount} member{membersCount > 1 ? 's' : ''}
             </div>
           </div>
         </div>

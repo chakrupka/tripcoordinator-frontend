@@ -5,21 +5,25 @@ import ProgressBar from './ProgressBar';
 import AddFlightModal from './AddFlightModal';
 
 const Overview = () => {
-  const { user } = useStore((store) => store.userSlice);
-  const { current, getTrip, setTrip } = useStore((store) => store.tripSlice);
+  const { user, anonymous } = useStore((store) => store.userSlice);
+  const { current, getTrip, getTripAnonymously, setTrip } = useStore(
+    (store) => store.tripSlice,
+  );
   const params = useParams();
   const [selectedMember, setSelectedMember] = useState(null);
 
   const refreshTrip = () => {
     if (user) {
       getTrip(params.tripId);
+    } else if (anonymous) {
+      getTripAnonymously(params.tripId);
     }
   };
 
   useEffect(() => {
     refreshTrip(); // Fetch trip data on mount
     return () => setTrip(null);
-  }, [params.tripId, user]);
+  }, [params.tripId, user, anonymous]);
 
   const openModal = (member) => {
     setSelectedMember(member);
@@ -70,13 +74,15 @@ const Overview = () => {
   };
 
   const renderMemberName = (member) => {
-    const isUser = member.profile._id === user._id;
-    if (isUser) {
-      return (
-        <div className="trip-member-name" id="user">
-          You
-        </div>
-      );
+    if (user) {
+      const isUser = member.profile._id === user._id;
+      if (isUser) {
+        return (
+          <div className="trip-member-name" id="user">
+            You
+          </div>
+        );
+      }
     }
     return (
       <div className="trip-member-name">

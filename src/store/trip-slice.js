@@ -40,10 +40,26 @@ const createTripSlice = (set, get) => ({
       throw err;
     }
   },
+  getTripAnonymously: async (tripId) => {
+    try {
+      const idToken = await AuthApi.getUser().getIdToken();
+      const trip = await TripsApi.fetchTripAnonymously(idToken, tripId);
+      set(
+        ({ tripSlice }) => {
+          tripSlice.current = trip;
+        },
+        false,
+        'trip/getTripAnonymously',
+      );
+      return trip;
+    } catch (err) {
+      get().errorSlice.newError(err);
+      throw err;
+    }
+  },
   updateDates: async (tripId, tripDates) => {
     try {
-      const user = AuthApi.getUser();
-      const idToken = await user.getIdToken();
+      const idToken = await AuthApi.getUser().getIdToken();
       const updatedTrip = await TripsApi.updateDates(
         idToken,
         tripId,
