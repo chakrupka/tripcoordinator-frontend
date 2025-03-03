@@ -25,20 +25,18 @@ const Dates = () => {
     if (user && current === null) {
       getTrip(params.tripId);
     }
-    console.log(user);
-    console.log(current);
     if (current && user) {
       const selectedMember = current.members.find((member) => member.profile._id === user._id);
       const formattedDates = selectedMember.availability.map((dateStr) => {
         const date = new Date(dateStr); // Convert string to Date object
-        return date.toDateString(); // Format as "Wed Mar 19 2025"
+        return date.toISOString().split('T')[0]; // Format back to a date
       });
       setSelected(!!formattedDates.length);
       setSelectedDates(formattedDates);
     }
 
     // return setTrip(trip);
-  }, [params.tripId, current, user, selected]);
+  }, [params.tripId, current, user]);
 
   const handleUpdateDates = async (e) => {
     // need to do better error handling / form verification here
@@ -57,8 +55,7 @@ const Dates = () => {
   };
 
   const handleDateClick = (date) => {
-    const dateString = date.toDateString(); // Normalize format for comparison
-
+    const dateString = date.toISOString().split('T')[0]; // Normalize format for comparison
     setSelectedDates((prevDates) =>
       prevDates.includes(dateString)
         ? prevDates.filter((d) => d !== dateString) // Remove if already selected
@@ -89,7 +86,7 @@ const Dates = () => {
 
   const tileClassName = ({ date, view }) => {
     if (view === 'month') {
-      return selectedDates.includes(date.toDateString()) ? 'selected' : 'unselected';
+      return selectedDates.includes(new Date(date).toISOString().split('T')[0]) ? 'selected' : 'unselected';
     }
     return null;
   };
