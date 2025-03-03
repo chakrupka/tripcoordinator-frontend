@@ -3,7 +3,9 @@ import { useNavigate, useSearchParams } from 'react-router';
 import useStore from '../store';
 
 const Login = () => {
-  const { user, signIn } = useStore((store) => store.userSlice);
+  const { user, signIn, signInAndJoinTrip } = useStore(
+    (store) => store.userSlice,
+  );
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
 
@@ -22,13 +24,13 @@ const Login = () => {
     setError(null);
 
     try {
-      const signedInUser = await signIn(email, password);
-      if (signedInUser) {
-        if (searchParams.get('redirect')) {
-          navigate(`/trips/${searchParams.get('redirect')}/overview`);
-        } else {
-          navigate('/trips');
-        }
+      const tripId = searchParams.get('redirect');
+      if (tripId) {
+        await signInAndJoinTrip(email, password, tripId);
+        navigate(`/trips/${tripId}/overview`);
+      } else {
+        await signIn(email, password);
+        navigate('/trips');
       }
     } catch (err) {
       setError('Invalid email or password. Please try again.');

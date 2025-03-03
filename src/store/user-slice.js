@@ -75,6 +75,25 @@ const createUserSlice = (set, get) => ({
       throw err;
     }
   },
+  signInAndJoinTrip: async (email, password, tripId) => {
+    try {
+      const idToken = await AuthApi.signInUser(email, password);
+      await TripsApi.joinTrip(idToken, tripId);
+      const databaseUser = await UserApi.fetchOwnUser(idToken);
+      set(
+        ({ userSlice }) => {
+          userSlice.user = databaseUser;
+          userSlice.anonymous = false;
+        },
+        false,
+        'user/signInAndJoinTrip',
+      );
+      return databaseUser;
+    } catch (err) {
+      get().errorSlice.newError(err);
+      throw err;
+    }
+  },
   signOut: async () => {
     try {
       await AuthApi.signOutUser();
