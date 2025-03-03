@@ -24,14 +24,16 @@ const AnimatedFlightPath = ({ from, to }) => {
   useEffect(() => {
     const straightLineCoords = [from, to];
 
-    const flightPath = L.polyline.antPath(straightLineCoords, {
-      delay: 800,
-      dashArray: [10, 20],
-      weight: 5,
-      color: 'blue',
-      pulseColor: 'white',
-      opacity: 0.7,
-    }).addTo(map);
+    const flightPath = L.polyline
+      .antPath(straightLineCoords, {
+        delay: 800,
+        dashArray: [10, 20],
+        weight: 5,
+        color: 'blue',
+        pulseColor: 'white',
+        opacity: 0.7,
+      })
+      .addTo(map);
 
     const arrowDecorator = L.polylineDecorator(L.polyline(straightLineCoords), {
       patterns: [

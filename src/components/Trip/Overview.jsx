@@ -12,16 +12,12 @@ const Overview = () => {
   const params = useParams();
   const [selectedMember, setSelectedMember] = useState(null);
 
-  const refreshTrip = () => {
+  useEffect(() => {
     if (user) {
       getTrip(params.tripId);
     } else if (anonymous) {
       getTripAnonymously(params.tripId);
     }
-  };
-
-  useEffect(() => {
-    refreshTrip(); // Fetch trip data on mount
     return () => setTrip(null);
   }, [params.tripId, user, anonymous]);
 
@@ -59,16 +55,24 @@ const Overview = () => {
 
   const renderFlightInfo = (member, type) => {
     if (!member.flight) {
-      return <div className="no-flight-info">{type}: Has not submitted flight info</div>;
+      return (
+        <div className="no-flight-info">Has not submitted flight info</div>
+      );
     }
 
-    const airport = type === 'Arrival' ? member.flight.arrivalAirport : member.flight.departAirport;
-    const time = type === 'Arrival' ? member.flight.landingTime : member.flight.takeoffTime;
+    const airport =
+      type === 'Arrival'
+        ? member.flight.arrivalAirport
+        : member.flight.departAirport;
+    const time =
+      type === 'Arrival'
+        ? member.flight.landingTime
+        : member.flight.takeoffTime;
 
     return (
       <div className="flight-info">
-        <p><strong>{type}:</strong> {airport}</p>
-        <p>{formatDateTime(time)}</p>
+        <div className="airport">{airport}</div>
+        <div className="timing">{formatDateTime(time)}</div>
       </div>
     );
   };
@@ -99,7 +103,11 @@ const Overview = () => {
     <div className="trip-container">
       <div className="trip-heading-wrapper">
         <div className="trip-heading">
-          <img className="trip-image" src={current.coverUrl} alt="destination" />
+          <img
+            className="trip-image"
+            src={current.coverUrl}
+            alt="destination"
+          />
           <div className="trip-details">
             <div className="trip-info">
               <h1>{current.tripName}</h1>
@@ -119,19 +127,26 @@ const Overview = () => {
             className="trip-member"
             key={member.profile._id}
             onClick={() => openModal(member)}
-            style={{ background: 'none', border: 'none', cursor: 'pointer', textAlign: 'left' }}
           >
             {renderMemberName(member)}
             <div className="trip-member-details">
-              <div className="member-status">Status: {renderStatus(member)}</div>
-              <div className="arrival-departure">Arrival: {renderFlightInfo(member, 'Arrival')}</div>
-              <div className="arrival-departure">Departure: {renderFlightInfo(member, 'Departure')}</div>
+              <div className="member-status">
+                Status: {renderStatus(member)}
+              </div>
+              <div className="arrival-departure">
+                Arrival: {renderFlightInfo(member, 'Arrival')}
+              </div>
+              <div className="arrival-departure">
+                Departure: {renderFlightInfo(member, 'Departure')}
+              </div>
             </div>
           </button>
         ))}
       </div>
 
-      {selectedMember && <AddFlightModal member={selectedMember} onClose={closeModal} onFlightUpdate={refreshTrip} />}
+      {selectedMember && (
+        <AddFlightModal member={selectedMember} onClose={closeModal} />
+      )}
     </div>
   );
 };

@@ -15,7 +15,7 @@ const MapView = () => {
   const flights = [
     {
       id: 1,
-      from: { name: 'New York City', coords: [40.7128, -74.0060] },
+      from: { name: 'New York City', coords: [40.7128, -74.006] },
       to: { name: 'Los Angeles', coords: [34.0522, -118.2437] },
     },
     {
