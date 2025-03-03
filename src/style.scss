@@ -687,7 +687,9 @@ nav {
             font-size: 0.9rem;
 
             .flight-info {
-              display: none;
+              margin-top: 0.5rem;
+              font-size: 1rem;
+              @include fontNunito($grey-soft, bold);
             }
             .no-flight-info {
               margin-top: 0.5rem;
