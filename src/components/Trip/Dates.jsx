@@ -31,7 +31,7 @@ const Dates = () => {
       );
       const formattedDates = selectedMember.availability.map((dateStr) => {
         const date = new Date(dateStr); // Convert string to Date object
-        return date.toDateString(); // Format as "Wed Mar 19 2025"
+        return date.toISOString().split('T')[0]; // Format back to a date
       });
       setSelected(!!formattedDates.length);
       setSelectedDates(formattedDates);
@@ -57,13 +57,11 @@ const Dates = () => {
   };
 
   const handleDateClick = (date) => {
-    const dateString = date.toDateString(); // Normalize format for comparison
-
-    setSelectedDates(
-      (prevDates) =>
-        prevDates.includes(dateString)
-          ? prevDates.filter((d) => d !== dateString) // Remove if already selected
-          : [...prevDates, dateString], // Add if not selected
+    const dateString = date.toISOString().split('T')[0];
+    setSelectedDates((prevDates) =>
+      prevDates.includes(dateString)
+        ? prevDates.filter((d) => d !== dateString)
+        : [...prevDates, dateString],
     );
   };
 
@@ -72,7 +70,10 @@ const Dates = () => {
       let count = 0;
       let total = 0;
       current.members.forEach((member) => {
-        if (member.availability.includes(new Date(date).toISOString())) {
+        const isDateInAvailability = member.availability.some((tempDate) =>
+          tempDate.startsWith(new Date(date).toISOString().split('T')[0]),
+        );
+        if (isDateInAvailability) {
           count += 1;
         }
         if (member.availability) {
@@ -80,7 +81,6 @@ const Dates = () => {
         }
       });
       const result = Math.ceil((count / total) * 4);
-
       return colorMap.get(result)[0];
     }
     return null;
@@ -88,7 +88,7 @@ const Dates = () => {
 
   const tileClassName = ({ date, view }) => {
     if (view === 'month') {
-      return selectedDates.includes(date.toDateString())
+      return selectedDates.includes(new Date(date).toISOString().split('T')[0])
         ? 'selected'
         : 'unselected';
     }
