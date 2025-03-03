@@ -16,10 +16,14 @@ const Trip = () => {
   const viewMap = {
     overview: <Overview />,
     dates: <Dates />,
+    map: <div>Loading</div>,
   };
 
   useEffect(() => {
     if (!view || !viewMap[view]) {
+      if (searchParams.get('sharing')) {
+        navigate(`/trips/${tripId}/overview?sharing=true`);
+      }
       navigate(`/trips/${tripId}/overview`);
     }
   }, [view]);
