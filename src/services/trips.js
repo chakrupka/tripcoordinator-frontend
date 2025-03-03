@@ -48,7 +48,7 @@ const inviteMember = async (idToken, tripId, email) => {
  * - landingTime: Date
  */
 const addFlight = async (idToken, tripId, flightData) => {
-  const response = await axios.get(
+  const response = await axios.post(
     `${BACKEND_URL}/${tripId}/members/invite`,
     flightData,
     {
