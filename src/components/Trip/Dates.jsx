@@ -9,7 +9,7 @@ const Dates = () => {
   const [selected, setSelected] = useState();
   const { updateDates } = useStore((store) => store.tripSlice);
   const { user } = useStore((store) => store.userSlice);
-  const { current, getTrip, setTrip } = useStore((store) => store.tripSlice);
+  const { current, getTrip } = useStore((store) => store.tripSlice);
   const params = useParams();
 
   const colorMap = new Map();
@@ -22,7 +22,7 @@ const Dates = () => {
   colorMap.set(4, ['most-viable', 'All members available', '#4caf50']);
 
   useEffect(() => {
-    if (user) {
+    if (user && current === null) {
       getTrip(params.tripId);
     }
     if (current && user) {
@@ -35,8 +35,8 @@ const Dates = () => {
       setSelectedDates(formattedDates);
     }
 
-    return setTrip(null);
-  }, [params.tripId, user]);
+    // return setTrip(trip);
+  }, [params.tripId, current, user]);
 
   const handleUpdateDates = async (e) => {
     // need to do better error handling / form verification here
