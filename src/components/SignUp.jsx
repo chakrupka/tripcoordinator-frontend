@@ -1,6 +1,9 @@
-import React, { useState } from 'react';
-import { useNavigate } from 'react-router';
+import React, { useState, useEffect } from 'react';
+import { useParams, useNavigate } from 'react-router';
 import useStore from '../store';
+import LeftNav from './SideNav';
+import Overview from './Trip/Overview';
+import Dates from './Trip/Dates';
 
 const SignUp = () => {
   const { createUser } = useStore((store) => store.userSlice);
@@ -13,6 +16,21 @@ const SignUp = () => {
     lastName: '',
   });
   const [error, setError] = useState(null);
+
+  const params = useParams();
+  const { tripId, view } = params;
+
+  const viewMap = {
+    overview: <Overview />,
+    dates: <Dates />,
+    map: <div>Loading</div>,
+  };
+
+  useEffect(() => {
+    if (!view || !viewMap[view]) {
+      navigate(`/trips/${tripId}/overview`);
+    }
+  }, [view]);
 
   const handleSignUp = async (e) => {
     e.preventDefault();
@@ -40,6 +58,7 @@ const SignUp = () => {
 
   return (
     <div className="login-page">
+      {view && <LeftNav view={view} />}
       <div className="login-container">
         <h2>Sign Up</h2>
         <form onSubmit={handleSignUp}>

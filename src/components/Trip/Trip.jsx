@@ -1,6 +1,7 @@
 import React, { useEffect } from 'react';
 import { useNavigate, useParams } from 'react-router';
-import LeftNav from './LeftNav';
+// import LeftNav from './LeftNav';
+import SideNav from '../SideNav';
 import Overview from './Overview';
 import Dates from './Dates';
 
@@ -23,7 +24,8 @@ const Trip = () => {
 
   return (
     <div className="trip-screen">
-      {view && <LeftNav view={view} />}
+      {/* {view && <LeftNav view={view} />} */}
+      {view && <SideNav view={view} />}
       {viewMap[view]}
     </div>
   );

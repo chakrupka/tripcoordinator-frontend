@@ -1,6 +1,83 @@
+// /* eslint-disable import/no-extraneous-dependencies */
+// import React from 'react';
+// import { Link } from 'react-router-dom';
+// import '../style.scss';
+// import CalendarIcon from './icon_components/CalendarIcon';
+// import OverviewIcon from './icon_components/OverviewIcon';
+// import MapIcon from './icon_components/MapIcon';
+// import LeaveGroupIcon from './icon_components/LeaveGroupIcon';
+
+// const LeftNav = () => {
+//   return (
+//     <nav className="left-nav">
+//       <div className="nav-main">
+//         <div className="nav-item">
+//           <Link to="/overview" className="icon-link">
+//             <div className="icon-wrapper">
+//               <OverviewIcon
+//                 active="true"
+//                 strokecolor="#2C2C2C"
+//                 color="#2C2C2C"
+//               />
+//             </div>
+//           </Link>
+//           <Link to="/overview" className="nav-text">
+//             Overview
+//           </Link>
+//         </div>
+//         <div className="nav-item">
+//           <Link to="/dates-view" className="icon-link">
+//             <div className="icon-wrapper">
+//               <CalendarIcon
+//                 active="true"
+//                 strokecolor="#2C2C2C"
+//                 color="#2C2C2C"
+//               />
+//             </div>
+//           </Link>
+//           <Link to="/dates" className="nav-text">
+//             Dates
+//           </Link>
+//         </div>
+//         <div className="nav-item">
+//           <Link to="/map-view" className="icon-link">
+//             <div className="icon-wrapper">
+//               <MapIcon
+//                 active="true"
+//                 strokecolor="#2C2C2C"
+//                 color="#2C2C2C"
+//                 fillcolor="#E8EFF5"
+//               />
+//             </div>
+//           </Link>
+//           <Link to="/map" className="nav-text">
+//             Map View
+//           </Link>
+//         </div>
+//       </div>
+//       <div className="nav-item leave">
+//         <Link to="/trips" className="icon-link">
+//           <div className="icon-wrapper">
+//             <LeaveGroupIcon
+//               active="true"
+//               strokecolor="#2C2C2C"
+//               color="#2C2C2C"
+//             />
+//           </div>
+//         </Link>
+//         <Link to="/trips" className="nav-text">
+//           Leave Group
+//         </Link>
+//       </div>
+//     </nav>
+//   );
+// };
+
+// export default LeftNav;
+
 /* eslint-disable import/no-extraneous-dependencies */
 import React from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useParams } from 'react-router-dom';
 import '../style.scss';
 import CalendarIcon from './icon_components/CalendarIcon';
 import OverviewIcon from './icon_components/OverviewIcon';
@@ -8,16 +85,19 @@ import MapIcon from './icon_components/MapIcon';
 import LeaveGroupIcon from './icon_components/LeaveGroupIcon';
 
 const LeftNav = () => {
+  // Extract the "view" parameter from the URL
+  const { view } = useParams();
+
   return (
     <nav className="left-nav">
       <div className="nav-main">
         <div className="nav-item">
-          <Link to="/overview" className="icon-link">
+          <Link to="./../overview" className="icon-link">
             <div className="icon-wrapper">
               <OverviewIcon
-                active="true"
-                strokecolor="#2C2C2C"
-                color="#2C2C2C"
+                active={view === 'overview' ? 'true' : 'false'}
+                strokecolor={view === 'overview' ? '#1d5d9b' : '#2C2C2C'}
+                color={view === 'overview' ? '#1d5d9b' : '#2C2C2C'}
               />
             </div>
           </Link>
@@ -26,12 +106,12 @@ const LeftNav = () => {
           </Link>
         </div>
         <div className="nav-item">
-          <Link to="/dates-view" className="icon-link">
+          <Link to="./../dates" className="icon-link">
             <div className="icon-wrapper">
               <CalendarIcon
-                active="true"
-                strokecolor="#2C2C2C"
-                color="#2C2C2C"
+                active={view === 'dates' ? 'true' : 'false'}
+                strokecolor={view === 'dates' ? '#1d5d9b' : '#2C2C2C'}
+                color={view === 'dates' ? '#1d5d9b' : '#2C2C2C'}
               />
             </div>
           </Link>
@@ -40,12 +120,12 @@ const LeftNav = () => {
           </Link>
         </div>
         <div className="nav-item">
-          <Link to="/map-view" className="icon-link">
+          <Link to="./../map" className="icon-link">
             <div className="icon-wrapper">
               <MapIcon
-                active="true"
-                strokecolor="#2C2C2C"
-                color="#2C2C2C"
+                active={view === 'map' ? 'true' : 'false'}
+                strokecolor={view === 'map' ? '#1d5d9b' : '#2C2C2C'}
+                color={view === 'map' ? '#1d5d9b' : '#2C2C2C'}
                 fillcolor="#E8EFF5"
               />
             </div>
@@ -56,10 +136,11 @@ const LeftNav = () => {
         </div>
       </div>
       <div className="nav-item leave">
-        <Link to="/trips" className="icon-link">
+        <Link to="/#" className="icon-link">
           <div className="icon-wrapper">
             <LeaveGroupIcon
-              active="true"
+              // Optionally, you can decide whether to use view for the Leave Group as well
+              active={view === 'leave' ? 'true' : 'false'}
               strokecolor="#2C2C2C"
               color="#2C2C2C"
             />
