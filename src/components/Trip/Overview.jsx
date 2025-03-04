@@ -120,12 +120,12 @@ const Overview = () => {
             <div className="trip-member-details">
               <div className="member-status">
                 Status: {renderStatus(member)}
+                <div className="arrival-departure">
+                  Departure: {renderFlightInfo(member, 'Departure')}
+                </div>
               </div>
               <div className="arrival-departure">
                 Arrival: {renderFlightInfo(member, 'Arrival')}
-              </div>
-              <div className="arrival-departure">
-                Departure: {renderFlightInfo(member, 'Departure')}
               </div>
             </div>
           </button>
