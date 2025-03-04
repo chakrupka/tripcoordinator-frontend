@@ -1,49 +1,41 @@
-/**
- * AnimatedFlightPath Component
- *
- * React-Leaflet component creates an animated flight path between two points
- * using a straight line. The path is animated using `leaflet-ant-path`, and arrows
- * are added along the path using `leaflet-polylinedecorator` to indicate direction.
- *
- * Features:
- * - Draws an animated dashed flight path.
- * - Uses a straight-line connection between two coordinates.
- * - Adds an arrow at the midpoint of the path to show direction.
- * - Automatically cleans up layers when unmounted.
- */
-
 import { useEffect } from 'react';
 import { useMap } from 'react-leaflet';
 import L from 'leaflet';
 import 'leaflet-ant-path';
 import 'leaflet-polylinedecorator';
 
+const createArc = (from, to) => {
+  const latlng1 = L.latLng(from);
+  const latlng2 = L.latLng(to);
+  const midLat = (latlng1.lat + latlng2.lat) / 2 + 5;
+
+  return [latlng1, L.latLng(midLat, (latlng1.lng + latlng2.lng) / 2), latlng2];
+};
+
 const AnimatedFlightPath = ({ from, to }) => {
   const map = useMap();
 
   useEffect(() => {
-    const straightLineCoords = [from, to];
+    const arcCoords = createArc(from, to);
 
-    const flightPath = L.polyline
-      .antPath(straightLineCoords, {
-        delay: 800,
-        dashArray: [10, 20],
-        weight: 5,
-        color: 'blue',
-        pulseColor: 'white',
-        opacity: 0.7,
-      })
-      .addTo(map);
+    const flightPath = L.polyline.antPath(arcCoords, {
+      delay: 300,
+      dashArray: [20, 30],
+      weight: 6,
+      color: '#00bfff',
+      pulseColor: 'white',
+      opacity: 0.9,
+    }).addTo(map);
 
-    const arrowDecorator = L.polylineDecorator(L.polyline(straightLineCoords), {
+    const arrowDecorator = L.polylineDecorator(L.polyline(arcCoords), {
       patterns: [
         {
           offset: '50%',
           repeat: 0,
           symbol: L.Symbol.arrowHead({
-            pixelSize: 10,
+            pixelSize: 25,
             polygon: false,
-            pathOptions: { stroke: true, color: 'black' },
+            pathOptions: { stroke: true, color: 'white', weight: 3 },
           }),
         },
       ],
