@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import useStore from '../../store';
 import FlightsApi from '../../services/flights';
+import dateLib from '../../libraries/date';
 
 const AddFlightModal = ({ member, onClose }) => {
   const { current, addMemberFlight } = useStore((store) => store.tripSlice);
@@ -77,9 +78,13 @@ const AddFlightModal = ({ member, onClose }) => {
             </p>
             <p>
               <strong>Departure:</strong> {member.flight.departAirport}
+              <br />
+              {dateLib.formatDateTime(member.flight.takeoffTime)}
             </p>
             <p>
               <strong>Arrival:</strong> {member.flight.arrivalAirport}
+              <br />
+              {dateLib.formatDateTime(member.flight.landingTime)}
             </p>
             <p>
               <strong>Status:</strong> {member.flight.flightStatus || 'Booked'}
@@ -123,9 +128,13 @@ const AddFlightModal = ({ member, onClose }) => {
             </p>
             <p>
               <strong>Departure:</strong> {flightData.departure.airport}
+              <br />
+              <span>{dateLib.formatDateTime(flightData.departure.estimated)}</span>
             </p>
             <p>
               <strong>Arrival:</strong> {flightData.arrival.airport}
+              <br />
+              <span>{dateLib.formatDateTime(flightData.arrival.estimated)}</span>
             </p>
             <p>
               <strong>Status:</strong> {flightData.flight_status}
