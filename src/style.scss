@@ -990,6 +990,36 @@ nav {
   }
 }
 
+.react-calendar {
+  width: 800px !important;
+  height: 600px !important;
+  font-size: 1.2rem !important;
+  border-radius: 12px !important;
+  // background-color: $blue-soft !important;
+  background: radial-gradient(
+    circle,
+    rgb(115, 175, 244),
+    $blue-soft
+  ) !important;
+  border: none !important;
+  padding: 16px !important;
+
+  .react-calendar__tile {
+    padding-top: 25px !important;
+    padding-bottom: 25px !important;
+    border: 1px solid grey !important;
+  }
+
+  .react-calendar__tile:hover {
+    background-color: $white-grey !important;
+  }
+
+  .react-calendar__navigation button {
+    font-size: 1.5rem; /* Make navigation buttons bigger */
+    padding: 10px;
+  }
+}
+
 .dates-calendar {
   width: calc(100% - 150px);
   height: 100%;
@@ -1004,17 +1034,20 @@ nav {
 
 .selected,
 .most-viable {
-  background-color: #4caf50 !important;
+  // background-color: #4caf50 !important;
+  background: radial-gradient(circle, #1f9723, #4caf50) !important;
   color: white !important;
 }
 
 .fairly-viable {
-  background-color: #91af4c !important;
+  // background-color: #91af4c !important;
+  background: radial-gradient(circle, #91af4c, #a8c95c) !important;
   color: white !important;
 }
 
 .medium-viable {
-  background-color: #af9e4c !important;
+  // background-color: #af9e4c !important;
+  background: radial-gradient(circle, #af9e4c, #cab85b) !important;
   color: white !important;
 }
 
@@ -1124,20 +1157,19 @@ nav {
   }
 }
 
-  .warning-message {
-    position: absolute;
-    top: 10px;
-    left: 50%;
-    transform: translateX(-50%);
-    background-color: rgba(255, 0, 0, 0.9);
-    color: white;
-    padding: 10px 20px;
-    border-radius: 5px;
-    z-index: 1000; 
-    font-weight: bold;
-    text-align: center;
-    width: auto;
-    max-width: 80%;
-    white-space: nowrap;
-  }
-
+.warning-message {
+  position: absolute;
+  top: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  background-color: rgba(255, 0, 0, 0.9);
+  color: white;
+  padding: 10px 20px;
+  border-radius: 5px;
+  z-index: 1000;
+  font-weight: bold;
+  text-align: center;
+  width: auto;
+  max-width: 80%;
+  white-space: nowrap;
+}
