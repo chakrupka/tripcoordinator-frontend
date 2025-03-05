@@ -56,10 +56,14 @@ const MapView = () => {
     const fetchFlightPaths = async () => {
       const mappedFlights = await Promise.all(
         current.members.map(async (member) => {
-          if (!member.flight) return null;
+          if (!member.flight) {
+            console.warn(`⚠️ Warning: No flight data for member ${member.profile._id}`);
+            return null;
+          }
           const color = getColorForUser(member.profile._id);
           const fromCoords = await fetchCoordinates(member.flight.departAirport);
           const toCoords = await fetchCoordinates(member.flight.arrivalAirport);
+
           return {
             id: member.profile._id,
             name: `${member.profile.firstName} ${member.profile.lastName.charAt(0)}.`,
@@ -77,7 +81,6 @@ const MapView = () => {
           };
         }),
       );
-
       const validFlights = mappedFlights.filter((flight) => flight !== null);
       setFlightPaths(validFlights);
       const flightEvents = validFlights.flatMap((flight) => [
@@ -96,8 +99,14 @@ const MapView = () => {
   };
 
   return (
+
     <div className="map-view-container">
       <div className="map-wrapper">
+        {flightPaths.some((flight) => !flight.from.coords || !flight.to.coords) && (
+        <div className="warning-message">
+          ⚠️ Some flight locations could not be found. These flights are not displayed on the map.
+        </div>
+        )}
         <MapContainer id="mapContainer" center={[39.8283, -98.5795]} zoom={4}>
           <TileLayer url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png" />
 
@@ -106,27 +115,26 @@ const MapView = () => {
             return (
               <React.Fragment key={flight.id}>
                 {flight.from.coords && (
-                <Marker position={flight.from.coords} icon={customIcon}>
-                  <Popup>{flight.from.name}</Popup>
-                </Marker>
+                  <Marker position={flight.from.coords} icon={customIcon}>
+                    <Popup>{flight.from.name}</Popup>
+                  </Marker>
                 )}
                 {flight.to.coords && (
-                <Marker position={flight.to.coords} icon={customIcon}>
-                  <Popup>{flight.to.name}</Popup>
-                </Marker>
+                  <Marker position={flight.to.coords} icon={customIcon}>
+                    <Popup>{flight.to.name}</Popup>
+                  </Marker>
                 )}
                 {flight.from.coords && flight.to.coords && (
-                <AnimatedFlightPath
-                  from={flight.from.coords}
-                  to={flight.to.coords}
-                  color={flight.color}
-                  highlighted={isHighlighted}
-                />
+                  <AnimatedFlightPath
+                    from={flight.from.coords}
+                    to={flight.to.coords}
+                    color={flight.color}
+                    highlighted={isHighlighted}
+                  />
                 )}
               </React.Fragment>
             );
           })}
-
         </MapContainer>
       </div>
 
@@ -176,7 +184,6 @@ const MapView = () => {
           ))}
         </div>
       </div>
-
     </div>
   );
 };
