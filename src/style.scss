@@ -936,7 +936,7 @@ nav {
   font-size: 7vw;
   font-style: normal;
   line-height: normal;
-  margin-top: 1rem;
+  margin-top: 2vh;
   text-align: center;
 }
 
@@ -948,6 +948,7 @@ nav {
 
 /* Ensure the container is relative so that the overlay can be positioned within it */
 .background-hero-img-wrapper {
+  width: 100%;
   margin-top: -5rem;
   position: relative;
 }
@@ -966,18 +967,19 @@ nav {
   left: 10%;  
   z-index: 2;  
   color: white; 
+  width: 100%;
 }
 
 .cta-button{
-  width: 13.8125rem;
-  height: 3.625rem;
+  width: 13.8125vw;
+  height: 3.625vw;
   flex-shrink: 0;
   background:#FFA953;
   border: none;       
   outline: none;     
   color: white;
   @include fontQuestrial($white, 200);
-  font-size: 1.5rem;
+  font-size: 1.8vw;
   position: relative;
 }
 
@@ -1003,7 +1005,7 @@ nav {
 
 .on-image-text {
   @include fontAlexandria($white, 600);
-  font-size: 2.5rem;
+  font-size: 2.5vw;
   font-style: normal;
   line-height: normal;
   display: block;
@@ -1013,7 +1015,7 @@ nav {
 .watch-trip {
   position: absolute;
   left: 5%;
-  font-size: 3.5rem;
+  font-size: 3.8vw;
   font-style: normal;
   line-height: normal;
   margin-top: -4vw;
@@ -1048,7 +1050,7 @@ nav {
   grid-row: 1 / 2;
   align-self: end;
   margin: 0 0 1rem 10%; /* space below the header if needed */
-  font-size: 2.5rem;
+  font-size: 2.8vw;
 
    // Then override the color with a gradient
    background: linear-gradient(90deg, #1D5D9B 7.41%, #287FD2 80.18%);
@@ -1065,7 +1067,7 @@ nav {
   align-self: start;
   margin: 10% 0 0 10%;
   @include fontAlexandria(#333, 400);
-  font-size: 2rem;
+  font-size: 2.2vw;
   font-style: normal;
   line-height: normal;
 }
@@ -1077,6 +1079,7 @@ nav {
   justify-self: end; /* align image to the far right */
   max-width: 80%;
   height: auto;
+  pointer-events: none;
 }
 
 
