@@ -1,7 +1,7 @@
 $black: #000000;
 $black-soft: #3c3c3c;
 $white: #ffffff;
-$white-soft: #f4f4f4;
+$white-soft: #e3e3e3;
 $white-grey: #c2c2c2;
 $grey-soft: #9f9f9f;
 $blue: #0077b6;
@@ -909,6 +909,51 @@ nav {
           }
         }
       }
+
+      .trip-member-invite {
+        all: unset;
+        box-sizing: border-box;
+        background-color: #f0f0f0;
+        height: fit-content;
+        width: 275px;
+        height: 360px;
+        display: flex;
+        flex-direction: column;
+        gap: 0.9rem;
+        border-radius: 20px;
+        @extend %flexColCentered;
+        border: 3px solid $white-soft;
+        transition: all 0.2s ease;
+        cursor: pointer;
+
+        &:hover {
+          box-shadow: inset 0 0px 15px -5px rgba(0, 0, 0, 0.25);
+
+          div {
+            transform: scale(0.95);
+          }
+        }
+
+        div {
+          height: 100%;
+          width: 100%;
+          @extend %flexColCentered;
+          text-align: center;
+          transition: all 0.2s ease;
+
+          p {
+            margin: 1rem 0 0 0;
+            @include fontNunito($grey-soft, 600);
+            font-size: 1.25rem;
+          }
+
+          svg {
+            padding-left: 0.75rem;
+            color: $grey-soft;
+            height: 2rem;
+          }
+        }
+      }
     }
 
     .modal-overlay {
@@ -1037,7 +1082,7 @@ nav {
           }
         }
 
-        .flight-lookup {
+        .modal-lookup {
           width: 100%;
           min-height: 335px;
           margin: 0rem 0 1rem 0;
@@ -1097,6 +1142,25 @@ nav {
           @include fontNunito($orange-dark, 600);
           font-size: 1rem;
           margin-top: 1rem;
+        }
+
+        &#invite {
+          .modal-lookup {
+            min-height: 275px;
+          }
+
+          .user-preview {
+            @include fontNunito($black-soft, 600);
+            font-size: 2rem;
+            padding-top: 3rem;
+          }
+
+          .modal-error {
+            @include fontNunito($orange-dark, 600);
+            font-size: 1rem;
+            margin: 0.75rem 0 -2.05rem 0;
+            padding: 0;
+          }
         }
       }
     }

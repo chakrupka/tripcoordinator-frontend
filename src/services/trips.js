@@ -64,7 +64,7 @@ const updateDates = async (idToken, tripId, tripDates) => {
 const inviteMember = async (idToken, tripId, email) => {
   const response = await axios.post(
     `${BACKEND_URL}/${tripId}/members/invite`,
-    email,
+    { email },
     {
       headers: {
         'Content-Type': 'application/json',

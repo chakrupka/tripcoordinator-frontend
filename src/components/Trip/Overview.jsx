@@ -1,9 +1,12 @@
 import React, { useEffect, useState } from 'react';
 import { useParams } from 'react-router';
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import { faUserPlus } from '@fortawesome/free-solid-svg-icons';
 import useStore from '../../store';
 import ProgressBar from './ProgressBar';
 import AddFlightModal from './AddFlightModal';
 import dateLib from '../../libraries/date';
+import InviteModal from './InviteModal';
 
 const Overview = () => {
   const { user, anonymous } = useStore((store) => store.userSlice);
@@ -12,6 +15,7 @@ const Overview = () => {
   );
   const params = useParams();
   const [flightModalParams, setFlightModalParams] = useState(null);
+  const [inviteModal, setInviteModal] = useState(false);
 
   useEffect(() => {
     if (user) {
@@ -48,8 +52,6 @@ const Overview = () => {
     if (!member.flights[type].length) {
       return <p className="no-flight-info">Has not submitted flight info</p>;
     }
-
-    console.log(member.flights[type]);
 
     const airport =
       type === 'arrival'
@@ -140,6 +142,18 @@ const Overview = () => {
             </div>
           </div>
         ))}
+        {user && !anonymous && (
+          <button
+            type="button"
+            className="trip-member-invite"
+            onClick={() => setInviteModal(true)}
+          >
+            <div className="trip-member-details">
+              <FontAwesomeIcon icon={faUserPlus} />
+              <p>Add members</p>
+            </div>
+          </button>
+        )}
       </div>
 
       {flightModalParams && (
@@ -149,6 +163,8 @@ const Overview = () => {
           onClose={closeFlightModal}
         />
       )}
+
+      {inviteModal && <InviteModal onClose={() => setInviteModal(false)} />}
     </div>
   );
 };
