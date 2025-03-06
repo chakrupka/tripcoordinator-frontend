@@ -1060,25 +1060,53 @@ nav {
 
           .trip-progress {
             display: flex;
+            align-items: center;
+            justify-content: center;
             width: 100%;
-
-            #RFS-StepperContainer {
-              #RFS-StepContainer {
-                #RFS-ConnectorContainer {
-                  width: 100%;
-                  margin-left: -0.75rem;
-                  z-index: 1;
-                }
-
-                #RFS-StepMain {
-                  #RFS-StepButton {
-                    position: relative;
-                    z-index: 2;
-                  }
-                }
+            padding: 1rem 0;
+          
+            .RFS-Stepper {
+              width: 100%;
+              display: flex;
+              align-items: center;
+              justify-content: space-between;
+              gap: 1rem;
+            }
+          
+            .RFS-Step {
+              display: flex;
+              align-items: center;
+              justify-content: center;
+              flex: 0 0 auto; 
+              width: 2rem; 
+              height: 2rem;
+              border-radius: 50%;
+              transition: transform 0.2s ease-in-out;
+              
+              &.RFS-Step--active {
+                transform: scale(1.1);
+                box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15); 
               }
             }
-          }
+          
+            .RFS-Connector {
+              flex-grow: 1;
+              height: 0.3rem;
+              transition: background-color 0.3s ease-in-out;
+            }
+          
+            @media (max-width: 768px) {
+              .RFS-Step {
+                width: 1.5rem;
+                height: 1.5rem;
+              }
+          
+              .RFS-Connector {
+                height: 0.2rem;
+                margin: 0 0.25rem;
+              }
+            }
+          }             
         }
       }
     }
