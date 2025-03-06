@@ -1,12 +1,10 @@
 import React, { useEffect, useState } from 'react';
 import { useParams } from 'react-router';
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faUserPlus } from '@fortawesome/free-solid-svg-icons';
 import useStore from '../../store';
 import ProgressBar from './ProgressBar';
 import AddFlightModal from './AddFlightModal';
 import dateLib from '../../libraries/date';
-import InviteModal from './InviteModal';
+import AddHotelModal from './AddHotelModal';
 
 const Overview = () => {
   const { user, anonymous } = useStore((store) => store.userSlice);
@@ -15,7 +13,7 @@ const Overview = () => {
   );
   const params = useParams();
   const [flightModalParams, setFlightModalParams] = useState(null);
-  const [inviteModal, setInviteModal] = useState(false);
+  const [hotelModalMember, setHotelModalMember] = useState(null);
 
   useEffect(() => {
     if (user) {
@@ -32,6 +30,13 @@ const Overview = () => {
 
   const closeFlightModal = () => {
     setFlightModalParams(null);
+  };
+  const openHotelModal = (member) => {
+    setHotelModalMember(member);
+  };
+
+  const closeHotelModal = () => {
+    setHotelModalMember(null);
   };
 
   const renderStatus = (member) => {
@@ -66,6 +71,18 @@ const Overview = () => {
       <div className="flight-info">
         <p className="airport">{airport}</p>
         <p className="timing">{dateLib.formatDateTime(time)}</p>
+      </div>
+    );
+  };
+
+  const renderHotelInfo = () => {
+    if (!current.hotelName) {
+      return <p className="no-hotel-info">Has not submitted hotel info</p>;
+    }
+
+    return (
+      <div className="hotel-info">
+        <p className="hotel">{current.hotelName}</p>
       </div>
     );
   };
@@ -106,6 +123,27 @@ const Overview = () => {
     );
   };
 
+  const renderEditableHotel = (member) => {
+    if (user && member.profile._id === user._id) {
+      return (
+        <button
+          type="button"
+          className="hotel enabled"
+          onClick={() => openHotelModal(member)}
+        >
+          <p>Hotel:</p>
+          {renderHotelInfo()}
+        </button>
+      );
+    }
+    return (
+      <div type="button" className="hotel">
+        <p>Hotel:</p>
+        {renderHotelInfo()}
+      </div>
+    );
+  };
+
   if (!current || !current.members) {
     return null;
   }
@@ -139,21 +177,10 @@ const Overview = () => {
               <p className="member-status">Status: {renderStatus(member)}</p>
               {renderEditableFlight(member, 'arrival')}
               {renderEditableFlight(member, 'departure')}
+              {renderEditableHotel(member)}
             </div>
           </div>
         ))}
-        {user && !anonymous && (
-          <button
-            type="button"
-            className="trip-member-invite"
-            onClick={() => setInviteModal(true)}
-          >
-            <div className="trip-member-details">
-              <FontAwesomeIcon icon={faUserPlus} />
-              <p>Add members</p>
-            </div>
-          </button>
-        )}
       </div>
 
       {flightModalParams && (
@@ -163,8 +190,10 @@ const Overview = () => {
           onClose={closeFlightModal}
         />
       )}
+      {hotelModalMember && (
+      <AddHotelModal member={hotelModalMember} onClose={closeHotelModal} />
+      )}
 
-      {inviteModal && <InviteModal onClose={() => setInviteModal(false)} />}
     </div>
   );
 };
