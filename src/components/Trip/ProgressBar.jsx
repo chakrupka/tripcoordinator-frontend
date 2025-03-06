@@ -10,7 +10,8 @@ const ProgressBar = ({ current }) => {
   const allUsersBookedDeparture = current.members.every(
     (member) => member.flights?.departure?.length > 0,
   );
-  const hotelBooked = typeof current.hotelName === 'string' && current.hotelName.trim() !== '';
+  const hotelBooked =
+    typeof current.hotelName === 'string' && current.hotelName.trim() !== '';
 
   let step = -1;
   if (allUsersBookedArrival) step = 0;
