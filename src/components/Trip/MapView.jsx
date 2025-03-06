@@ -14,6 +14,13 @@ const customIcon = new L.Icon({
   popupAnchor: [1, -34],
 });
 
+const hotelIcon = new L.Icon({
+  iconUrl: 'https://cdn-icons-png.flaticon.com/512/88/88973.png',
+  iconSize: [30, 40],
+  iconAnchor: [15, 40],
+  popupAnchor: [0, -35],
+});
+
 const getColorForUser = (userId) => {
   const hash = Array.from(userId).reduce((acc, char) => acc + char.charCodeAt(0), 0);
   const hue = (hash * 137) % 360;
@@ -136,6 +143,15 @@ const MapView = () => {
         )}
         <MapContainer id="mapContainer" center={[39.8283, -98.5795]} zoom={4}>
           <TileLayer url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png" />
+          {current?.hotelLatitude && current?.hotelLongitude && (
+          <Marker position={[current.hotelLatitude, current.hotelLongitude]} icon={hotelIcon}>
+            <Popup>
+              <strong>🏨 {current.hotelName}</strong>
+              <br />
+              📍 Location: {current.hotelLatitude}, {current.hotelLongitude}
+            </Popup>
+          </Marker>
+          )}
 
           {flightPaths.map((flight) => {
             const isHighlighted = highlightedUser === flight.userId;
@@ -169,7 +185,14 @@ const MapView = () => {
       </div>
 
       <div className="flight-sidebar">
-        <h3>Flight Schedule</h3>
+        <h3>Schedule</h3>
+        {current?.hotelName && (
+        <div className="hotel-entry">
+          <h4>🏨 Hotel Booked</h4>
+          <p><strong>{current.hotelName}</strong></p>
+          <p>📍 Location: {current.hotelLatitude}, {current.hotelLongitude}</p>
+        </div>
+        )}
         <div className="flight-list">
           {Object.entries(
             sortedFlightEvents.reduce((acc, event) => {
