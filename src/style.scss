@@ -1604,3 +1604,28 @@ nav {
     @include fontNunito(grey, 600);
   }
 }
+
+
+.hotel-entry {
+  background-color: #f8f9fa; 
+  padding: 12px;
+  border-radius: 8px;
+  margin-bottom: 10px;
+  box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.hotel-entry h4 {
+  color: #1d5d9b;
+  font-size: 1.2rem;
+  margin-bottom: 5px;
+}
+
+.hotel-name {
+  font-weight: bold;
+  font-size: 1.1rem;
+}
+
+.hotel-location {
+  font-size: 0.9rem;
+  color: #555;
+}
