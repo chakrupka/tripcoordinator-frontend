@@ -35,7 +35,6 @@ const fetchCoordinates = async (location) => {
   }
   return null;
 };
-
 const MapView = () => {
   const { current, getTrip } = useStore((store) => store.tripSlice);
   const { user } = useStore((store) => store.userSlice);
@@ -55,40 +54,69 @@ const MapView = () => {
 
     const fetchFlightPaths = async () => {
       const mappedFlights = await Promise.all(
-        current.members.map(async (member) => {
-          if (!member.flight) {
+        current.members.flatMap((member) => {
+          if (!member.flights) {
             console.warn(`⚠️ Warning: No flight data for member ${member.profile._id}`);
-            return null;
+            return [];
           }
-          const color = getColorForUser(member.profile._id);
-          const fromCoords = await fetchCoordinates(member.flight.departAirport);
-          const toCoords = await fetchCoordinates(member.flight.arrivalAirport);
 
-          return {
-            id: member.profile._id,
-            name: `${member.profile.firstName} ${member.profile.lastName.charAt(0)}.`,
-            color,
-            from: {
-              name: member.flight.departAirport,
-              coords: fromCoords,
-              time: member.flight.takeoffTime ? new Date(member.flight.takeoffTime) : null,
-            },
-            to: {
-              name: member.flight.arrivalAirport,
-              coords: toCoords,
-              time: member.flight.landingTime ? new Date(member.flight.landingTime) : null,
-            },
-          };
+          const color = getColorForUser(member.profile._id);
+          const flights = [...member.flights.departure, ...member.flights.arrival]
+            .sort((a, b) => new Date(a.takeoffTime || a.landingTime) - new Date(b.takeoffTime || b.landingTime));
+
+          return flights.map(async (flight, index) => {
+            const fromCoords = await fetchCoordinates(flight.departAirport);
+            const toCoords = await fetchCoordinates(flight.arrivalAirport);
+
+            return {
+              id: `${member.profile._id}-${index}`,
+              userId: member.profile._id,
+              name: `${member.profile.firstName} ${member.profile.lastName.charAt(0)}.`,
+              color,
+              flightNumber: flight.flightNumber,
+              legNumber: index + 1,
+              from: {
+                name: flight.departAirport,
+                coords: fromCoords,
+                time: flight.takeoffTime ? new Date(flight.takeoffTime) : null,
+              },
+              to: {
+                name: flight.arrivalAirport,
+                coords: toCoords,
+                time: flight.landingTime ? new Date(flight.landingTime) : null,
+              },
+            };
+          });
         }),
       );
-      const validFlights = mappedFlights.filter((flight) => flight !== null);
+
+      const validFlights = (await Promise.all(mappedFlights.flat())).filter((flight) => flight !== null);
       setFlightPaths(validFlights);
+
       const flightEvents = validFlights.flatMap((flight) => [
-        { id: `${flight.id}-dep`, type: 'Departure', person: flight.name, userId: flight.id, airport: flight.from.name, time: flight.from.time, color: flight.color },
-        { id: `${flight.id}-arr`, type: 'Arrival', person: flight.name, userId: flight.id, airport: flight.to.name, time: flight.to.time, color: flight.color },
+        {
+          id: `${flight.id}-dep`,
+          type: 'Departure',
+          person: flight.name,
+          userId: flight.userId,
+          airport: flight.from.name,
+          time: flight.from.time,
+          color: flight.color,
+        },
+        {
+          id: `${flight.id}-arr`,
+          type: 'Arrival',
+          person: flight.name,
+          userId: flight.userId,
+          airport: flight.to.name,
+          time: flight.to.time,
+          color: flight.color,
+        },
       ]);
+
       const sortedEvents = flightEvents.filter((event) => event.time).sort((a, b) => a.time - b.time);
       setSortedFlightEvents(sortedEvents);
+      console.log('Generated Flight Paths:', validFlights);
     };
 
     fetchFlightPaths();
@@ -99,19 +127,19 @@ const MapView = () => {
   };
 
   return (
-
     <div className="map-view-container">
       <div className="map-wrapper">
         {flightPaths.some((flight) => !flight.from.coords || !flight.to.coords) && (
-        <div className="warning-message">
-          ⚠️ Some flight locations could not be found. These flights are not displayed on the map.
-        </div>
+          <div className="warning-message">
+            ⚠️ Some flight locations could not be found. These flights are not displayed on the map.
+          </div>
         )}
         <MapContainer id="mapContainer" center={[39.8283, -98.5795]} zoom={4}>
           <TileLayer url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png" />
 
           {flightPaths.map((flight) => {
-            const isHighlighted = highlightedUser === flight.id;
+            const isHighlighted = highlightedUser === flight.userId;
+
             return (
               <React.Fragment key={flight.id}>
                 {flight.from.coords && (
@@ -125,12 +153,14 @@ const MapView = () => {
                   </Marker>
                 )}
                 {flight.from.coords && flight.to.coords && (
-                  <AnimatedFlightPath
-                    from={flight.from.coords}
-                    to={flight.to.coords}
-                    color={flight.color}
-                    highlighted={isHighlighted}
-                  />
+                  <>
+                    <AnimatedFlightPath
+                      from={flight.from.coords}
+                      to={flight.to.coords}
+                      color={flight.color}
+                      highlighted={isHighlighted}
+                    />
+                  </>
                 )}
               </React.Fragment>
             );
