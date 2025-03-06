@@ -94,6 +94,23 @@ const createUserSlice = (set, get) => ({
       throw err;
     }
   },
+  leaveTrip: async (tripId) => {
+    try {
+      const idToken = await AuthApi.getUser().getIdToken();
+      await TripsApi.removeFromTrip(idToken, tripId);
+      const databaseUser = await UserApi.fetchOwnUser(idToken);
+      set(
+        ({ userSlice }) => {
+          userSlice.user = databaseUser;
+        },
+        false,
+        'user/leaveTrip',
+      );
+    } catch (err) {
+      get().errorSlice.newError(err);
+      throw err;
+    }
+  },
   signOut: async () => {
     try {
       await AuthApi.signOutUser();
