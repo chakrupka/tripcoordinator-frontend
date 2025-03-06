@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import axios from 'axios';
+import HotelsApi from '../../services/hotels';
 import useStore from '../../store';
 
 const AddHotelModal = ({ member, onClose }) => {
@@ -14,20 +14,18 @@ const AddHotelModal = ({ member, onClose }) => {
     setLoading(true);
     setError(null);
     try {
-      const response = await axios.get(
-        `https://nominatim.openstreetmap.org/search?format=json&q=${encodeURIComponent(
-          `${hotelQuery} ${current.location}`,
-        )}`,
+      const fetchHotelsResponse = await HotelsApi.fetchHotels(
+        hotelQuery,
+        current.location,
       );
-
-      if (response.data.length === 0) {
-        setError('No hotels found. Please try a different query.');
-        setHotelResults([]);
-      } else if (hotelQuery.length === 0) {
+      if (hotelQuery.length === 0) {
         setError('Please enter a query.');
         setHotelResults([]);
+      } else if (fetchHotelsResponse.length === 0) {
+        setError('No hotels found. Please try a different query.');
+        setHotelResults([]);
       } else {
-        setHotelResults(response.data);
+        setHotelResults(fetchHotelsResponse);
       }
     } catch (err) {
       setError('Error fetching hotel details. Please try again later.');
@@ -56,59 +54,59 @@ const AddHotelModal = ({ member, onClose }) => {
     onClose();
   };
 
+  const renderHotelResult = (hotel) => {
+    const splitIndex = hotel.display_name.indexOf(', ');
+    return (
+      <button
+        key={hotel.place_id}
+        type="button"
+        className={`hotel-result-item ${
+          selectedHotel?.place_id === hotel.place_id ? 'enabled' : ''
+        }`}
+        onClick={() => handleSelectHotel(hotel)}
+      >
+        <p>{hotel.display_name.slice(0, splitIndex)}</p>
+        <p>{hotel.display_name.slice(splitIndex + 1)}</p>
+      </button>
+    );
+  };
+
   return (
-    <div className="add-hotel-modal-overlay">
-      <div className="add-hotel-modal-content">
-        <h2 className="modal-title">Add Hotel for {member.profile.firstName}</h2>
+    <div className="modal-overlay">
+      <div className="modal-content" id="hotels">
+        <h2 className="modal-title">
+          Add Hotel for {member.profile.firstName}
+        </h2>
         <hr />
-        <div className="hotel-search-container">
+        <div className="modal-lookup">
           <input
             type="text"
-            className="hotel-modal-input"
             placeholder="Enter Hotel Name"
             value={hotelQuery}
             onChange={(e) => setHotelQuery(e.target.value)}
+            onKeyDown={(e) => {
+              if (e.key === 'Enter') {
+                searchHotels();
+              }
+            }}
           />
-          <button
-            type="button"
-            className="hotel-search-button"
-            onClick={searchHotels}
-            disabled={loading}
-          >
+          <button type="button" onClick={searchHotels} disabled={loading}>
             {loading ? 'Searching...' : 'Search Hotels'}
           </button>
-          {error && <p className="hotel-modal-error">{error}</p>}
+          {error && <p className="modal-error">{error}</p>}
           {hotelResults.length > 0 && (
-            <div className="hotel-results-container">
-              {hotelResults.map((hotel) => (
-                <button
-                  key={hotel.place_id}
-                  type="button"
-                  className={`hotel-result-item ${
-                    selectedHotel?.place_id === hotel.place_id ? 'enabled' : ''
-                  }`}
-                  onClick={() => handleSelectHotel(hotel)}
-                >
-                  {hotel.display_name}
-                </button>
-              ))}
+            <div className="hotel-results">
+              {hotelResults.map((hotel) => renderHotelResult(hotel))}
             </div>
           )}
         </div>
-
-        <div className="hotel-modal-controls">
-          <button
-            type="button"
-            className="hotel-modal-cancel-button"
-            onClick={onClose}
-          >
+        <div className="view-controls">
+          <button type="button" onClick={onClose}>
             Cancel
           </button>
           <button
             type="button"
-            className={`hotel-modal-add-button ${
-              selectedHotel ? 'enabled' : 'disabled'
-            }`}
+            className={selectedHotel ? 'enabled' : 'disabled'}
             onClick={handleAddHotel}
             disabled={!selectedHotel}
           >
