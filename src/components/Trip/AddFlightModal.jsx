@@ -1,4 +1,3 @@
-/* eslint-disable no-unused-vars */
 import React, { useState } from 'react';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faArrowRight } from '@fortawesome/free-solid-svg-icons';
@@ -164,7 +163,7 @@ const AddFlightModal = ({ member, type, onClose }) => {
           &nbsp;for {member.profile.firstName}
         </h2>
         <hr />
-        <div className="flight-lookup">
+        <div className="modal-lookup">
           <h3>Flight lookup</h3>
           <input
             type="text"
