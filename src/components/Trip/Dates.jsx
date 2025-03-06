@@ -107,17 +107,15 @@ const Dates = () => {
                 <span>{current.tripName}</span> Group Availability:
               </h1>
             </div>
-            <h2>
-              {selected ? '' : (
-                <div className="date-note">
-                  <p>You have not entered dates yet!</p>
-                  <button onClick={handleEdit} type="button">
-                    Enter your dates
-                  </button>
-                </div>
-              )
-              }
-            </h2>
+            {selected ? null : (
+              <div className="date-note">
+                <h2>You have not entered dates yet!</h2>
+                <button onClick={handleEdit} type="button">
+                  Enter your dates
+                </button>
+              </div>
+            )
+            }
             <Calendar tileClassName={renderGroupDates} />
           </div>
           <div className="dates-info">
