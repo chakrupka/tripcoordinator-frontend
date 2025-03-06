@@ -166,9 +166,7 @@ const Overview = () => {
               <h1>{current.tripName}</h1>
               <h2>{current.location}</h2>
             </div>
-            <div className="trip-progress">
-              <ProgressBar numSteps={5} step={3} />
-            </div>
+            <ProgressBar current={current} />
           </div>
         </div>
       </div>
