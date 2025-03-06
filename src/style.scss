@@ -31,6 +31,13 @@ $input-shadow: inset 0 1px 4px 0 rgba(0, 0, 0, 0.25);
   font-style: normal;
 }
 
+@mixin fontAlexandria($color, $weight) {
+  font-family: 'Alexandria', serif;
+  color: $color;
+  font-weight: $weight;
+  font-style: normal;
+}
+
 %flexRowCentered {
   display: flex;
   align-items: center;
@@ -106,7 +113,7 @@ nav {
 .landing-page {
   height: 100%;
   width: 100%;
-  padding-top: 3.75rem;
+  padding-top: 3.75rem; //due to nav bar
 
   .home-screen {
     height: 100%;
@@ -122,27 +129,28 @@ nav {
     }
 
     .background-img-wrapper {
-      position: absolute;
-      @extend %flexRowCentered;
-      height: 100%;
-      top: 0;
+      position: relative; /* Establishes a containing block for absolutely positioned elements */
+      display: block; /* Or block depending on your layout */
 
       img {
-        height: 1323px;
-        margin: 5% 0 0 45%;
-        object-fit: contain;
-        z-index: 1;
-        transform: rotate(20deg);
+        width: 100%;
+        display: block;
       }
     }
 
     .tagline-wrapper {
       div {
         @include fontQuestrial($black, normal);
-        font-size: 3.15rem;
+        margin-top: 40rem;
+        font-size: 4rem;
         text-align: left;
         cursor: default;
       }
+    }
+
+    .tagline {
+      margin-top: 50%;
+      color: black;
     }
 
     .button-wrapper {
@@ -918,3 +926,158 @@ nav {
   background-color: white !important;
   color: black !important;
 }
+
+/* new landing page */
+/**/
+/**/
+/**/
+.tag-line{
+  @include fontAlexandria(#1D5D9B, 400);
+  font-size: 7vw;
+  font-style: normal;
+  line-height: normal;
+  margin-top: 1rem;
+  text-align: center;
+}
+
+.hero-section {
+  width: 100%;
+  height: auto;
+  position: relative;
+}
+
+/* Ensure the container is relative so that the overlay can be positioned within it */
+.background-hero-img-wrapper {
+  margin-top: -5rem;
+  position: relative;
+}
+
+/* Optional: if you want to adjust the image style */
+.background-hero-img-wrapper img {
+  width: 100%;
+  display: block;
+  pointer-events: none;
+}
+
+/* Style the overlay to appear on top of the image on the left-hand side */
+.hero-content-overlay {
+  position: absolute;
+  top: 25%;   
+  left: 10%;  
+  z-index: 2;  
+  color: white; 
+}
+
+.cta-button{
+  width: 13.8125rem;
+  height: 3.625rem;
+  flex-shrink: 0;
+  background:#FFA953;
+  border: none;       
+  outline: none;     
+  color: white;
+  @include fontQuestrial($white, 200);
+  font-size: 1.5rem;
+  position: relative;
+}
+
+/* Create the stroke element behind the button */
+.cta-button::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border: 2px solid #FFC792; 
+  transform: translate(-6px, 2px); 
+  z-index: -1; 
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+/* On hover, reveal the stroke */
+.cta-button:hover::after {
+  opacity: 1;
+}
+
+.on-image-text {
+  @include fontAlexandria($white, 600);
+  font-size: 2.5rem;
+  font-style: normal;
+  line-height: normal;
+  display: block;
+  max-width: 300px;
+}
+
+.watch-trip {
+  position: absolute;
+  left: 5%;
+  font-size: 3.5rem;
+  font-style: normal;
+  line-height: normal;
+  margin-top: -4vw;
+  
+  // Apply font properties (including font-family and weight)
+  @include fontAlexandria($blue, 600);
+  
+  // Then override the color with a gradient
+  background: linear-gradient(90deg, #1D5D9B 7.41%, #287FD2 80.18%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  color: transparent;
+}
+
+.invite-container {
+  width: 100%;
+  padding: 2rem; /* adjust as needed */
+}
+
+.invite-content {
+  display: grid;
+  grid-template-columns: 1fr auto; /* left for text, right for image */
+  grid-template-rows: auto auto;   /* two rows for header and body */
+  width: 100%;
+}
+
+/* Header aligned to the bottom of its cell */
+.section-header {
+  @include fontAlexandria($blue, 400);
+  grid-column: 1 / 2;
+  grid-row: 1 / 2;
+  align-self: end;
+  margin: 0 0 1rem 10%; /* space below the header if needed */
+  font-size: 2.5rem;
+
+   // Then override the color with a gradient
+   background: linear-gradient(90deg, #1D5D9B 7.41%, #287FD2 80.18%);
+   -webkit-background-clip: text;
+   -webkit-text-fill-color: transparent;
+   background-clip: text;
+   color: transparent;
+}
+
+/* Body aligned to the top of its cell */
+.section-body {
+  grid-column: 1 / 2;
+  grid-row: 2 / 3;
+  align-self: start;
+  margin: 10% 0 0 10%;
+  @include fontAlexandria(#333, 400);
+  font-size: 2rem;
+  font-style: normal;
+  line-height: normal;
+}
+
+/* Image in the right column spanning both rows */
+.invite-content img {
+  grid-column: 2 / 3;
+  grid-row: 1 / span 2;
+  justify-self: end; /* align image to the far right */
+  max-width: 80%;
+  height: auto;
+}
+
+
+
