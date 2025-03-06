@@ -1,7 +1,7 @@
 $black: #000000;
 $black-soft: #3c3c3c;
 $white: #ffffff;
-$white-soft: #f4f4f4;
+$white-soft: #e3e3e3;
 $white-grey: #c2c2c2;
 $grey-soft: #9f9f9f;
 $blue: #0077b6;
@@ -55,7 +55,6 @@ html {
   margin: 0;
   padding: 0;
   background-color: $white;
-  overflow: hidden;
 }
 
 #main {
@@ -354,7 +353,7 @@ nav {
             padding: 0;
             @include fontNunito($black, bold);
             font-size: 1.3rem;
-            display: inline-block; // or block
+            display: inline-block;
             max-width: 16.5rem;
             white-space: nowrap;
             overflow: hidden;
@@ -601,6 +600,698 @@ nav {
   }
 }
 
+.trip-screen {
+  width: 100%;
+  height: 100%;
+  padding-top: 3.75rem;
+  @extend %flexRowCentered;
+
+  .trip-prevent-access {
+    position: relative;
+    height: 100%;
+    width: 100%;
+    @extend %flexRowCentered;
+
+    .trip-sign-up {
+      position: absolute;
+      z-index: 1000;
+      padding: 3rem;
+      @extend %flexColCentered;
+      background-color: $gold-light;
+      border-radius: 20px;
+      box-shadow: $outer-shadow;
+
+      .encourager-title {
+        @include fontNunito($black, bold);
+        font-size: 2.5rem;
+        margin-bottom: 1rem;
+      }
+
+      .encourager-text {
+        @include fontNunito($black, 600);
+        font-size: 1.5rem;
+        margin-bottom: 3rem;
+      }
+
+      .options {
+        @extend %flexRowCentered;
+        width: 100%;
+        justify-content: space-around;
+
+        button {
+          all: unset;
+          box-sizing: border-box;
+          background-color: $white-grey;
+          @include fontNunito($black-soft, 500);
+          font-size: 1.25rem;
+          padding: 0.5rem 0;
+          text-align: center;
+          width: 10rem;
+          border-radius: 10px;
+          cursor: pointer;
+
+          &:hover {
+            background-color: $grey-soft;
+          }
+        }
+
+        a {
+          all: unset;
+          box-sizing: border-box;
+          background-color: $orange;
+          @include fontNunito($black-soft, 500);
+          font-size: 1.25rem;
+          padding: 0.5rem 0;
+          text-align: center;
+          width: 10rem;
+          border-radius: 10px;
+          cursor: pointer;
+
+          &:hover {
+            background-color: $orange-dark;
+          }
+        }
+      }
+    }
+  }
+
+  .left-nav {
+    position: fixed;
+    left: 0;
+    top: 3.75rem;
+    height: 100vh;
+    width: 150px;
+    background-color: $blue-soft;
+    padding: 20px;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+
+    .nav-main {
+      margin-top: 5vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .nav-item {
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      font-weight: bold;
+      padding: 8px;
+
+      .nav-logo {
+        width: 50px;
+        height: auto;
+        margin-bottom: 5px;
+        cursor: pointer;
+      }
+
+      .nav-text {
+        display: block;
+        color: #333333;
+        text-decoration: none;
+        font-size: 14px;
+        font-weight: bold;
+      }
+
+      &:hover {
+        color: $blue-dark;
+      }
+
+      &.leave {
+        margin-top: auto;
+        margin-bottom: 50px;
+        color: black;
+        font-weight: bold;
+
+        p {
+          text-wrap: nowrap;
+        }
+      }
+    }
+
+    button {
+      cursor: pointer;
+    }
+  }
+
+  .trip-container {
+    width: 100%;
+    height: 100%;
+    padding-left: 150px;
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    overflow-x: hidden;
+    position: relative;
+
+    .trip-heading-wrapper {
+      padding: 2rem 2rem 0 2rem;
+
+      .trip-heading {
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        border-radius: 10px;
+
+        .trip-image {
+          width: auto;
+          height: 200px;
+          object-fit: cover;
+          border-radius: 10px 10px 0px 0px;
+        }
+
+        .trip-details {
+          @include fontNunito($black, bold);
+          width: 100%;
+          display: flex;
+          flex-direction: row;
+          justify-content: space-between;
+          align-items: center;
+          padding: 0 1rem;
+          text-wrap: nowrap;
+
+          h2 {
+            color: $grey-soft;
+          }
+
+          .trip-progress {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            padding: 1rem 0;
+          
+            .RFS-Stepper {
+              width: 100%;
+              display: flex;
+              align-items: center;
+              justify-content: space-between;
+              gap: 1rem;
+            }
+          
+            .RFS-Step {
+              display: flex;
+              align-items: center;
+              justify-content: center;
+              flex: 0 0 auto; 
+              width: 2rem; 
+              height: 2rem;
+              border-radius: 50%;
+              transition: transform 0.2s ease-in-out;
+              
+              &.RFS-Step--active {
+                transform: scale(1.1);
+                box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15); 
+              }
+            }
+          
+            .RFS-Connector {
+              flex-grow: 1;
+              height: 0.3rem;
+              transition: background-color 0.3s ease-in-out;
+            }
+          
+            @media (max-width: 768px) {
+              .RFS-Step {
+                width: 1.5rem;
+                height: 1.5rem;
+              }
+          
+              .RFS-Connector {
+                height: 0.2rem;
+                margin: 0 0.25rem;
+              }
+            }
+          }             
+        }
+      }
+    }
+
+    .trip-slider {
+      width: 100%;
+      height: 100%;
+      height: 31rem;
+      min-height: 31rem;
+      display: flex;
+      flex-direction: row;
+      scrollbar-width: none;
+      margin-top: -2rem;
+      padding: 1rem 2rem 2rem 2rem;
+      gap: 2rem;
+      overflow-x: scroll;
+
+      .trip-member,
+      .trip-member-invite {
+        all: unset;
+        box-sizing: border-box;
+        width: 275px;
+        min-width: 275px;
+        height: 400px;
+        border-radius: 20px;
+      }
+
+      .trip-member {
+        box-shadow: $outer-shadow;
+        display: flex;
+        flex-direction: column;
+        gap: 0.9rem;
+
+        .trip-member-name {
+          all: unset;
+          box-sizing: border-box;
+          background-color: $blue-soft;
+          @include fontNunito($black, 600);
+          font-size: 1.5rem;
+          text-align: center;
+          padding: 1rem;
+          border-radius: 20px 20px 0 0;
+
+          &#user {
+            background-color: $blue-light;
+            color: $white;
+          }
+        }
+
+        .trip-member-details {
+          padding: 0 0.75rem 0.75rem 0.75rem;
+          @extend %flexColCentered;
+          align-items: flex-start;
+
+          * {
+            width: 100%;
+          }
+
+          .member-status {
+            margin: 0 0 0.5rem 0;
+            padding: 0;
+            text-align: center;
+            @include fontNunito($grey-soft, bold);
+
+            .status-booked {
+              color: rgb(131, 219, 0);
+            }
+            .status-partial {
+              color: rgb(219, 168, 0);
+            }
+            .status-inactive {
+              color: red;
+            }
+          }
+
+          .arrival-departure {
+            all: unset;
+            box-sizing: border-box;
+            width: 100%;
+            border: none;
+            @include fontNunito($blue, 600);
+            font-size: 0.9rem;
+            background-color: none;
+            transition: all 0.2s ease;
+            margin: 0;
+            padding: 0.75rem 1rem;
+
+            &:first-of-type {
+              margin-bottom: 0.5rem;
+            }
+
+            &.enabled {
+              cursor: pointer;
+              border-radius: 10px;
+
+              &:hover {
+                background-color: $white-soft;
+              }
+            }
+
+            p {
+              margin: 0;
+              padding: 0;
+            }
+
+            .flight-info {
+              .airport {
+                @include fontNunito(grey, 600);
+              }
+              .timing {
+                @include fontNunito($black-soft, 700);
+              }
+            }
+
+            .no-flight-info {
+              margin: 0.25rem 0 0 0;
+              font-size: 1rem;
+              @include fontNunito($grey-soft, bold);
+            }
+          }
+
+          .hotel {
+            all: unset;
+            box-sizing: border-box;
+            width: 100%;
+            border: none;
+            @include fontNunito($blue, 600);
+            font-size: 0.9rem;
+            background-color: none;
+            transition: all 0.2s ease;
+            margin: 0.5rem 0 0 0;
+            padding: 0.75rem 1rem;
+
+            &:first-of-type {
+              margin-bottom: 0.75rem;
+            }
+
+            &.enabled {
+              cursor: pointer;
+              border-radius: 10px;
+
+              &:hover {
+                background-color: $white-soft;
+              }
+            }
+
+            p {
+              margin: 0;
+              padding: 0;
+            }
+
+            .hotel-info {
+              .hotel {
+                @include fontNunito(grey, 600);
+              }
+            }
+
+            .no-hotel-info {
+              margin: 0.25rem 0 0 0;
+              font-size: 1rem;
+              @include fontNunito($grey-soft, bold);
+            }
+          }
+        }
+      }
+
+      .trip-member-invite {
+        background-color: #f0f0f0;
+        @extend %flexColCentered;
+        border: 3px solid $white-soft;
+        transition: all 0.2s ease;
+        cursor: pointer;
+
+        &:hover {
+          box-shadow: inset 0 0px 15px -5px rgba(0, 0, 0, 0.25);
+
+          div {
+            transform: scale(0.95);
+          }
+        }
+
+        div {
+          height: 100%;
+          width: 100%;
+          @extend %flexColCentered;
+          text-align: center;
+          transition: all 0.2s ease;
+
+          p {
+            margin: 1rem 0 0 0;
+            @include fontNunito($grey-soft, 600);
+            font-size: 1.25rem;
+          }
+
+          svg {
+            padding-left: 0.75rem;
+            color: $grey-soft;
+            height: 2rem;
+          }
+        }
+      }
+    }
+
+    .modal-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.5);
+      z-index: 200;
+      @extend %flexRowCentered;
+
+      .modal-content {
+        position: absolute;
+        background: $white;
+        padding: 2rem;
+        border-radius: 10px;
+        box-shadow: $outer-shadow;
+        width: 90%;
+        max-width: 650px;
+        @extend %flexColCentered;
+        transition: all 0.5s ease;
+
+        &.past {
+          transform: translateX(-100vw);
+        }
+
+        &.future {
+          transform: translateX(100vw);
+        }
+
+        hr {
+          height: 3px;
+          border: none;
+          background-color: $white-grey;
+          border-radius: 100px;
+          width: 100%;
+        }
+
+        h2 {
+          padding: 0;
+          margin: 0 0 0.25rem 0;
+          @include fontNunito($black, bold);
+          font-size: 2rem;
+        }
+
+        h3 {
+          padding: 0;
+          margin: 0.25rem 0 0.5rem 0;
+          @include fontNunito($black-soft, bold);
+          font-size: 1.5rem;
+        }
+
+        .existing-flights {
+          width: 100%;
+          @extend %flexColCentered;
+          gap: 0.5rem;
+          margin-bottom: 2rem;
+        }
+
+        .no-flights {
+          padding: 0;
+          margin: 0.25rem 0 10rem 0;
+          @include fontNunito($black-soft, bold);
+          font-size: 1.5rem;
+        }
+
+        .flight-preview {
+          width: 100%;
+          @extend %flexColCentered;
+
+          .airport {
+            margin-bottom: 0;
+            padding: 0;
+            @include fontNunito($black-soft, bold);
+            font-size: 1.5rem;
+            @extend %flexRowCentered;
+            gap: 1.5rem;
+          }
+
+          .timing {
+            margin: 0.5rem 0 0 0;
+            padding: 0;
+            @include fontNunito(grey, bold);
+            font-size: 1rem;
+          }
+        }
+
+        .view-controls {
+          width: 100%;
+          @extend %flexRowCentered;
+          justify-content: space-evenly;
+
+          button {
+            @include fontNunito($white, normal);
+            background-color: $white-grey;
+            font-size: 1.25rem;
+            width: 35%;
+            border-radius: 10px;
+            padding: 0.5rem;
+            transition: all 0.2s ease;
+            cursor: pointer;
+            border: none;
+
+            &:nth-child(1):hover {
+              background-color: $grey-soft;
+            }
+
+            &:nth-child(2) {
+              background-color: $orange;
+
+              &:hover {
+                background-color: $orange-dark;
+              }
+            }
+
+            &.disabled {
+              color: $white-grey;
+              background-color: $grey-soft;
+              cursor: auto;
+
+              &:hover {
+                background-color: $grey-soft;
+              }
+            }
+          }
+        }
+
+        .modal-lookup {
+          width: 100%;
+          min-height: 335px;
+          margin: 0rem 0 1rem 0;
+          @extend %flexColCentered;
+          justify-content: flex-start;
+
+          .flight-preview {
+            background-color: $white-soft;
+            border-radius: 20px;
+            width: 67.5%;
+            margin-top: 1rem;
+            padding: 1rem;
+
+            .airport {
+              margin-top: 0;
+            }
+          }
+
+          input {
+            width: 67.5%;
+            padding: 0.5rem;
+            margin-bottom: 1rem;
+            border: 2px solid $white-grey;
+            border-radius: 10px;
+            font-size: 1rem;
+            box-shadow: $input-shadow;
+            @include fontNunito($black, normal);
+          }
+
+          button {
+            background-color: $blue;
+            border: none;
+            padding: 0.5rem;
+            margin-top: 0;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 1.25rem;
+            @include fontNunito($white, normal);
+            transition: 0.2s ease-in-out;
+            width: 67.5%;
+
+            &:hover {
+              background-color: $blue-dark;
+            }
+
+            &.confirm {
+              background-color: $orange;
+
+              &:hover {
+                background-color: $orange-dark;
+              }
+            }
+          }
+        }
+
+        .modal-error {
+          @include fontNunito($orange-dark, 600);
+          font-size: 1rem;
+          margin-top: 1rem;
+        }
+
+        &#invite {
+          .modal-lookup {
+            min-height: 275px;
+          }
+
+          .user-preview {
+            @include fontNunito($black-soft, 600);
+            font-size: 2rem;
+            padding-top: 3rem;
+          }
+
+          .modal-error {
+            @include fontNunito($orange-dark, 600);
+            font-size: 1rem;
+            margin: 0.75rem 0 -2.05rem 0;
+            padding: 0;
+          }
+        }
+
+        &#hotels {
+          .modal-lookup {
+            margin-top: 1rem;
+            min-height: 420px;
+          }
+
+          .hotel-results {
+            position: relative;
+            width: 100%;
+            height: 20rem;
+            padding: 1rem;
+            @extend %flexColCentered;
+            justify-content: flex-start;
+            gap: 0.5rem;
+            overflow-y: scroll;
+
+            .hotel-result-item {
+              width: 80%;
+              background-color: $white-soft;
+              @extend %flexColCentered;
+
+              &.enabled {
+                background-color: $blue-light;
+              }
+
+              p {
+                margin: 0;
+                padding: 0;
+
+                &:nth-child(1) {
+                  width: 80%;
+                  font-weight: 500;
+                  font-size: 1.5rem;
+                  color: black;
+                  display: inline-block;
+                  white-space: nowrap;
+                  overflow: hidden;
+                  text-overflow: ellipsis;
+                }
+
+                &:nth-child(2) {
+                  width: 80%;
+                  text-align: center;
+                  font-size: 1rem;
+                  color: rgb(87, 87, 87);
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
 .dates-screen {
   width: 100%;
   height: 100%;
@@ -758,15 +1449,6 @@ nav {
   color: black !important;
 }
 
-#mapContainer {
-  position: absolute;
-  top: 0px;
-  left: 0px;
-  width: calc(100vw - 150px);
-  height: 100vh;
-  overflow: hidden;
-}
-
 .warning-message {
   position: absolute;
   top: 10px;
@@ -785,31 +1467,33 @@ nav {
 }
 
 .map-view-container {
-  position: absolute;
-  top: 3.75rem;
-  left: 150px;
-  width: calc(100vw - 150px);
-  height: 100vh;
+  position: relative;
+  width: 100%;
+  height: 100%;
+  padding: 0 0 0 150px;
   display: flex;
 }
 
 .map-wrapper {
-  position: absolute;
-  left: 0;
-  width: calc(100% - 220px);
+  width: 100%;
   height: 100%;
+  position: relative;
 }
 
 #mapContainer {
-  width: 100%;
-  height: calc(100% - 60px);
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: calc(100% - 220px);
+  height: 100%;
+  overflow: hidden;
 }
 
 .flight-sidebar {
   position: absolute;
   right: 0;
   width: 220px;
-  height: calc(100% - 60px);
+  height: 100%;
   background-color: #ffffff;
   border-left: 2px solid #ccc;
   padding: 15px;
@@ -850,7 +1534,6 @@ nav {
 }
 
 .color-indicator {
-  flex-shrink: 0;
   width: 6px;
   height: 35px;
   border-radius: 4px;
@@ -883,759 +1566,8 @@ nav {
   text-align: center;
 }
 
-
-.trip-screen {
-  width: 100%;
-  height: 100%;
-  padding-top: 3.75rem;
-  @extend %flexRowCentered;
-
-  .trip-prevent-access {
-    position: relative;
-    height: 100%;
-    width: 100%;
-    @extend %flexRowCentered;
-
-    .trip-sign-up {
-      position: absolute;
-      z-index: 1000;
-      padding: 3rem;
-      @extend %flexColCentered;
-      background-color: $gold-light;
-      border-radius: 20px;
-      box-shadow: $outer-shadow;
-
-      .encourager-title {
-        @include fontNunito($black, bold);
-        font-size: 2.5rem;
-        margin-bottom: 1rem;
-      }
-
-      .encourager-text {
-        @include fontNunito($black, 600);
-        font-size: 1.5rem;
-        margin-bottom: 3rem;
-      }
-
-      .options {
-        @extend %flexRowCentered;
-        width: 100%;
-        justify-content: space-around;
-
-        button {
-          all: unset;
-          box-sizing: border-box;
-          background-color: $white-grey;
-          @include fontNunito($black-soft, 500);
-          font-size: 1.25rem;
-          padding: 0.5rem 0;
-          text-align: center;
-          width: 10rem;
-          border-radius: 10px;
-          cursor: pointer;
-
-          &:hover {
-            background-color: $grey-soft;
-          }
-        }
-
-        a {
-          all: unset;
-          box-sizing: border-box;
-          background-color: $orange;
-          @include fontNunito($black-soft, 500);
-          font-size: 1.25rem;
-          padding: 0.5rem 0;
-          text-align: center;
-          width: 10rem;
-          border-radius: 10px;
-          cursor: pointer;
-
-          &:hover {
-            background-color: $orange-dark;
-          }
-        }
-      }
-    }
-  }
-
-  .left-nav {
-    position: fixed;
-    left: 0;
-    top: 3.75rem;
-    height: 100vh;
-    width: 150px;
-    background-color: $blue-soft;
-    padding: 20px;
-    box-sizing: border-box;
-    display: flex;
-    flex-direction: column;
-    justify-content: flex-start;
-
-    .nav-main {
-      margin-top: 5vh;
-      display: flex;
-      flex-direction: column;
-    }
-
-    .nav-item {
-      text-align: center;
-      display: flex;
-      flex-direction: column;
-      font-weight: bold;
-      padding: 8px;
-
-      .nav-logo {
-        width: 50px;
-        height: auto;
-        margin-bottom: 5px;
-        cursor: pointer;
-      }
-
-      .nav-text {
-        display: block;
-        color: #333333;
-        text-decoration: none;
-        font-size: 14px;
-        font-weight: bold;
-      }
-
-      &:hover {
-        color: $blue-dark;
-      }
-
-      &.leave {
-        margin-top: auto;
-        margin-bottom: 50px;
-        color: black;
-        font-weight: bold;
-      }
-    }
-
-    button {
-      cursor: pointer;
-    }
-  }
-
-  .trip-container {
-    width: 100%;
-    height: 100%;
-    padding-left: 150px;
-    display: flex;
-    flex-direction: column;
-    gap: 2rem;
-    overflow-x: hidden;
-    position: relative;
-
-    .trip-heading-wrapper {
-      padding: 2rem 2rem 0 2rem;
-
-      .trip-heading {
-        width: 100%;
-        display: flex;
-        flex-direction: column;
-        justify-content: center;
-        border-radius: 10px;
-
-        .trip-image {
-          width: auto;
-          height: 200px;
-          object-fit: cover;
-          border-radius: 10px 10px 0px 0px;
-        }
-
-        .trip-details {
-          @include fontNunito($black, bold);
-          width: 100%;
-          display: flex;
-          flex-direction: row;
-          justify-content: space-between;
-          align-items: center;
-          padding: 0 1rem;
-          text-wrap: nowrap;
-
-          h2 {
-            color: $grey-soft;
-          }
-
-          .trip-progress {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            width: 100%;
-            padding: 1rem 0;
-          
-            .RFS-Stepper {
-              width: 100%;
-              display: flex;
-              align-items: center;
-              justify-content: space-between;
-              gap: 1rem;
-            }
-          
-            .RFS-Step {
-              display: flex;
-              align-items: center;
-              justify-content: center;
-              flex: 0 0 auto; 
-              width: 2rem; 
-              height: 2rem;
-              border-radius: 50%;
-              transition: transform 0.2s ease-in-out;
-              
-              &.RFS-Step--active {
-                transform: scale(1.1);
-                box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15); 
-              }
-            }
-          
-            .RFS-Connector {
-              flex-grow: 1;
-              height: 0.3rem;
-              transition: background-color 0.3s ease-in-out;
-            }
-          
-            @media (max-width: 768px) {
-              .RFS-Step {
-                width: 1.5rem;
-                height: 1.5rem;
-              }
-          
-              .RFS-Connector {
-                height: 0.2rem;
-                margin: 0 0.25rem;
-              }
-            }
-          }             
-        }
-      }
-    }
-
-    .trip-slider {
-      width: 100%;
-      height: 100%;
-      height: 30rem;
-      display: flex;
-      flex-direction: row;
-      scrollbar-width: none;
-      margin-top: -2rem;
-      padding: 2rem;
-      gap: 2rem;
-
-      .trip-member {
-        all: unset;
-        box-sizing: border-box;
-        box-shadow: $outer-shadow;
-        height: fit-content;
-        width: 275px;
-        min-height: 360px;
-        display: flex;
-        flex-direction: column;
-        gap: 0.9rem;
-        border-radius: 20px;
-
-        .trip-member-name {
-          all: unset;
-          box-sizing: border-box;
-          background-color: $blue-soft;
-          @include fontNunito($black, 600);
-          font-size: 1.5rem;
-          text-align: center;
-          padding: 1rem;
-          border-radius: 20px 20px 0 0;
-
-          &#user {
-            background-color: $blue-light;
-            color: $white;
-          }
-        }
-
-        .trip-member-details {
-          padding: 0 1rem 1rem 1rem;
-          @extend %flexColCentered;
-          align-items: flex-start;
-
-          * {
-            width: 100%;
-          }
-
-          .member-status {
-            margin: 0 0 1rem 0;
-            padding: 0;
-            text-align: center;
-            @include fontNunito($grey-soft, bold);
-
-            .status-booked {
-              color: rgb(131, 219, 0);
-            }
-            .status-partial {
-              color: rgb(219, 168, 0);
-            }
-            .status-inactive {
-              color: red;
-            }
-          }
-
-          .arrival-departure {
-            all: unset;
-            box-sizing: border-box;
-            width: 100%;
-            border: none;
-            @include fontNunito($blue, 600);
-            font-size: 0.9rem;
-            background-color: none;
-            transition: all 0.2s ease;
-            margin: 0;
-            padding: 1rem;
-
-            &.enabled {
-              cursor: pointer;
-              border-radius: 20px;
-
-              &:hover {
-                background-color: $white-soft;
-              }
-            }
-
-            p {
-              margin: 0;
-              padding: 0;
-            }
-
-            .flight-info {
-              .airport {
-                @include fontNunito(grey, 600);
-              }
-              .timing {
-                @include fontNunito($black-soft, 700);
-              }
-            }
-
-            .no-flight-info {
-              margin: 0.5rem 0 0 0;
-              padding-bottom: 0.75rem;
-              font-size: 1rem;
-              @include fontNunito($grey-soft, bold);
-            }
-          }
-        }
-      }
-    }
-
-    .modal-overlay {
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 110%;
-      background: rgba(0, 0, 0, 0.5);
-      z-index: 200;
-      @extend %flexRowCentered;
-
-      .modal-content {
-        position: absolute;
-        background: $white;
-        padding: 2rem;
-        border-radius: 10px;
-        box-shadow: $outer-shadow;
-        width: 90%;
-        max-width: 650px;
-        @extend %flexColCentered;
-        transition: all 0.5s ease;
-
-        &.past {
-          transform: translateX(-100vw);
-        }
-
-        &.future {
-          transform: translateX(100vw);
-        }
-
-        hr {
-          height: 3px;
-          border: none;
-          background-color: $white-grey;
-          border-radius: 100px;
-          width: 100%;
-        }
-
-        h2 {
-          padding: 0;
-          margin: 0 0 0.25rem 0;
-          @include fontNunito($black, bold);
-          font-size: 2rem;
-        }
-
-        h3 {
-          padding: 0;
-          margin: 0.25rem 0 0.5rem 0;
-          @include fontNunito($black-soft, bold);
-          font-size: 1.5rem;
-        }
-
-        .existing-flights {
-          width: 100%;
-          @extend %flexColCentered;
-          gap: 0.5rem;
-          margin-bottom: 2rem;
-        }
-
-        .no-flights {
-          padding: 0;
-          margin: 0.25rem 0 10rem 0;
-          @include fontNunito($black-soft, bold);
-          font-size: 1.5rem;
-        }
-
-        .flight-preview {
-          width: 100%;
-          @extend %flexColCentered;
-
-          .airport {
-            margin-bottom: 0;
-            padding: 0;
-            @include fontNunito($black-soft, bold);
-            font-size: 1.5rem;
-            @extend %flexRowCentered;
-            gap: 1.5rem;
-          }
-
-          .timing {
-            margin: 0.5rem 0 0 0;
-            padding: 0;
-            @include fontNunito(grey, bold);
-            font-size: 1rem;
-          }
-        }
-
-        .view-controls {
-          width: 100%;
-          @extend %flexRowCentered;
-          justify-content: space-evenly;
-
-          button {
-            @include fontNunito($white, normal);
-            background-color: $white-grey;
-            font-size: 1.25rem;
-            width: 35%;
-            border-radius: 10px;
-            padding: 0.5rem;
-            transition: all 0.2s ease;
-            cursor: pointer;
-            border: none;
-
-            &:nth-child(1):hover {
-              background-color: $grey-soft;
-            }
-
-            &:nth-child(2) {
-              background-color: $orange;
-
-              &:hover {
-                background-color: $orange-dark;
-              }
-            }
-
-            &.disabled {
-              color: $white-grey;
-              background-color: $grey-soft;
-              cursor: auto;
-
-              &:hover {
-                background-color: $grey-soft;
-              }
-            }
-          }
-        }
-
-        .flight-lookup {
-          width: 100%;
-          min-height: 335px;
-          margin: 0rem 0 1rem 0;
-          @extend %flexColCentered;
-          justify-content: flex-start;
-
-          .flight-preview {
-            background-color: $white-soft;
-            border-radius: 20px;
-            width: 67.5%;
-            margin-top: 1rem;
-            padding: 1rem;
-
-            .airport {
-              margin-top: 0;
-            }
-          }
-
-          input {
-            width: 67.5%;
-            padding: 0.5rem;
-            margin-bottom: 1rem;
-            border: 2px solid $white-grey;
-            border-radius: 10px;
-            font-size: 1rem;
-            box-shadow: $input-shadow;
-            @include fontNunito($black, normal);
-          }
-
-          button {
-            background-color: $blue;
-            border: none;
-            padding: 0.5rem;
-            margin-top: 0;
-            border-radius: 10px;
-            cursor: pointer;
-            font-size: 1.25rem;
-            @include fontNunito($white, normal);
-            transition: 0.2s ease-in-out;
-            width: 67.5%;
-
-            &:hover {
-              background-color: $blue-dark;
-            }
-
-            &.confirm {
-              background-color: $orange;
-
-              &:hover {
-                background-color: $orange-dark;
-              }
-            }
-          }
-        }
-
-        .modal-error {
-          @include fontNunito($orange-dark, 600);
-          font-size: 1rem;
-          margin-top: 1rem;
-        }
-      }
-    }
-  }
-}
-
-.hotel {
-  all: unset;
-  box-sizing: border-box;
-  width: 100%;
-  border: none;
-  @include fontNunito($blue, 600);
-  font-size: 0.9rem;
-  background-color: none;
-  transition: all 0.2s ease;
-  margin: 0;
-  padding: 1rem;
-
-  &.enabled {
-    cursor: pointer;
-    border-radius: 20px;
-
-    &:hover {
-      background-color: $white-soft;
-    }
-  }
-
-  p {
-    margin: 0;
-    padding: 0;
-  }
-
-  .flight-info {
-    .airport {
-      @include fontNunito(grey, 600);
-    }
-    .timing {
-      @include fontNunito($black-soft, 700);
-    }
-  }
-
-  .no-flight-info {
-    margin: 0.5rem 0 0 0;
-    padding-bottom: 0.75rem;
-    font-size: 1rem;
-    @include fontNunito($grey-soft, bold);
-  }
-}
-
-.add-hotel-modal-overlay {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 110%;
-  background: rgba(0, 0, 0, 0.5);
-  z-index: 200;
-  @extend %flexRowCentered;
-
-  .add-hotel-modal-content {
-    position: absolute;
-    background: $white;
-    padding: 2rem;
-    border-radius: 10px;
-    box-shadow: $outer-shadow;
-    width: 90%;
-    max-width: 650px;
-    @extend %flexColCentered;
-    transition: all 0.5s ease;
-
-    hr {
-      height: 3px;
-      border: none;
-      background-color: $white-grey;
-      border-radius: 100px;
-      width: 100%;
-    }
-
-    .modal-title {
-      margin: 0 0 0.25rem;
-      padding: 0;
-      @include fontNunito($black, bold);
-      font-size: 2rem;
-    }
-
-    .hotel-search-container {
-      width: 100%;
-      @extend %flexColCentered;
-      gap: 1rem;
-      margin-bottom: 1rem;
-
-      .hotel-modal-input {
-        width: 67.5%;
-        padding: 0.5rem;
-        border: 2px solid $white-grey;
-        border-radius: 10px;
-        font-size: 1rem;
-        box-shadow: $input-shadow;
-        @include fontNunito($black, normal);
-      }
-
-      .hotel-search-button {
-        width: 67.5%;
-        background-color: $blue;
-        border: none;
-        padding: 0.5rem;
-        border-radius: 10px;
-        cursor: pointer;
-        font-size: 1.25rem;
-        @include fontNunito($white, normal);
-        transition: 0.2s ease-in-out;
-
-        &:hover {
-          background-color: $blue-dark;
-        }
-
-        &:disabled {
-          background-color: $grey-soft;
-        }
-      }
-
-      .hotel-modal-error {
-        @include fontNunito($orange-dark, 600);
-        font-size: 1rem;
-        margin-top: 1rem;
-      }
-
-      .hotel-results-container {
-        width: 100%;
-        max-height: 300px;
-        overflow-y: auto;
-        @extend %flexColCentered;
-        gap: 0.5rem;
-        margin-top: 10rem;
-
-        .hotel-result-item {
-          background-color: $white-soft;
-          border-radius: 20px;
-          width: 67.5%;
-          padding: 0.75rem;
-          border: none;
-          cursor: pointer;
-          @include fontNunito($black-soft, normal);
-          transition: background-color 0.2s ease-in-out;
-        
-          &:hover {
-            background-color: $white-grey;
-          }
-        
-          &.enabled {
-            background-color: $white-grey;
-            color: white;
-            font-weight: bold;
-          }
-        }
-      }
-    }
-
-    .hotel-modal-controls {
-      width: 100%;
-      @extend %flexRowCentered;
-      justify-content: center;
-      gap: 1rem;
-
-      .hotel-modal-cancel-button {
-        width: 35%;
-        background-color: $white-grey;
-        border-radius: 10px;
-        padding: 0.5rem;
-        cursor: pointer;
-        @include fontNunito($white, normal);
-        font-size: 1.25rem;
-        transition: all 0.2s ease;
-        border: none;
-
-        &:hover {
-          background-color: $grey-soft;
-        }
-      }
-      button {
-        @include fontNunito($white, normal);
-        background-color: $white-grey;
-        font-size: 1.25rem;
-        width: 35%;
-        border-radius: 10px;
-        padding: 0.5rem;
-        transition: all 0.2s ease;
-        cursor: pointer;
-        border: none;
-      }
-      .hotel-modal-add-button {
-        background-color: $grey-soft;
-        transition: background-color 0.2s ease-in-out;
-      
-        &.enabled {
-          background-color: $orange;
-          cursor: pointer;
-          &:hover{
-            background-color: $orange-dark;
-          }
-        }
-
-      }
-    }
-  }
-}
-
-
-.no-hotel-info {
-  margin: 0.5rem 0 0 0;
-  padding-bottom: 0.75rem;
-  font-size: 1rem;
-  @include fontNunito($grey-soft, bold);
-}
-
-
-.hotel-info {
-  font-size: 14px;
-  color: #555;
-
-  .hotel {
-    @include fontNunito(grey, 600);
-  }
-}
-
-
 .hotel-entry {
-  background-color: #f8f9fa; 
+  background-color: #f8f9fa;
   padding: 12px;
   border-radius: 8px;
   margin-bottom: 10px;

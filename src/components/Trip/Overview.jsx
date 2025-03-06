@@ -1,9 +1,12 @@
 import React, { useEffect, useState } from 'react';
 import { useParams } from 'react-router';
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import { faUserPlus } from '@fortawesome/free-solid-svg-icons';
 import useStore from '../../store';
 import ProgressBar from './ProgressBar';
 import AddFlightModal from './AddFlightModal';
 import dateLib from '../../libraries/date';
+import InviteModal from './InviteModal';
 import AddHotelModal from './AddHotelModal';
 
 const Overview = () => {
@@ -14,6 +17,7 @@ const Overview = () => {
   const params = useParams();
   const [flightModalParams, setFlightModalParams] = useState(null);
   const [hotelModalMember, setHotelModalMember] = useState(null);
+  const [inviteModal, setInviteModal] = useState(false);
 
   useEffect(() => {
     if (user) {
@@ -76,7 +80,7 @@ const Overview = () => {
   };
 
   const renderHotelInfo = () => {
-    if (!current.hotelName) {
+    if (!current.hotelName || !current.hotelName.length) {
       return <p className="no-hotel-info">Has not submitted hotel info</p>;
     }
 
@@ -179,8 +183,19 @@ const Overview = () => {
             </div>
           </div>
         ))}
+        {user && !anonymous && (
+          <button
+            type="button"
+            className="trip-member-invite"
+            onClick={() => setInviteModal(true)}
+          >
+            <div className="trip-member-details">
+              <FontAwesomeIcon icon={faUserPlus} />
+              <p>Add members</p>
+            </div>
+          </button>
+        )}
       </div>
-
       {flightModalParams && (
         <AddFlightModal
           member={flightModalParams.member}
@@ -189,9 +204,9 @@ const Overview = () => {
         />
       )}
       {hotelModalMember && (
-      <AddHotelModal member={hotelModalMember} onClose={closeHotelModal} />
+        <AddHotelModal member={hotelModalMember} onClose={closeHotelModal} />
       )}
-
+      {inviteModal && <InviteModal onClose={() => setInviteModal(false)} />}
     </div>
   );
 };
