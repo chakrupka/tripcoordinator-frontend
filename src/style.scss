@@ -55,6 +55,7 @@ html {
   margin: 0;
   padding: 0;
   background-color: $white;
+  overflow: hidden;
 }
 
 #main {
@@ -1283,4 +1284,102 @@ nav {
   width: auto;
   max-width: 80%;
   white-space: nowrap;
+}
+
+.map-view-container {
+  position: absolute;
+  top: 3.75rem;
+  left: 150px;
+  width: calc(100vw - 150px);
+  height: 100vh;
+  display: flex;
+}
+
+.map-wrapper {
+  position: absolute;
+  left: 0;
+  width: calc(100% - 220px);
+  height: 100%;
+}
+
+#mapContainer {
+  width: 100%;
+  height: calc(100% - 60px);
+}
+
+.flight-sidebar {
+  position: absolute;
+  right: 0;
+  width: 220px;
+  height: calc(100% - 60px);
+  background-color: #ffffff;
+  border-left: 2px solid #ccc;
+  padding: 15px;
+  z-index: 100;
+  box-shadow: -2px 0 5px rgba(0, 0, 0, 0.1);
+  overflow-y: auto;
+}
+
+.flight-sidebar h3 {
+  text-align: center;
+  font-size: 18px;
+  margin-bottom: 15px;
+}
+
+.flight-list {
+  margin-top: 10px;
+}
+
+.flight-item {
+  display: flex;
+  align-items: center;
+  padding: 8px;
+  margin: 5px 0;
+  border-radius: 8px;
+  box-shadow: 0px 2px 5px rgba(0, 0, 0, 0.1);
+  background: #f8f9fa;
+  cursor: pointer;
+  transition: background 0.2s ease-in-out;
+}
+
+.flight-item:hover {
+  background: #eaeaea;
+}
+
+.flight-item.highlighted {
+  background: rgba(255, 215, 0, 0.3);
+  box-shadow: 0px 0px 8px rgba(255, 215, 0, 0.6);
+}
+
+.color-indicator {
+  width: 6px;
+  height: 35px;
+  border-radius: 4px;
+  margin-right: 8px;
+}
+
+.flight-person {
+  font-weight: bold;
+  font-size: 16px;
+}
+
+.flight-info {
+  font-size: 14px;
+  color: #555;
+}
+
+.flight-time {
+  font-size: 14px;
+  color: #333;
+  font-weight: bold;
+}
+
+.flight-date {
+  font-size: 16px;
+  font-weight: bold;
+  margin-top: 15px;
+  padding: 5px 10px;
+  background: #e0e0e0;
+  border-radius: 5px;
+  text-align: center;
 }
