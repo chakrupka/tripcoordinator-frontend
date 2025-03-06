@@ -904,6 +904,32 @@ nav {
     justify-content: start;
   }
 
+  .date-note {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    p {
+      color: rgb(210, 24, 24);
+    }
+
+    button {
+      background-color: $blue-dark;
+      border: none;
+      padding: 12px;
+      border-radius: 12px;
+      transition: transform 0.25s;
+      color: white;
+    }
+
+    button:hover {
+      cursor: pointer;
+      transform: scale(1.05);
+      transition: transform 0.25s;
+    }
+  }
+
   .dates-info {
     width: 20%;
     height: 100%;
@@ -913,6 +939,10 @@ nav {
     justify-content: start;
     background-color: $white-soft;
     padding: 12px;
+
+    h2.your-dates {
+      margin-top: 12px;
+    }
 
     .availabilities {
       width: 100%;
@@ -925,6 +955,10 @@ nav {
         color: $blue-dark;
         font-weight: bold;
         font-size: large;
+      }
+
+      span.selecting {
+        color: orange;
       }
 
       p {
