@@ -28,20 +28,20 @@ const Trips = () => {
         <img alt="thumbnail" src={coverUrl} />
         <div className="info">
           <div className="overview">
-            <div className="name">{tripName}</div>
-            <div className="location-date">
+            <h2 className="name">{tripName}</h2>
+            <h3 className="location-date">
               {`${location.split(',')[0]}, ${dateLib.monthString(
                 startDate,
               )} ${dateLib.yearString(startDate)}`}
-            </div>
+            </h3>
           </div>
           <div className="status">
             <div className="availability">
               &nbsp;{/* not yet implemented */}
             </div>
-            <div className="members">
+            <p className="members">
               {membersCount} member{membersCount > 1 ? 's' : ''}
-            </div>
+            </p>
           </div>
         </div>
       </button>
@@ -51,7 +51,7 @@ const Trips = () => {
   return user ? (
     <div className="trips-screen">
       <div className="header">
-        <div className="title">My Trips</div>
+        <h1 className="title">My Trips</h1>
         <button
           type="button"
           onClick={() => navigate('/trips/newtrip')}
