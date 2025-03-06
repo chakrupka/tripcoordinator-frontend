@@ -24,9 +24,13 @@ const LandingPage = () => {
           />
         </div>
         <div className="tagline-wrapper">
-          <div>From Scattered to There.</div>
-          <div>Seamless Trip Planning</div>
-          <div>for Friends.</div>
+          <h1>
+            From Scattered to There.
+            <br />
+            Seamless Trip Planning
+            <br />
+            for Friends.
+          </h1>
         </div>
         <div className="button-wrapper">
           <button type="button" onClick={handleStartJourney}>

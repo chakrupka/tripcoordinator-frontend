@@ -77,26 +77,41 @@ const createTripSlice = (set, get) => ({
     }
   },
   inviteMemberByEmail: async (tripId, email) => {
-    const idToken = await AuthApi.getUser().getIdToken();
-    const updatedTrip = await TripsApi.inviteMember(idToken, tripId, email);
-    set(
-      ({ tripSlice }) => {
-        tripSlice.current = updatedTrip;
-      },
-      false,
-      'trip/inviteTripMember',
-    );
+    try {
+      const idToken = await AuthApi.getUser().getIdToken();
+      const updatedTrip = await TripsApi.inviteMember(idToken, tripId, email);
+      set(
+        ({ tripSlice }) => {
+          tripSlice.current = updatedTrip;
+        },
+        false,
+        'trip/inviteTripMember',
+      );
+    } catch (err) {
+      get().errorSlice.newError(err);
+      throw err;
+    }
   },
-  addMemberFlight: async (tripId, flightData) => {
-    const idToken = await AuthApi.getUser().getIdToken();
-    const updatedTrip = await TripsApi.addFlight(idToken, tripId, flightData);
-    set(
-      ({ tripSlice }) => {
-        tripSlice.current = updatedTrip;
-      },
-      false,
-      'trip/inviteTripMember',
-    );
+  addMemberFlights: async (tripId, flights, type) => {
+    try {
+      const idToken = await AuthApi.getUser().getIdToken();
+      const updatedTrip = await TripsApi.addFlights(
+        idToken,
+        tripId,
+        flights,
+        type,
+      );
+      set(
+        ({ tripSlice }) => {
+          tripSlice.current = updatedTrip;
+        },
+        false,
+        'trip/addMemberFlights',
+      );
+    } catch (err) {
+      get().errorSlice.newError(err);
+      throw err;
+    }
   },
   setTrip: (trip) => {
     set(

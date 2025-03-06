@@ -75,10 +75,10 @@ const inviteMember = async (idToken, tripId, email) => {
   return response.data;
 };
 
-const addFlight = async (idToken, tripId, flightData) => {
+const addFlights = async (idToken, tripId, flights, type) => {
   const response = await axios.post(
-    `${BACKEND_URL}/${tripId}/members/flight`,
-    flightData,
+    `${BACKEND_URL}/${tripId}/members/flights/${type}`,
+    { flights },
     {
       headers: {
         'Content-Type': 'application/json',
@@ -96,5 +96,5 @@ export default {
   joinTrip,
   updateDates,
   inviteMember,
-  addFlight,
+  addFlights,
 };

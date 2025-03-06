@@ -11,7 +11,7 @@ const Overview = () => {
     (store) => store.tripSlice,
   );
   const params = useParams();
-  const [selectedMember, setSelectedMember] = useState(null);
+  const [flightModalParams, setFlightModalParams] = useState(null);
 
   useEffect(() => {
     if (user) {
@@ -22,16 +22,19 @@ const Overview = () => {
     return () => setTrip(null);
   }, [params.tripId, user, anonymous]);
 
-  const openModal = (member) => {
-    setSelectedMember(member);
+  const openFlightModal = (member, type) => {
+    setFlightModalParams({ member, type });
   };
 
-  const closeModal = () => {
-    setSelectedMember(null);
+  const closeFlightModal = () => {
+    setFlightModalParams(null);
   };
 
   const renderStatus = (member) => {
-    if (member.flight) {
+    if (
+      member.flights.arrival.length > 0 ||
+      member.flights.departure.length > 0
+    ) {
       return <span className="status-booked">Booked</span>;
     }
     // Once availability is implemented, we can do something like:
@@ -42,43 +45,61 @@ const Overview = () => {
   };
 
   const renderFlightInfo = (member, type) => {
-    if (!member.flight) {
-      return (
-        <div className="no-flight-info">Has not submitted flight info</div>
-      );
+    if (!member.flights[type].length) {
+      return <p className="no-flight-info">Has not submitted flight info</p>;
     }
 
+    console.log(member.flights[type]);
+
     const airport =
-      type === 'Arrival'
-        ? member.flight.arrivalAirport
-        : member.flight.departAirport;
+      type === 'arrival'
+        ? member.flights.arrival.at(-1).arrivalAirport
+        : member.flights.departure[0].departAirport;
     const time =
-      type === 'Arrival'
-        ? member.flight.landingTime
-        : member.flight.takeoffTime;
+      type === 'arrival'
+        ? member.flights.arrival.at(-1).landingTime
+        : member.flights.departure[0].takeoffTime;
 
     return (
       <div className="flight-info">
-        <div className="airport">{airport}</div>
-        <div className="timing">{dateLib.formatDateTime(time)}</div>
+        <p className="airport">{airport}</p>
+        <p className="timing">{dateLib.formatDateTime(time)}</p>
       </div>
     );
   };
 
   const renderMemberName = (member) => {
-    if (user) {
-      const isUser = member.profile._id === user._id;
-      if (isUser) {
-        return (
-          <div className="trip-member-name" id="user">
-            You
-          </div>
-        );
-      }
+    if (user && member.profile._id === user._id) {
+      return (
+        <h2 className="trip-member-name" id="user">
+          You
+        </h2>
+      );
     }
     return (
-      <div className="trip-member-name">
+      <h2 className="trip-member-name">
         {member.profile.firstName} {member.profile.lastName.slice(0, 1)}.
+      </h2>
+    );
+  };
+
+  const renderEditableFlight = (member, type) => {
+    if (user && member.profile._id === user._id) {
+      return (
+        <button
+          type="button"
+          className="arrival-departure enabled"
+          onClick={() => openFlightModal(member, type)}
+        >
+          {`${type.charAt(0).toUpperCase() + type.slice(1)}`}:{' '}
+          {renderFlightInfo(member, type)}
+        </button>
+      );
+    }
+    return (
+      <div type="button" className="arrival-departure">
+        {`${type.charAt(0).toUpperCase() + type.slice(1)}`}:{' '}
+        {renderFlightInfo(member, type)}
       </div>
     );
   };
@@ -110,30 +131,23 @@ const Overview = () => {
 
       <div className="trip-slider">
         {current.members.map((member) => (
-          <button
-            type="button"
-            className="trip-member"
-            key={member.profile._id}
-            onClick={() => openModal(member)}
-          >
+          <div className="trip-member" key={member.profile._id}>
             {renderMemberName(member)}
             <div className="trip-member-details">
-              <div className="member-status">
-                Status: {renderStatus(member)}
-              </div>
-              <div className="arrival-departure">
-                Departure: {renderFlightInfo(member, 'Departure')}
-              </div>
-              <div className="arrival-departure">
-                Arrival: {renderFlightInfo(member, 'Arrival')}
-              </div>
+              <p className="member-status">Status: {renderStatus(member)}</p>
+              {renderEditableFlight(member, 'arrival')}
+              {renderEditableFlight(member, 'departure')}
             </div>
-          </button>
+          </div>
         ))}
       </div>
 
-      {selectedMember && (
-        <AddFlightModal member={selectedMember} onClose={closeModal} />
+      {flightModalParams && (
+        <AddFlightModal
+          member={flightModalParams.member}
+          type={flightModalParams.type}
+          onClose={closeFlightModal}
+        />
       )}
     </div>
   );

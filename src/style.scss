@@ -1,5 +1,5 @@
 $black: #000000;
-$black-soft: #333333;
+$black-soft: #3c3c3c;
 $white: #ffffff;
 $white-soft: #f4f4f4;
 $white-grey: #c2c2c2;
@@ -90,6 +90,7 @@ nav {
 
   button {
     all: unset;
+    box-sizing: border-box;
   }
 
   a,
@@ -140,7 +141,9 @@ nav {
     }
 
     .tagline-wrapper {
-      div {
+      h1 {
+        all: unset;
+        box-sizing: border-box;
         @include fontQuestrial($black, normal);
         font-size: 3.15rem;
         text-align: left;
@@ -271,6 +274,8 @@ nav {
     padding: 2rem 3rem;
 
     .title {
+      margin: 0;
+      padding: 0;
       @include fontQuestrial($black, normal);
       font-size: 3rem;
     }
@@ -314,6 +319,7 @@ nav {
 
     .trip-widget {
       all: unset;
+      box-sizing: border-box;
       height: 90%;
       width: 20%;
       min-width: 300px;
@@ -344,6 +350,8 @@ nav {
 
         .overview {
           .name {
+            margin: 0;
+            padding: 0;
             @include fontNunito($black, bold);
             font-size: 1.3rem;
             display: inline-block; // or block
@@ -354,6 +362,8 @@ nav {
           }
 
           .location-date {
+            margin: 0;
+            padding: 0;
             @include fontNunito(grey, 600);
           }
         }
@@ -365,6 +375,8 @@ nav {
           }
 
           .members {
+            margin: 0;
+            padding: 0;
             @include fontNunito(grey, 600);
           }
         }
@@ -629,6 +641,7 @@ nav {
 
         button {
           all: unset;
+          box-sizing: border-box;
           background-color: $white-grey;
           @include fontNunito($black-soft, 500);
           font-size: 1.25rem;
@@ -645,6 +658,7 @@ nav {
 
         a {
           all: unset;
+          box-sizing: border-box;
           background-color: $orange;
           @include fontNunito($black-soft, 500);
           font-size: 1.25rem;
@@ -727,6 +741,8 @@ nav {
     display: flex;
     flex-direction: column;
     gap: 2rem;
+    overflow-x: hidden;
+    position: relative;
 
     .trip-heading-wrapper {
       padding: 2rem 2rem 0 2rem;
@@ -791,29 +807,25 @@ nav {
       display: flex;
       flex-direction: row;
       scrollbar-width: none;
-      overflow-x: scroll;
       margin-top: -2rem;
       padding: 2rem;
       gap: 2rem;
 
       .trip-member {
         all: unset;
+        box-sizing: border-box;
         box-shadow: $outer-shadow;
-        height: 100%;
-        width: 300px;
+        height: fit-content;
+        width: 275px;
         min-height: 360px;
         display: flex;
         flex-direction: column;
         gap: 0.9rem;
         border-radius: 20px;
-        transition: all 0.2s ease;
-        cursor: pointer;
-
-        &:hover {
-          transform: scale(1.01);
-        }
 
         .trip-member-name {
+          all: unset;
+          box-sizing: border-box;
           background-color: $blue-soft;
           @include fontNunito($black, 600);
           font-size: 1.5rem;
@@ -831,26 +843,53 @@ nav {
           padding: 0 1rem 1rem 1rem;
           @extend %flexColCentered;
           align-items: flex-start;
-          gap: 2rem;
 
           * {
             width: 100%;
           }
 
           .member-status {
+            margin: 0 0 1rem 0;
+            padding: 0;
             text-align: center;
             @include fontNunito($grey-soft, bold);
 
             .status-booked {
-              color: greenyellow;
+              color: rgb(131, 219, 0);
+            }
+            .status-partial {
+              color: rgb(219, 168, 0);
             }
             .status-inactive {
               color: red;
             }
           }
+
           .arrival-departure {
+            all: unset;
+            box-sizing: border-box;
+            width: 100%;
+            border: none;
             @include fontNunito($blue, 600);
             font-size: 0.9rem;
+            background-color: none;
+            transition: all 0.2s ease;
+            margin: 0;
+            padding: 1rem;
+
+            &.enabled {
+              cursor: pointer;
+              border-radius: 20px;
+
+              &:hover {
+                background-color: $white-soft;
+              }
+            }
+
+            p {
+              margin: 0;
+              padding: 0;
+            }
 
             .flight-info {
               .airport {
@@ -862,11 +901,202 @@ nav {
             }
 
             .no-flight-info {
-              margin-top: 0.5rem;
+              margin: 0.5rem 0 0 0;
+              padding-bottom: 0.75rem;
               font-size: 1rem;
               @include fontNunito($grey-soft, bold);
             }
           }
+        }
+      }
+    }
+
+    .modal-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.5);
+      z-index: 200;
+      @extend %flexRowCentered;
+
+      .modal-content {
+        position: absolute;
+        background: $white;
+        padding: 2rem;
+        border-radius: 10px;
+        box-shadow: $outer-shadow;
+        width: 90%;
+        max-width: 650px;
+        @extend %flexColCentered;
+        transition: all 0.5s ease;
+
+        &.past {
+          transform: translateX(-100vw);
+        }
+
+        &.future {
+          transform: translateX(100vw);
+        }
+
+        hr {
+          height: 3px;
+          border: none;
+          background-color: $white-grey;
+          border-radius: 100px;
+          width: 100%;
+        }
+
+        h2 {
+          padding: 0;
+          margin: 0 0 0.25rem 0;
+          @include fontNunito($black, bold);
+          font-size: 2rem;
+        }
+
+        h3 {
+          padding: 0;
+          margin: 0.25rem 0 0.5rem 0;
+          @include fontNunito($black-soft, bold);
+          font-size: 1.5rem;
+        }
+
+        .existing-flights {
+          width: 100%;
+          @extend %flexColCentered;
+          gap: 0.5rem;
+          margin-bottom: 2rem;
+        }
+
+        .no-flights {
+          padding: 0;
+          margin: 0.25rem 0 10rem 0;
+          @include fontNunito($black-soft, bold);
+          font-size: 1.5rem;
+        }
+
+        .flight-preview {
+          width: 100%;
+          @extend %flexColCentered;
+
+          .airport {
+            margin-bottom: 0;
+            padding: 0;
+            @include fontNunito($black-soft, bold);
+            font-size: 1.5rem;
+            @extend %flexRowCentered;
+            gap: 1.5rem;
+          }
+
+          .timing {
+            margin: 0.5rem 0 0 0;
+            padding: 0;
+            @include fontNunito(grey, bold);
+            font-size: 1rem;
+          }
+        }
+
+        .view-controls {
+          width: 100%;
+          @extend %flexRowCentered;
+          justify-content: space-evenly;
+
+          button {
+            @include fontNunito($white, normal);
+            background-color: $white-grey;
+            font-size: 1.25rem;
+            width: 35%;
+            border-radius: 10px;
+            padding: 0.5rem;
+            transition: all 0.2s ease;
+            cursor: pointer;
+            border: none;
+
+            &:nth-child(1):hover {
+              background-color: $grey-soft;
+            }
+
+            &:nth-child(2) {
+              background-color: $orange;
+
+              &:hover {
+                background-color: $orange-dark;
+              }
+            }
+
+            &.disabled {
+              color: $white-grey;
+              background-color: $grey-soft;
+              cursor: auto;
+
+              &:hover {
+                background-color: $grey-soft;
+              }
+            }
+          }
+        }
+
+        .flight-lookup {
+          width: 100%;
+          min-height: 335px;
+          margin: 0rem 0 1rem 0;
+          @extend %flexColCentered;
+          justify-content: flex-start;
+
+          .flight-preview {
+            background-color: $white-soft;
+            border-radius: 20px;
+            width: 67.5%;
+            margin-top: 1rem;
+            padding: 1rem;
+
+            .airport {
+              margin-top: 0;
+            }
+          }
+
+          input {
+            width: 67.5%;
+            padding: 0.5rem;
+            margin-bottom: 1rem;
+            border: 2px solid $white-grey;
+            border-radius: 10px;
+            font-size: 1rem;
+            box-shadow: $input-shadow;
+            @include fontNunito($black, normal);
+          }
+
+          button {
+            background-color: $blue;
+            border: none;
+            padding: 0.5rem;
+            margin-top: 0;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 1.25rem;
+            @include fontNunito($white, normal);
+            transition: 0.2s ease-in-out;
+            width: 67.5%;
+
+            &:hover {
+              background-color: $blue-dark;
+            }
+
+            &.confirm {
+              background-color: $orange;
+
+              &:hover {
+                background-color: $orange-dark;
+              }
+            }
+          }
+        }
+
+        .modal-error {
+          @include fontNunito($orange-dark, 600);
+          font-size: 1rem;
+          margin-top: 1rem;
         }
       }
     }
@@ -1030,119 +1260,40 @@ nav {
   color: black !important;
 }
 
-.modal-overlay {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background: rgba(0, 0, 0, 0.5);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  z-index: 200;
+#mapContainer {
+  position: absolute;
+  top: 3.75rem;
+  left: 150px;
+  width: calc(100vw - 150px);
+  height: 100vh;
+  overflow: hidden;
 }
 
-.modal-content {
-  background: $white;
-  padding: 2rem;
-  border-radius: 10px;
-  box-shadow: $outer-shadow;
+.warning-message {
+  position: absolute;
+  top: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  background-color: rgba(255, 0, 0, 0.9);
+  color: white;
+  padding: 10px 20px;
+  border-radius: 5px;
+  z-index: 1000;
+  font-weight: bold;
   text-align: center;
-  width: 90%;
-  max-width: 400px;
-
-  h2 {
-    @include fontNunito($black-soft, bold);
-    font-size: 1.5rem;
-    margin-bottom: 1rem;
-  }
+  width: auto;
+  max-width: 80%;
+  white-space: nowrap;
 }
-
-.modal-input {
-  width: 100%;
-  padding: 0.75rem;
-  margin-bottom: 1rem;
-  border: 2px solid $white-grey;
-  border-radius: 5px;
-  font-size: 1rem;
-  box-shadow: $input-shadow;
-  @include fontNunito($black, normal);
-}
-
-.modal-btn {
-  background-color: $blue;
-  color: $white;
-  border: none;
-  padding: 0.75rem;
-  border-radius: 5px;
-  cursor: pointer;
-  font-size: 1rem;
-  transition: background 0.2s ease-in-out;
-  width: 100%;
-  margin-top: 0.5rem;
-
-  &:hover {
-    background-color: $blue-dark;
-  }
-
-  &.confirm {
-    background-color: $orange;
-    &:hover {
-      background-color: $orange-dark;
-    }
-  }
-}
-
-.modal-error {
-  color: $orange-dark;
-  font-size: 0.9rem;
-  margin-top: 0.5rem;
-}
-
-.modal-close-btn {
-  background: $grey-soft;
-  color: $white;
-  border: none;
-  padding: 0.75rem;
-  border-radius: 5px;
-  cursor: pointer;
-  font-size: 1rem;
-  width: 100%;
-  margin-top: 1rem;
-
-  &:hover {
-    background: $black-soft;
-  }
-}
-
-  .warning-message {
-    position: absolute;
-    top: 10px;
-    left: 50%;
-    transform: translateX(-50%);
-    background-color: rgba(255, 0, 0, 0.9);
-    color: white;
-    padding: 10px 20px;
-    border-radius: 5px;
-    z-index: 1000; 
-    font-weight: bold;
-    text-align: center;
-    width: auto;
-    max-width: 80%;
-    white-space: nowrap;
-  }
-
 
 .map-view-container {
   position: absolute;
-  top: 3.75rem; 
-  left: 150px; 
-  width: calc(100vw - 150px); 
+  top: 3.75rem;
+  left: 150px;
+  width: calc(100vw - 150px);
   height: 100vh;
   display: flex;
 }
-
 
 .map-wrapper {
   position: absolute;
@@ -1156,88 +1307,79 @@ nav {
   height: calc(100% - 60px);
 }
 
-
 .flight-sidebar {
   position: absolute;
   right: 0;
-  width: 220px; 
+  width: 220px;
   height: calc(100% - 60px);
   background-color: #ffffff;
   border-left: 2px solid #ccc;
   padding: 15px;
-  z-index: 100; 
+  z-index: 100;
   box-shadow: -2px 0 5px rgba(0, 0, 0, 0.1);
   overflow-y: auto;
 }
 
-
 .flight-sidebar h3 {
-  font-size: 16px;
-  margin-bottom: 10px;
+  text-align: center;
+  font-size: 18px;
+  margin-bottom: 15px;
 }
 
+.flight-list {
+  margin-top: 10px;
+}
 
-  
-  .flight-sidebar h3 {
-    text-align: center;
-    font-size: 18px;
-    margin-bottom: 15px;
-  }
-  
-  .flight-list {
-    margin-top: 10px;
-  }
-  .flight-item {
-    display: flex;
-    align-items: center;
-    padding: 8px;
-    margin: 5px 0;
-    border-radius: 8px;
-    box-shadow: 0px 2px 5px rgba(0, 0, 0, 0.1);
-    background: #f8f9fa;
-    cursor: pointer;
-    transition: background 0.2s ease-in-out;
-  }
-  
-  .flight-item:hover {
-    background: #eaeaea;
-  }
-  
-  .flight-item.highlighted {
-    background: rgba(255, 215, 0, 0.3);
-    box-shadow: 0px 0px 8px rgba(255, 215, 0, 0.6);
-  }
-  
-  .color-indicator {
-    width: 6px;
-    height: 35px;
-    border-radius: 4px;
-    margin-right: 8px;
-  }
-  
-  .flight-person {
-    font-weight: bold;
-    font-size: 16px;
-  }
-  
-  .flight-info {
-    font-size: 14px;
-    color: #555;
-  }
-  
-  .flight-time {
-    font-size: 14px;
-    color: #333;
-    font-weight: bold;
-  }
+.flight-item {
+  display: flex;
+  align-items: center;
+  padding: 8px;
+  margin: 5px 0;
+  border-radius: 8px;
+  box-shadow: 0px 2px 5px rgba(0, 0, 0, 0.1);
+  background: #f8f9fa;
+  cursor: pointer;
+  transition: background 0.2s ease-in-out;
+}
 
-  .flight-date {
-    font-size: 16px;
-    font-weight: bold;
-    margin-top: 15px;
-    padding: 5px 10px;
-    background: #e0e0e0;
-    border-radius: 5px;
-    text-align: center;
-  }
-  
+.flight-item:hover {
+  background: #eaeaea;
+}
+
+.flight-item.highlighted {
+  background: rgba(255, 215, 0, 0.3);
+  box-shadow: 0px 0px 8px rgba(255, 215, 0, 0.6);
+}
+
+.color-indicator {
+  width: 6px;
+  height: 35px;
+  border-radius: 4px;
+  margin-right: 8px;
+}
+
+.flight-person {
+  font-weight: bold;
+  font-size: 16px;
+}
+
+.flight-info {
+  font-size: 14px;
+  color: #555;
+}
+
+.flight-time {
+  font-size: 14px;
+  color: #333;
+  font-weight: bold;
+}
+
+.flight-date {
+  font-size: 16px;
+  font-weight: bold;
+  margin-top: 15px;
+  padding: 5px 10px;
+  background: #e0e0e0;
+  border-radius: 5px;
+  text-align: center;
+}
