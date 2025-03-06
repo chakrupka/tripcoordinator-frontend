@@ -1498,7 +1498,6 @@ nav {
 
         &:disabled {
           background-color: $grey-soft;
-          cursor: not-allowed;
         }
       }
 
@@ -1573,13 +1572,16 @@ nav {
       }
       .hotel-modal-add-button {
         background-color: $grey-soft;
-        cursor: not-allowed;
         transition: background-color 0.2s ease-in-out;
       
         &.enabled {
           background-color: $orange;
           cursor: pointer;
+          &:hover{
+            background-color: $orange-dark;
+          }
         }
+
       }
     }
   }
