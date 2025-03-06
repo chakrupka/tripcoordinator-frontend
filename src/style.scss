@@ -55,7 +55,6 @@ html {
   margin: 0;
   padding: 0;
   background-color: $white;
-  overflow: hidden;
 }
 
 #main {
@@ -726,6 +725,10 @@ nav {
         margin-bottom: 50px;
         color: black;
         font-weight: bold;
+
+        p {
+          text-wrap: nowrap;
+        }
       }
     }
 
@@ -804,20 +807,22 @@ nav {
       width: 100%;
       height: 100%;
       height: 26.5rem;
+      min-height: 26.5rem;
       display: flex;
       flex-direction: row;
       scrollbar-width: none;
       margin-top: -2rem;
       padding: 2rem;
       gap: 2rem;
+      overflow-x: scroll;
 
       .trip-member {
         all: unset;
         box-sizing: border-box;
         box-shadow: $outer-shadow;
-        height: fit-content;
         width: 275px;
-        min-height: 360px;
+        min-width: 275px;
+        height: 360px;
         display: flex;
         flex-direction: column;
         gap: 0.9rem;
@@ -877,6 +882,10 @@ nav {
             margin: 0;
             padding: 1rem;
 
+            &:first-of-type {
+              margin-bottom: 0.75rem;
+            }
+
             &.enabled {
               cursor: pointer;
               border-radius: 20px;
@@ -902,7 +911,6 @@ nav {
 
             .no-flight-info {
               margin: 0.5rem 0 0 0;
-              padding-bottom: 0.75rem;
               font-size: 1rem;
               @include fontNunito($grey-soft, bold);
             }
@@ -914,12 +922,9 @@ nav {
         all: unset;
         box-sizing: border-box;
         background-color: #f0f0f0;
-        height: fit-content;
         width: 275px;
+        min-width: 275px;
         height: 360px;
-        display: flex;
-        flex-direction: column;
-        gap: 0.9rem;
         border-radius: 20px;
         @extend %flexColCentered;
         border: 3px solid $white-soft;
@@ -1324,15 +1329,6 @@ nav {
   color: black !important;
 }
 
-#mapContainer {
-  position: absolute;
-  top: 3.75rem;
-  left: 150px;
-  width: calc(100vw - 150px);
-  height: 100vh;
-  overflow: hidden;
-}
-
 .warning-message {
   position: absolute;
   top: 10px;
@@ -1351,31 +1347,33 @@ nav {
 }
 
 .map-view-container {
-  position: absolute;
-  top: 3.75rem;
-  left: 150px;
-  width: calc(100vw - 150px);
-  height: 100vh;
+  position: relative;
+  width: 100%;
+  height: 100%;
+  padding: 0 0 0 150px;
   display: flex;
 }
 
 .map-wrapper {
-  position: absolute;
-  left: 0;
-  width: calc(100% - 220px);
+  width: 100%;
   height: 100%;
+  position: relative;
 }
 
 #mapContainer {
-  width: 100%;
-  height: calc(100% - 60px);
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: calc(100% - 220px);
+  height: 100%;
+  overflow: hidden;
 }
 
 .flight-sidebar {
   position: absolute;
   right: 0;
   width: 220px;
-  height: calc(100% - 60px);
+  height: 100%;
   background-color: #ffffff;
   border-left: 2px solid #ccc;
   padding: 15px;

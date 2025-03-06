@@ -113,6 +113,22 @@ const createTripSlice = (set, get) => ({
       throw err;
     }
   },
+  updateHotel: async (tripId, hotelFields) => {
+    try {
+      const idToken = await AuthApi.getUser().getIdToken();
+      const updatedTrip = await TripsApi.setHotel(idToken, tripId, hotelFields);
+      set(
+        ({ tripSlice }) => {
+          tripSlice.current = updatedTrip;
+        },
+        false,
+        'trip/updateHotel',
+      );
+    } catch (err) {
+      get().errorSlice.newError(err);
+      throw err;
+    }
+  },
   setTrip: (trip) => {
     set(
       ({ tripSlice }) => {

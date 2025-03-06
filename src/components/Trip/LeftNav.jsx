@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { useParams } from 'react-router';
+import { useNavigate, useParams } from 'react-router';
 import '../../style.scss';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import {
@@ -13,26 +13,17 @@ import {
 import useStore from '../../store';
 
 const LeftNav = () => {
-  const { user, anonymous } = useStore((store) => store.userSlice);
+  const { user, anonymous, leaveTrip } = useStore((store) => store.userSlice);
+  const { current } = useStore((store) => store.tripSlice);
   const { view } = useParams();
+  const navigate = useNavigate();
 
-  const renderTripAction = () => {
-    if (user === undefined) {
-      return null;
-    } else if (anonymous) {
-      return (
-        <>
-          <FontAwesomeIcon icon={faArrowRightToBracket} />
-          <p>Join Group</p>
-        </>
-      );
+  const handleLeaveJoin = async () => {
+    if (anonymous) {
+      navigate(`/login?redirect=${current._id}`);
     } else {
-      return (
-        <>
-          <FontAwesomeIcon icon={faPersonWalkingArrowRight} />
-          <p>Leave Group</p>
-        </>
-      );
+      await leaveTrip(current._id);
+      navigate('/trips');
     }
   };
 
@@ -64,9 +55,22 @@ const LeftNav = () => {
           <p>Map View</p>
         </Link>
       </div>
-      <Link className="nav-item leave" to="/#">
-        {renderTripAction()}
-      </Link>
+      <button
+        type="button"
+        className="nav-item leave"
+        onClick={handleLeaveJoin}
+      >
+        {user === undefined ? null : (
+          <>
+            <FontAwesomeIcon
+              icon={
+                anonymous ? faArrowRightToBracket : faPersonWalkingArrowRight
+              }
+            />
+            <p>{anonymous ? 'Join Trip' : 'Leave Trip'}</p>
+          </>
+        )}
+      </button>
     </nav>
   );
 };
