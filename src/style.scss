@@ -116,7 +116,8 @@ nav {
 .nav--landing {
   background-color: white;
 
-  a, button {
+  a,
+  button {
     color: $blue-dark;
 
     &:hover {
@@ -1579,8 +1580,8 @@ nav {
 /**/
 /**/
 /**/
-.tag-line{
-  @include fontAlexandria(#1D5D9B, 400);
+.tag-line {
+  @include fontAlexandria(#1d5d9b, 400);
   font-size: 7vw;
   font-style: normal;
   line-height: normal;
@@ -1614,37 +1615,40 @@ nav {
 
 .hero-content-overlay {
   position: absolute;
-  top: 25%;   
-  left: 10%;  
-  z-index: 2;  
-  color: white; 
+  top: 25%;
+  left: 10%;
+  z-index: 2;
+  color: white;
   width: 100%;
 }
 
-.cta-button{
+.cta-button {
   width: 13.8125vw;
   height: 3.625vw;
   flex-shrink: 0;
-  background:#FFA953;
-  border: none;       
-  outline: none;     
+  background: #ffa953;
+  border: none;
+  outline: none;
   color: white;
   @include fontQuestrial($white, 200);
   font-size: 1.8vw;
   position: relative;
+  border-radius: 10px;
+  cursor: pointer;
 }
 
 .cta-button::after {
-  content: "";
+  content: '';
   position: absolute;
   top: 0;
   left: 0;
   width: 98%;
   height: 98%;
-  border: 2px solid #FFC792; 
-  transform: translate(-6px, 4px); 
-  z-index: -1; 
+  border: 2px solid #ffc792;
+  transform: translate(-6px, 4px);
+  z-index: -1;
   opacity: 0;
+  border-radius: 10px;
   transition: opacity 0.3s ease;
 }
 
@@ -1668,9 +1672,9 @@ nav {
   font-style: normal;
   line-height: normal;
   margin-top: -4vw;
-  
+
   @include fontAlexandria($blue, 600);
-  background: linear-gradient(90deg, #1D5D9B 7.41%, #287FD2 80.18%);
+  background: linear-gradient(90deg, #1d5d9b 7.41%, #287fd2 80.18%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -1692,7 +1696,7 @@ nav {
 .invite-content-right {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  grid-template-rows: auto auto; 
+  grid-template-rows: auto auto;
   width: 100%;
 }
 
@@ -1704,7 +1708,7 @@ nav {
   margin: 0 0 1rem 10%;
   font-size: 2.8vw;
 
-  background: linear-gradient(90deg, #1D5D9B 7.41%, #287FD2 80.18%);
+  background: linear-gradient(90deg, #1d5d9b 7.41%, #287fd2 80.18%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -1739,9 +1743,9 @@ nav {
   font-style: normal;
   line-height: normal;
   margin-top: 4vw;
-  
+
   @include fontAlexandria($blue, 600);
-  background: linear-gradient(90deg, #1D5D9B 7.41%, #287FD2 80.18%);
+  background: linear-gradient(90deg, #1d5d9b 7.41%, #287fd2 80.18%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -1750,7 +1754,10 @@ nav {
 
 .highlighted {
   @include fontAlexandria($blue, 600);
-  background: var(--Gradient, linear-gradient(92deg, #FFA953 69.76%, #FFCB0F 100.98%));
+  background: var(
+    --Gradient,
+    linear-gradient(92deg, #ffa953 69.76%, #ffcb0f 100.98%)
+  );
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -1765,7 +1772,7 @@ nav {
   margin: 5% 0 1rem 0;
   font-size: 2.8vw;
 
-  background: linear-gradient(90deg, #1D5D9B 7.41%, #287FD2 80.18%);
+  background: linear-gradient(90deg, #1d5d9b 7.41%, #287fd2 80.18%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -1803,12 +1810,16 @@ nav {
   height: 8vh;
   flex-shrink: 0;
   border-radius: 1rem;
-  background: var(--Gradient, linear-gradient(92deg, #FFA953 69.76%, #FFCB0F 100.98%));
+  background: var(
+    --Gradient,
+    linear-gradient(92deg, #ffa953 69.76%, #ffcb0f 100.98%)
+  );
   @include fontNunito($white, normal);
   font-weight: 600;
   font-size: 1.5vw;
   box-sizing: content-box;
   border: none;
+  cursor: pointer;
 
   &:hover {
     scale: 1.02;
@@ -1825,7 +1836,7 @@ nav {
   margin: 0 0 1rem 30%;
   font-size: 2.8vw;
 
-  background: linear-gradient(90deg, #1D5D9B 7.41%, #287FD2 80.18%);
+  background: linear-gradient(90deg, #1d5d9b 7.41%, #287fd2 80.18%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -1861,7 +1872,7 @@ nav {
   margin: 5% 0 10% 0;
   font-size: 2.8vw;
 
-  background: linear-gradient(90deg, #1D5D9B 7.41%, #287FD2 80.18%);
+  background: linear-gradient(90deg, #1d5d9b 7.41%, #287fd2 80.18%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -1889,12 +1900,16 @@ nav {
   height: 8vh;
   flex-shrink: 0;
   border-radius: 1rem;
-  background: var(--Gradient, linear-gradient(90deg, #1D5D9B 7.41%, #287FD2 80.18%));
+  background: var(
+    --Gradient,
+    linear-gradient(90deg, #1d5d9b 7.41%, #287fd2 80.18%)
+  );
   @include fontNunito($white, normal);
   font-weight: 600;
   font-size: 1.5vw;
   box-sizing: content-box;
   border: none;
+  cursor: pointer;
 
   &:hover {
     scale: 1.02;
@@ -1961,13 +1976,15 @@ nav {
 .icon-link {
   display: inline-block;
   .icon-wrapper {
-    padding: 8px 24px;    
-    border-radius: 20px;  
+    height: 3rem;
+    width: 5rem;
+    border-radius: 10px;
+    margin-bottom: 0.5rem;
     transition: background-color 0.3s ease;
 
     &:hover {
-      background-color: #CBE0EE; 
+      background-color: #cbe0ee;
       scale: 1.1;
-    } 
+    }
   }
 }

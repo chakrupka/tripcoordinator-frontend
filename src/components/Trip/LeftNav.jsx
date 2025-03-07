@@ -1,5 +1,4 @@
-/* eslint-disable import/no-extraneous-dependencies */
-import React from 'react';
+import React, { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { useNavigate, useParams } from 'react-router';
 import '../../style.scss';
@@ -12,7 +11,6 @@ import useStore from '../../store';
 import CalendarIcon from '../icon_components/CalendarIcon';
 import OverviewIcon from '../icon_components/OverviewIcon';
 import MapIcon from '../icon_components/MapIcon';
-// import LeaveGroupIcon from './icon_components/LeaveGroupIcon';
 
 const LeftNav = () => {
   const { user, anonymous, leaveTrip } = useStore((store) => store.userSlice);
@@ -26,6 +24,36 @@ const LeftNav = () => {
     } else {
       await leaveTrip(current._id);
       navigate('/trips');
+    }
+  };
+
+  useEffect(() => {
+    console.log(user, anonymous);
+  }, [user, anonymous]);
+
+  const renderLeaveJoin = () => {
+    if (!user) {
+      return anonymous ? (
+        <div className="icon-link">
+          <div className="icon-wrapper">
+            <span className="nav-logo">
+              <FontAwesomeIcon icon={faArrowRightToBracket} />
+            </span>
+          </div>
+          <span className="nav-text">Join Trip</span>
+        </div>
+      ) : null;
+    } else {
+      return (
+        <div className="icon-link">
+          <div className="icon-wrapper">
+            <span className="nav-logo">
+              <FontAwesomeIcon icon={faPersonWalkingArrowRight} />
+            </span>
+          </div>
+          <span className="nav-text">Leave Trip</span>
+        </div>
+      );
     }
   };
 
@@ -76,44 +104,13 @@ const LeftNav = () => {
           </Link>
         </div>
       </div>
-      {/* <div className="nav-item leave">
-        <Link to="/#" className="icon-link">
-          <div className="icon-wrapper">
-            <LeaveGroupIcon
-              // Optionally, you can decide whether to use view for the Leave Group as well
-              active={view === 'leave' ? 'true' : 'false'}
-              strokecolor="#2C2C2C"
-              color="#2C2C2C"
-            />
-          </div>
-        </Link>
-        <Link to="/trips" className="nav-text">
-          Leave Group
-        </Link>
-      </div> */}
       <button
         type="button"
         className="nav-item leave"
         onClick={handleLeaveJoin}
       >
-        {user === undefined ? null : (
-          <div className="icon-link">
-            <div className="icon-wrapper">
-              <span className="nav-logo">
-                <FontAwesomeIcon
-                  icon={
-              anonymous ? faArrowRightToBracket : faPersonWalkingArrowRight
-            }
-                />
-              </span>
-            </div>
-            <span className="nav-text">
-              {anonymous ? 'Join Trip' : 'Leave Trip'}
-            </span>
-          </div>
-        )}
+        {renderLeaveJoin()}
       </button>
-
     </nav>
   );
 };
