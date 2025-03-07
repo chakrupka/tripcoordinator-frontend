@@ -36,8 +36,8 @@ const Nav = () => {
   };
 
   return (
-    <nav>
-      <Link to="/">Trip Coordinator</Link>
+    <nav className={`nav ${location.pathname === '/' ? 'nav--landing' : ''}`}>
+      <Link to="/">TripTies</Link>
       {renderOptions()}
     </nav>
   );

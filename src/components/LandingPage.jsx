@@ -1,6 +1,12 @@
+/* eslint-disable react/no-unescaped-entities */
 import React from 'react';
 import { useNavigate } from 'react-router';
 import useStore from '../store';
+import landingPageHero from './img/landingPageHero.png';
+import planeGraphic from './img/planeOnboarding.png';
+import dateGraphic from './img/datesOnboarding.png';
+import infoGraphic from './img/flightsImage.png';
+import mapGraphic from './img/mapImage.png';
 
 const LandingPage = () => {
   const { user } = useStore((store) => store.userSlice);
@@ -16,28 +22,54 @@ const LandingPage = () => {
 
   return (
     <div className="landing-page">
-      <div className="home-screen">
-        <div className="background-img-wrapper">
-          <img
-            src="https://tripcoordinator.s3.us-east-1.amazonaws.com/landingpage-background.png"
-            alt="background"
-          />
+      <h1 className="tag-line">From Scattered to There</h1>
+      <section className="hero-section">
+        <div className="background-hero-img-wrapper">
+          <img src={landingPageHero} alt="background" />
+          <div className="hero-content-overlay">
+            <h2 className="on-image-text">Seamless Trip Planning for Friends.</h2>
+            <button type="button" className="cta-button" onClick={handleStartJourney}>
+              Plan a Trip
+            </button>
+          </div>
         </div>
-        <div className="tagline-wrapper">
-          <h1>
-            From Scattered to There.
-            <br />
-            Seamless Trip Planning
-            <br />
-            for Friends.
-          </h1>
+      </section>
+      <h1 className="watch-trip">Watch Your Trip Come Together</h1>
+      <section className="invite-container">
+        <div className="invite-content-left">
+          <h2 className="section-header">Invite Your Friends</h2>
+          <p className="section-body">Send and receive low commitment invites to get your trip off the ground and out of the group chat</p>
+          <img className="section-one-image" src={planeGraphic} alt="section-one-image" />
         </div>
-        <div className="button-wrapper">
-          <button type="button" onClick={handleStartJourney}>
-            Create a Trip
+      </section>
+      <h1 className="idea-booking">From an Idea to a <span className="highlighted">Booking</span></h1>
+      <section className="invite-container">
+        <div className="invite-content-right">
+          <h2 className="section-header-two">No More Uncertainty in Availability</h2>
+          <p className="section-body-two">It’s never been easier to find the dates that work for everyone in your group</p>
+          <button type="button" className="second-cta-button" onClick={handleStartJourney}>
+            Let's Get Planning
+          </button>
+          <img className="section-two-image" src={dateGraphic} alt="section-two-image" />
+        </div>
+      </section>
+      <section className="invite-container">
+        <div className="invite-content-left">
+          <h2 className="section-header-three">Everyone's Travel Plans All in <span className="highlighted">One Place</span></h2>
+          <p className="section-body-three">Waste no time sorting through messages or asking around</p>
+          <img className="section-three-image" src={infoGraphic} alt="section-three-image" />
+        </div>
+      </section>
+      <section className="invite-container">
+        <div className="invite-content-right">
+          <h2 className="section-header-four">Visualize Your Travel Agenda</h2>
+          <p className="section-body-four">All of your group’s stops. In order. A vacation you can almost picture</p>
+          <img className="section-two-image" src={mapGraphic} alt="section-two-image" />
+          <button type="button" className="third-cta-button" onClick={handleStartJourney}>
+            Take Me There
           </button>
         </div>
-      </div>
+      </section>
     </div>
   );
 };
