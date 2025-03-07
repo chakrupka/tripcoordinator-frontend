@@ -99,8 +99,6 @@ const MapView = () => {
       );
 
       const validFlights = (await Promise.all(mappedFlights.flat())).filter((flight) => flight !== null);
-
-      // *** START: Added lines to remove duplicate flights
       const uniqueFlights = [];
       const seen = new Set();
 
@@ -120,7 +118,6 @@ const MapView = () => {
           uniqueFlights.push(flight);
         }
       }
-      // *** END: Added lines to remove duplicate flights
 
       setFlightPaths(uniqueFlights);
 
@@ -236,7 +233,7 @@ const MapView = () => {
                 return (
                   <div
                     key={event.id}
-                    className={`flight-item ${isHighlighted ? 'highlighted' : ''}`}
+                    className={`flight-item ${isHighlighted ? 'picked' : ''}`}
                     onClick={() => toggleHighlight(event.userId)}
                     onKeyDown={(e) => e.key === 'Enter' && toggleHighlight(event.userId)}
                     role="button"
