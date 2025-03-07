@@ -4,6 +4,7 @@ import { immer } from 'zustand/middleware/immer';
 import createErrorSlice from './error-slice';
 import createUserSlice from './user-slice';
 import createTripSlice from './trip-slice';
+import createFlightSlice from './flight-slice';
 
 const useStore = create(
   devtools(
@@ -11,6 +12,7 @@ const useStore = create(
       errorSlice: createErrorSlice(...args),
       userSlice: createUserSlice(...args),
       tripSlice: createTripSlice(...args),
+      flightSlice: createFlightSlice(...args),
     })),
   ),
 );

@@ -321,6 +321,13 @@ nav {
     }
   }
 
+  .no-trips-title {
+    padding-top: 5rem;
+    font-size: 2rem;
+    @include fontNunito($grey-soft, bold);
+    text-align: center;
+  }
+
   .carousel {
     display: flex;
     justify-content: start;
@@ -628,10 +635,17 @@ nav {
   @extend %flexRowCentered;
 
   .trip-prevent-access {
-    position: relative;
+    position: absolute;
+    top: 0;
+    left: 0;
     height: 100%;
     width: 100%;
     @extend %flexRowCentered;
+
+    .disable-pointer {
+      height: 100%;
+      width: 100%;
+    }
 
     .trip-sign-up {
       position: absolute;
@@ -795,7 +809,12 @@ nav {
           padding: 0 1rem;
           text-wrap: nowrap;
 
+          h1 {
+            margin-bottom: 0;
+          }
+
           h2 {
+            margin-top: 0;
             color: $grey-soft;
           }
 
@@ -899,18 +918,15 @@ nav {
             transition: all 0.2s ease;
             margin: 0;
             padding: 0.75rem 1rem;
+            cursor: pointer;
+            border-radius: 10px;
 
             &:first-of-type {
               margin-bottom: 0.5rem;
             }
 
-            &.enabled {
-              cursor: pointer;
-              border-radius: 10px;
-
-              &:hover {
-                background-color: $white-soft;
-              }
+            &:hover {
+              background-color: $white-soft;
             }
 
             p {
@@ -919,6 +935,11 @@ nav {
             }
 
             .flight-info {
+              .airline {
+                font-size: 0.8rem;
+                font-style: italic;
+                color: $black-soft;
+              }
               .airport {
                 @include fontNunito(grey, 600);
               }
@@ -1095,7 +1116,7 @@ nav {
           }
 
           .timing {
-            margin: 0.5rem 0 0 0;
+            margin-top: 0;
             padding: 0;
             @include fontNunito(grey, bold);
             font-size: 1rem;
@@ -1568,12 +1589,15 @@ nav {
   z-index: 100;
   box-shadow: -2px 0 5px rgba(0, 0, 0, 0.1);
   overflow-y: auto;
+
+  * {
+    @include fontNunito($black, normal);
+  }
 }
 
 .flight-sidebar h3 {
   text-align: center;
-  font-size: 18px;
-  margin-bottom: 15px;
+  font-size: 1.5rem;
 }
 
 .flight-list {
@@ -1639,7 +1663,17 @@ nav {
   padding: 12px;
   border-radius: 8px;
   margin-bottom: 10px;
+  @extend %flexColCentered;
   box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.1);
+
+  h4 {
+    margin-top: 0;
+    padding-top: 0;
+  }
+
+  p {
+    margin-bottom: 0;
+  }
 }
 
 .hotel-entry h4 {
@@ -1760,7 +1794,6 @@ nav {
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
-  color: transparent;
 }
 
 .invite-container {
