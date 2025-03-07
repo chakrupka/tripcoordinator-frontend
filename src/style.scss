@@ -1310,15 +1310,50 @@ nav {
     justify-content: start;
   }
 
+  .date-note {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    margin-top: 1.5rem;
+
+    h2 {
+      margin: 0;
+      padding: 0;
+      margin-bottom: 1rem;
+      @include fontNunito($orange-dark, bold);
+    }
+
+    button {
+      background-color: $blue-dark;
+      @include fontNunito($white, 600);
+      font-size: 1.25rem;
+      padding: 0.75rem 1rem;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+
+      &:hover {
+        background-color: #124d88;
+      }
+    }
+  }
+
   .dates-info {
-    width: 20%;
+    width: 375px;
+    padding: 1rem 2rem;
     height: 100%;
     display: flex;
     flex-direction: column;
     align-items: start;
     justify-content: start;
     background-color: $white-soft;
-    padding: 12px;
+    @include fontNunito($black, 600);
+
+    h2.your-dates {
+      margin-top: 12px;
+    }
 
     .availabilities {
       width: 100%;
@@ -1333,9 +1368,14 @@ nav {
         font-size: large;
       }
 
+      span.selecting {
+        color: orange;
+      }
+
       p {
         font-weight: bold;
         font-size: large;
+        border: none;
       }
 
       button {
@@ -1343,7 +1383,7 @@ nav {
         border: none;
         padding: 12px;
         border-radius: 12px;
-        transition: transform 0.25s;
+        @include fontNunito($black, 600);
       }
 
       button:hover {
@@ -1368,18 +1408,17 @@ nav {
   button.dates-submit {
     margin-top: 20px;
     background-color: $blue-dark;
-    color: $white-soft;
-    font-weight: bold;
-    padding: 12px;
+    @include fontNunito($white, 600);
+    font-size: 1.25rem;
+    padding: 0.75rem 1rem;
     border: none;
     border-radius: 12px;
-  }
-
-  button.dates-submit:hover {
-    transform: translate(0px, 1px);
-    transition: transform 0.1s;
-    color: gray;
     cursor: pointer;
+    transition: all 0.2s ease;
+
+    &:hover {
+      background-color: #124d88;
+    }
   }
 }
 
@@ -1389,10 +1428,50 @@ nav {
   flex-direction: column;
   align-items: start;
   justify-content: start;
-  padding: 12px;
+  text-align: center;
+  @include fontNunito($black, bold);
+
+  h1 {
+    width: 100%;
+    margin-bottom: 1rem;
+  }
 
   span {
     color: #0077b6;
+  }
+}
+
+.react-calendar {
+  width: 800px !important;
+  height: 600px !important;
+  font-size: 1.2rem !important;
+  border-radius: 12px !important;
+  background: radial-gradient(
+    circle,
+    rgb(115, 175, 244),
+    $blue-soft
+  ) !important;
+  border: none !important;
+  padding: 16px !important;
+
+  * {
+    @include fontNunito($black, 600);
+    transition: all 0.2s ease;
+  }
+
+  .react-calendar__tile {
+    padding-top: 25px !important;
+    padding-bottom: 25px !important;
+    border: 1px solid grey !important;
+  }
+
+  .react-calendar__tile:hover {
+    background-color: $white-grey !important;
+  }
+
+  .react-calendar__navigation button {
+    font-size: 1.5rem; /* Make navigation buttons bigger */
+    padding: 10px;
   }
 }
 
@@ -1410,22 +1489,25 @@ nav {
 
 .selected,
 .most-viable {
-  background-color: #4caf50 !important;
+  // background-color: #4caf50 !important;
+  background: radial-gradient(circle, #1f9723, #4caf50) !important;
   color: white !important;
 }
 
 .fairly-viable {
-  background-color: #91af4c !important;
+  // background-color: #91af4c !important;
+  background: radial-gradient(circle, #91af4c, #a8c95c) !important;
   color: white !important;
 }
 
 .medium-viable {
-  background-color: #af9e4c !important;
+  // background-color: #af9e4c !important;
+  background: radial-gradient(circle, #af9e4c, #cab85b) !important;
   color: white !important;
 }
 
 .somewhat-viable {
-  background-color: #af4c4c !important;
+  background-color: radial-gradient(circle, #af4c4c, #c86a6a) !important;
   color: white !important;
 }
 
