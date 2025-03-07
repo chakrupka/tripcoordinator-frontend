@@ -1,11 +1,11 @@
-import React, { useState } from 'react';
+import React, { useState, useRef } from 'react';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faArrowRight } from '@fortawesome/free-solid-svg-icons';
 import useStore from '../../store';
 import FlightsApi from '../../services/flights';
 import dateLib from '../../libraries/date';
 
-const AddFlightModal = ({ member, type, onClose }) => {
+const AddFlightModal = ({ member, type, owned, onClose }) => {
   const { current, addMemberFlights } = useStore((store) => store.tripSlice);
   const [flightNumber, setFlightNumber] = useState('');
   const [flightDate, setFlightDate] = useState('');
@@ -20,9 +20,14 @@ const AddFlightModal = ({ member, type, onClose }) => {
   const [viewing, setViewing] = useState(0);
   const [searchedFlight, setSearchedFlight] = useState(null);
 
+  const errorTimeoutRef = useRef(null);
+
   const flashError = (errorMessage) => {
     setError(errorMessage);
-    setTimeout(() => {
+    if (errorTimeoutRef.current) {
+      clearTimeout(errorTimeoutRef.current);
+    }
+    errorTimeoutRef.current = setTimeout(() => {
       setError(null);
     }, 2000);
   };
@@ -55,8 +60,8 @@ const AddFlightModal = ({ member, type, onClose }) => {
           departAirportCode: fetchedFlightData[0].departure.iata,
           arrivalAirport: fetchedFlightData[0].arrival.airport,
           arrivalAirportCode: fetchedFlightData[0].arrival.iata,
-          takeoffTime: fetchedFlightData[0].departure.estimated,
-          landingTime: fetchedFlightData[0].arrival.estimated,
+          takeoffTime: fetchedFlightData[0].departure.scheduled,
+          landingTime: fetchedFlightData[0].arrival.scheduled,
           latitude: fetchedFlightData[0].latitude,
           longitude: fetchedFlightData[0].longitude,
         });
@@ -70,8 +75,20 @@ const AddFlightModal = ({ member, type, onClose }) => {
 
   const handleAddFlightToPlan = () => {
     if (searchedFlight) {
+      if (
+        flights.some(
+          (flight) =>
+            flight.flightNumber === searchedFlight.flightNumber &&
+            flight.date.getTime() === searchedFlight.date.getTime(),
+        )
+      ) {
+        flashError('Flight is already in the plan');
+        return false;
+      }
       setFlights(flights.concat([searchedFlight]));
+      return true;
     }
+    return false;
   };
 
   const handleConfirmFlightPlan = async () => {
@@ -141,13 +158,15 @@ const AddFlightModal = ({ member, type, onClose }) => {
           <button type="button" className="modal-btn" onClick={onClose}>
             Back
           </button>
-          <button
-            type="button"
-            className="modal-btn"
-            onClick={() => handleViewChange(1)}
-          >
-            Change Flight Plan
-          </button>
+          {owned && (
+            <button
+              type="button"
+              className="modal-btn"
+              onClick={() => handleViewChange(1)}
+            >
+              Change Flight Plan
+            </button>
+          )}
         </div>
       </div>
     );
@@ -219,9 +238,10 @@ const AddFlightModal = ({ member, type, onClose }) => {
             className={!searchedFlight ? 'disabled' : ''}
             onClick={() => {
               if (searchedFlight) {
-                handleAddFlightToPlan();
-                setSearchedFlight(null);
-                handleViewChange(1);
+                if (handleAddFlightToPlan()) {
+                  setSearchedFlight(null);
+                  handleViewChange(1);
+                }
               }
             }}
           >
