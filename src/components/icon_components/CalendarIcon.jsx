@@ -3,8 +3,6 @@
 import React from 'react';
 
 const CalendarIcon = (props) => {
-  const color = props.active ? props.strokeColor : props.color;
-
   return (
     <svg
       width="2vw"
@@ -23,14 +21,14 @@ const CalendarIcon = (props) => {
       <path
         d="M7.835 6.667V1.759a.76.76 0 011.519 0v4.908a.76.76 0 11-1.519 0zM21.125 6.667V1.759a.76.76 0 111.52 0v4.908a.76.76 0 11-1.52 0z"
         stroke={props.strokecolor}
-        fill={color}
+        fill={props.color}
         transform="translate(1.5, 0)"
       />
       <path
         d="M29.86 13.853H1V7.445a4.177 4.177 0 014.177-4.177v3.447a3.357 3.357 0 006.715 0V3.268h6.575v3.387a3.418 3.418 0 006.835 0V3.268a4.557 4.557 0 014.557 4.557v6.028z"
         stroke={props.strokecolor}
         strokeWidth={2}
-        fill={color}
+        fill={props.color}
         transform="translate(1.5, 0)"
       />
       <path
