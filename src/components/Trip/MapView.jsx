@@ -144,7 +144,6 @@ const MapView = () => {
 
       const sortedEvents = flightEvents.filter((event) => event.time).sort((a, b) => a.time - b.time);
       setSortedFlightEvents(sortedEvents);
-      console.log('Generated Flight Paths:', uniqueFlights);
     };
 
     fetchFlightPaths();
