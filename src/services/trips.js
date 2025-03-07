@@ -34,8 +34,22 @@ const fetchTripAnonymously = async (idToken, tripId) => {
 };
 
 const joinTrip = async (idToken, tripId) => {
-  const response = await axios.post(
+  const response = await axios.patch(
     `${BACKEND_URL}/${tripId}/members/join`,
+    {},
+    {
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `Bearer ${idToken}`,
+      },
+    },
+  );
+  return response.data;
+};
+
+const removeFromTrip = async (idToken, tripId) => {
+  const response = await axios.patch(
+    `${BACKEND_URL}/${tripId}/members/leave`,
     {},
     {
       headers: {
@@ -64,7 +78,7 @@ const updateDates = async (idToken, tripId, tripDates) => {
 const inviteMember = async (idToken, tripId, email) => {
   const response = await axios.post(
     `${BACKEND_URL}/${tripId}/members/invite`,
-    email,
+    { email },
     {
       headers: {
         'Content-Type': 'application/json',
@@ -75,10 +89,24 @@ const inviteMember = async (idToken, tripId, email) => {
   return response.data;
 };
 
-const addFlight = async (idToken, tripId, flightData) => {
+const addFlights = async (idToken, tripId, flights, type) => {
   const response = await axios.post(
-    `${BACKEND_URL}/${tripId}/members/flight`,
-    flightData,
+    `${BACKEND_URL}/${tripId}/members/flights/${type}`,
+    { flights },
+    {
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `Bearer ${idToken}`,
+      },
+    },
+  );
+  return response.data;
+};
+
+const setHotel = async (idToken, tripId, hotelFields) => {
+  const response = await axios.patch(
+    `${BACKEND_URL}/${tripId}/hotel`,
+    hotelFields,
     {
       headers: {
         'Content-Type': 'application/json',
@@ -94,7 +122,9 @@ export default {
   fetchTrip,
   fetchTripAnonymously,
   joinTrip,
+  removeFromTrip,
   updateDates,
   inviteMember,
-  addFlight,
+  addFlights,
+  setHotel,
 };
