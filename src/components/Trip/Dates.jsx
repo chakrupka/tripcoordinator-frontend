@@ -104,9 +104,10 @@ const Dates = () => {
           <div className="dates-content">
             <div className="dates-header">
               <h1>
-                <span>{current.tripName}</span> Group Availability:
+                Group availability for <span>{current.tripName}</span>
               </h1>
             </div>
+            <Calendar tileClassName={renderGroupDates} />
             {selected ? null : (
               <div className="date-note">
                 <h2>You have not entered dates yet!</h2>
@@ -114,14 +115,20 @@ const Dates = () => {
                   Enter your dates
                 </button>
               </div>
-            )
-            }
-            <Calendar tileClassName={renderGroupDates} />
+            )}
           </div>
           <div className="dates-info">
             <p>Trip Window:</p>
-            <h2>{new Date(current.startDate).toLocaleDateString('en-US', { month: 'long', day: 'numeric' })}-
-              {new Date(current.endDate).toLocaleDateString('en-US', { month: 'long', day: 'numeric' })}
+            <h2>
+              {new Date(current.startDate).toLocaleDateString('en-US', {
+                month: 'long',
+                day: 'numeric',
+              })}
+              -
+              {new Date(current.endDate).toLocaleDateString('en-US', {
+                month: 'long',
+                day: 'numeric',
+              })}
             </h2>
             <p>Availability:</p>
             {Array.from(colorMap)
@@ -133,7 +140,6 @@ const Dates = () => {
                       display: 'inline-block',
                       width: '20px',
                       height: '20px',
-                      border: '1px solid black',
                       borderRadius: '50%',
                       backgroundColor: value[2],
                       marginRight: '5px',
@@ -165,9 +171,7 @@ const Dates = () => {
           <div className="dates-content">
             <div className="dates-wrapper">
               <div className="dates-header">
-                <h1>
-                  <span>{current.tripName}</span> Possible Dates:
-                </h1>
+                <h1 id="possible">Possible Dates</h1>
               </div>
               <Calendar
                 onClickDay={handleDateClick}
