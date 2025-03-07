@@ -33,10 +33,11 @@ const createTripSlice = (set, get) => ({
         false,
         'trip/getTrip',
       );
+      get().flightSlice.fetchFlightPaths(trip.members);
       return trip;
     } catch (err) {
       get().errorSlice.newError(err);
-      throw err;
+      return null;
     }
   },
   getTripAnonymously: async (tripId) => {
@@ -50,6 +51,7 @@ const createTripSlice = (set, get) => ({
         false,
         'trip/getTripAnonymously',
       );
+      get().flightSlice.fetchFlightPaths(trip.members);
       return trip;
     } catch (err) {
       get().errorSlice.newError(err);
@@ -108,6 +110,7 @@ const createTripSlice = (set, get) => ({
         false,
         'trip/addMemberFlights',
       );
+      get().flightSlice.fetchFlightPaths(updatedTrip.members);
     } catch (err) {
       get().errorSlice.newError(err);
       throw err;

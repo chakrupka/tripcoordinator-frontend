@@ -21,133 +21,20 @@ const hotelIcon = new L.Icon({
   popupAnchor: [0, -35],
 });
 
-const getColorForUser = (userId) => {
-  const hash = Array.from(userId).reduce((acc, char) => acc + char.charCodeAt(0), 0);
-  const hue = (hash * 137) % 360;
-  return `hsl(${hue}, 80%, 50%)`;
-};
-
-const fetchCoordinates = async (location) => {
-  try {
-    const searchQuery = location.includes('Airport') ? location : `${location} Airport`;
-    const response = await fetch(
-      `https://nominatim.openstreetmap.org/search?format=json&q=${encodeURIComponent(searchQuery)}`,
-    );
-    const data = await response.json();
-    if (data.length > 0) {
-      return [parseFloat(data[0].lat), parseFloat(data[0].lon)];
-    }
-  } catch (error) {
-    console.error(`Error fetching coordinates for ${location}:`, error);
-  }
-  return null;
-};
-
 const MapView = () => {
   const { current, getTrip } = useStore((store) => store.tripSlice);
   const { user } = useStore((store) => store.userSlice);
+  const { flightPaths, sortedFlightEvents } = useStore(
+    (store) => store.flightSlice,
+  );
   const { tripId } = useParams();
-  const [flightPaths, setFlightPaths] = useState([]);
-  const [sortedFlightEvents, setSortedFlightEvents] = useState([]);
   const [highlightedUser, setHighlightedUser] = useState(null);
 
   useEffect(() => {
-    if (user) {
+    if (user && !current) {
       getTrip(tripId);
     }
-  }, [tripId, user]);
-
-  useEffect(() => {
-    if (!current || !current.members) return;
-
-    const fetchFlightPaths = async () => {
-      const mappedFlights = await Promise.all(
-        current.members.flatMap((member) => {
-          if (!member.flights) {
-            console.warn(`⚠️ Warning: No flight data for member ${member.profile._id}`);
-            return [];
-          }
-
-          const color = getColorForUser(member.profile._id);
-          const flights = [...member.flights.departure, ...member.flights.arrival]
-            .sort((a, b) => new Date(a.takeoffTime || a.landingTime) - new Date(b.takeoffTime || b.landingTime));
-
-          return flights.map(async (flight, index) => {
-            const fromCoords = await fetchCoordinates(flight.departAirport);
-            const toCoords = await fetchCoordinates(flight.arrivalAirport);
-
-            return {
-              id: `${member.profile._id}-${index}`,
-              userId: member.profile._id,
-              name: `${member.profile.firstName} ${member.profile.lastName.charAt(0)}.`,
-              color,
-              flightNumber: flight.flightNumber,
-              legNumber: index + 1,
-              from: {
-                name: flight.departAirport,
-                coords: fromCoords,
-                time: flight.takeoffTime ? new Date(flight.takeoffTime) : null,
-              },
-              to: {
-                name: flight.arrivalAirport,
-                coords: toCoords,
-                time: flight.landingTime ? new Date(flight.landingTime) : null,
-              },
-            };
-          });
-        }),
-      );
-
-      const validFlights = (await Promise.all(mappedFlights.flat())).filter((flight) => flight !== null);
-      const uniqueFlights = [];
-      const seen = new Set();
-
-      for (const flight of validFlights) {
-        const fromTime = flight.from.time ? flight.from.time.getTime() : null;
-        const toTime = flight.to.time ? flight.to.time.getTime() : null;
-        const signature = [
-          flight.userId,
-          flight.from.name,
-          fromTime,
-          flight.to.name,
-          toTime,
-        ].join('|');
-
-        if (!seen.has(signature)) {
-          seen.add(signature);
-          uniqueFlights.push(flight);
-        }
-      }
-
-      setFlightPaths(uniqueFlights);
-
-      const flightEvents = uniqueFlights.flatMap((flight) => [
-        {
-          id: `${flight.id}-dep`,
-          type: 'Departure',
-          person: flight.name,
-          userId: flight.userId,
-          airport: flight.from.name,
-          time: flight.from.time,
-          color: flight.color,
-        },
-        {
-          id: `${flight.id}-arr`,
-          type: 'Arrival',
-          person: flight.name,
-          userId: flight.userId,
-          airport: flight.to.name,
-          time: flight.to.time,
-          color: flight.color,
-        },
-      ]);
-
-      const sortedEvents = flightEvents.filter((event) => event.time).sort((a, b) => a.time - b.time);
-      setSortedFlightEvents(sortedEvents);
-    };
-
-    fetchFlightPaths();
-  }, [current]);
+  }, [current, user]);
 
   const toggleHighlight = (userId) => {
     setHighlightedUser((prev) => (prev === userId ? null : userId));
@@ -156,15 +43,21 @@ const MapView = () => {
   return (
     <div className="map-view-container">
       <div className="map-wrapper">
-        {flightPaths.some((flight) => !flight.from.coords || !flight.to.coords) && (
+        {flightPaths.some(
+          (flight) => !flight.from.coords || !flight.to.coords,
+        ) && (
           <div className="warning-message">
-            ⚠️ Some flight locations could not be found. These flights are not displayed on the map.
+            ⚠️ Some flight locations could not be found. These flights are not
+            displayed on the map.
           </div>
         )}
         <MapContainer id="mapContainer" center={[39.8283, -98.5795]} zoom={4}>
           <TileLayer url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png" />
           {current?.hotelLatitude && current?.hotelLongitude && (
-            <Marker position={[current.hotelLatitude, current.hotelLongitude]} icon={hotelIcon}>
+            <Marker
+              position={[current.hotelLatitude, current.hotelLongitude]}
+              icon={hotelIcon}
+            >
               <Popup>
                 <strong>🏨 {current.hotelName}</strong>
                 <br />
@@ -207,8 +100,12 @@ const MapView = () => {
         {current?.hotelName && (
           <div className="hotel-entry">
             <h4>🏨 Hotel Booked</h4>
-            <p><strong>{current.hotelName}</strong></p>
-            <p>📍 Location: {current.hotelLatitude}, {current.hotelLongitude}</p>
+            <p>
+              <strong>{current.hotelName}</strong>
+            </p>
+            <p>
+              📍 Location: {current.hotelLatitude}, {current.hotelLongitude}
+            </p>
           </div>
         )}
         <div className="flight-list">
@@ -234,19 +131,27 @@ const MapView = () => {
                     key={event.id}
                     className={`flight-item ${isHighlighted ? 'picked' : ''}`}
                     onClick={() => toggleHighlight(event.userId)}
-                    onKeyDown={(e) => e.key === 'Enter' && toggleHighlight(event.userId)}
+                    onKeyDown={(e) =>
+                      e.key === 'Enter' && toggleHighlight(event.userId)
+                    }
                     role="button"
                     tabIndex={0}
                   >
-                    <div className="color-indicator" style={{ backgroundColor: event.color }} />
+                    <div
+                      className="color-indicator"
+                      style={{ backgroundColor: event.color }}
+                    />
                     <div className="flight-content">
                       <div className="flight-person">
                         <strong>{event.person}</strong>
                       </div>
                       <div className="flight-info">
-                        {event.type === 'Departure' ? 'Departs' : 'Arrives'} at {event.airport}
+                        {event.type === 'Departure' ? 'Departs' : 'Arrives'} at{' '}
+                        {event.airport}
                       </div>
-                      <div className="flight-time">{event.time.toLocaleTimeString()}</div>
+                      <div className="flight-time">
+                        {event.time.toLocaleTimeString()}
+                      </div>
                     </div>
                   </div>
                 );

@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import React from 'react';
 import { Link } from 'react-router-dom';
 import { useNavigate, useParams } from 'react-router';
 import '../../style.scss';
@@ -26,10 +26,6 @@ const LeftNav = () => {
       navigate('/trips');
     }
   };
-
-  useEffect(() => {
-    console.log(user, anonymous);
-  }, [user, anonymous]);
 
   const renderLeaveJoin = () => {
     if (!user) {

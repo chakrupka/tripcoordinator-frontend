@@ -7,11 +7,14 @@ import dateLib from '../libraries/date';
 
 const Trips = () => {
   const { user } = useStore((store) => store.userSlice);
+  const { setTrip } = useStore((store) => store.tripSlice);
   const navigate = useNavigate();
 
   useEffect(() => {
     if (user === null) {
       navigate('/');
+    } else if (user) {
+      setTrip(null);
     }
   }, [user]);
 
@@ -36,9 +39,7 @@ const Trips = () => {
             </h3>
           </div>
           <div className="status">
-            <div className="availability">
-              &nbsp;{/* not yet implemented */}
-            </div>
+            <div className="availability">&nbsp;</div>
             <p className="members">
               {membersCount} member{membersCount > 1 ? 's' : ''}
             </p>
@@ -61,14 +62,19 @@ const Trips = () => {
           <FontAwesomeIcon icon={faPlus} />
         </button>
       </div>
-      <div className="carousel">
-        {/* We should add a screen encouraging trip creation if they have none */}
-        {user &&
-          user.trips &&
-          user.trips.length > 0 &&
-          user.trips.map((trip) => renderTripWidget(trip))}
-      </div>
-      {/* table: todo */}
+      {user &&
+        user.trips &&
+        (user.trips.length > 0 ? (
+          <div className="carousel">
+            {user.trips.map((trip) => renderTripWidget(trip))}
+          </div>
+        ) : (
+          <h2 className="no-trips-title">
+            You don&apos;t have any trips.
+            <br />
+            Create or join one, and it&apos;ll show up here!
+          </h2>
+        ))}
     </div>
   ) : null;
 };

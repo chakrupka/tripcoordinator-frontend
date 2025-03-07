@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useRef } from 'react';
 import useStore from '../../store';
 import UsersApi from '../../services/users';
 
@@ -9,10 +9,14 @@ const InviteModal = ({ onClose }) => {
   const [error, setError] = useState(null);
   const [loading, setLoading] = useState(false);
   const [searchedUser, setSearchedUser] = useState(null);
+  const errorTimeoutRef = useRef(null);
 
   const flashError = (errorMessage) => {
     setError(errorMessage);
-    setTimeout(() => {
+    if (errorTimeoutRef.current) {
+      clearTimeout(errorTimeoutRef.current);
+    }
+    errorTimeoutRef.current = setTimeout(() => {
       setError(null);
     }, 2000);
   };
