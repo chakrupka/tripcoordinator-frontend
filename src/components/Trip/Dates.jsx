@@ -37,8 +37,6 @@ const Dates = () => {
       setSelected(!!formattedDates.length);
       setSelectedDates(formattedDates);
     }
-
-    // return setTrip(trip);
   }, [params.tripId, current, user]);
 
   const handleUpdateDates = async (e) => {
@@ -134,7 +132,7 @@ const Dates = () => {
             {Array.from(colorMap)
               .reverse()
               .map(([key, value]) => (
-                <div className="availabilities">
+                <div className="availabilities" key={key}>
                   <p
                     style={{
                       display: 'inline-block',
@@ -150,7 +148,7 @@ const Dates = () => {
               ))}
             <p>Members:</p>
             {current.members.map((member) => (
-              <div className="availabilities">
+              <div className="availabilities" key={member._id}>
                 <span>{member.profile.firstName}</span>
                 {member.profile._id === user._id ? (
                   <button onClick={handleEdit} type="button">
@@ -219,7 +217,7 @@ const Dates = () => {
             </div>
             <p>Members:</p>
             {current.members.map((member) => (
-              <div className="availabilities">
+              <div className="availabilities" key={member._id}>
                 <span>{member.profile.firstName}</span>
                 {member.profile._id === user._id ? (
                   <span className="selecting">Selecting...</span>

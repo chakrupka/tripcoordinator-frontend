@@ -9,6 +9,7 @@ import useStore from '../../store';
 
 const Trip = () => {
   const { user, anonymous } = useStore((store) => store.userSlice);
+  const { current } = useStore((store) => store.tripSlice);
   const { tripId, view } = useParams();
   const [searchParams] = useSearchParams();
   const [showPopup, setShowPopup] = useState(false);
@@ -33,6 +34,8 @@ const Trip = () => {
   useEffect(() => {
     if (user === null && !anonymous && searchParams.get('sharing')) {
       AuthApi.signInAnonymousUser();
+    } else if (user === null && !anonymous && !searchParams.get('sharing')) {
+      navigate('/');
     }
   }, [user, searchParams]);
 
@@ -79,16 +82,26 @@ const Trip = () => {
           }}
         >
           {renderForceSignUp()}
-          {viewMap[view]}
+          <div className="disable-pointer" style={{ pointerEvents: 'none' }}>
+            {view && <LeftNav view={view} />}
+            {viewMap[view]}
+          </div>
         </div>
       );
     }
-    return viewMap[view];
+    return (
+      <>
+        {view && <LeftNav view={view} />}
+        {viewMap[view]}
+      </>
+    );
   };
 
   return (
-    <div className="trip-screen">
-      {view && <LeftNav view={view} />}
+    <div
+      className="trip-screen"
+      style={!current ? { visibility: 'hidden' } : { visibility: 'visible' }}
+    >
       {renderControlledView()}
     </div>
   );
