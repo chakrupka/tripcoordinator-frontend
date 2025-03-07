@@ -1,3 +1,5 @@
+/* eslint-disable import/no-named-as-default */
+/* eslint-disable import/no-named-as-default-member */
 import React, { useEffect } from 'react';
 import { BrowserRouter, Routes, Route } from 'react-router';
 import Nav from './components/Nav';

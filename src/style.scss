@@ -113,6 +113,19 @@ nav {
   }
 }
 
+.nav--landing {
+  background-color: white;
+
+  a, button {
+    color: $blue-dark;
+
+    &:hover {
+      color: $blue-dark;
+      scale: 1.02;
+    }
+  }
+}
+
 .landing-page {
   height: 100%;
   width: 100%;

@@ -1,13 +1,6 @@
-<<<<<<< HEAD
-import React, { useEffect } from 'react';
-import { useNavigate, useParams } from 'react-router';
-// import LeftNav from './LeftNav';
-import SideNav from '../SideNav';
-=======
 import React, { useEffect, useState } from 'react';
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router';
 import LeftNav from './LeftNav';
->>>>>>> c387fa74e39fe6aa1e9a5f50767d0d4dc60876f5
 import Overview from './Overview';
 import Dates from './Dates';
 import MapView from './MapView';
@@ -95,14 +88,8 @@ const Trip = () => {
 
   return (
     <div className="trip-screen">
-<<<<<<< HEAD
-      {/* {view && <LeftNav view={view} />} */}
-      {view && <SideNav view={view} />}
-      {viewMap[view]}
-=======
       {view && <LeftNav view={view} />}
       {renderControlledView()}
->>>>>>> c387fa74e39fe6aa1e9a5f50767d0d4dc60876f5
     </div>
   );
 };
