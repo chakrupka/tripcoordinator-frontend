@@ -1,13 +1,16 @@
-import React, { useState, useEffect } from 'react';
-import { useParams, useNavigate } from 'react-router';
+import React, { useState } from 'react';
+import { useNavigate, useSearchParams } from 'react-router';
 import useStore from '../store';
 import LeftNav from './SideNav';
 import Overview from './Trip/Overview';
 import Dates from './Trip/Dates';
 
 const SignUp = () => {
-  const { createUser } = useStore((store) => store.userSlice);
+  const { createUser, convertAnonymousUser } = useStore(
+    (store) => store.userSlice,
+  );
   const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
   const [userDetails, setUserDetails] = useState({
     email: '',
     password: '',
@@ -42,14 +45,27 @@ const SignUp = () => {
     }
 
     try {
-      const user = await createUser(
-        userDetails.email,
-        userDetails.password,
-        userDetails.firstName,
-        userDetails.lastName,
-      );
-      if (user) {
-        navigate('/trips');
+      if (searchParams.get('redirect')) {
+        const user = await convertAnonymousUser(
+          userDetails.email,
+          userDetails.password,
+          userDetails.firstName,
+          userDetails.lastName,
+          searchParams.get('redirect'),
+        );
+        if (user) {
+          navigate(`/trips/${searchParams.get('redirect')}/overview`);
+        }
+      } else {
+        const user = await createUser(
+          userDetails.email,
+          userDetails.password,
+          userDetails.firstName,
+          userDetails.lastName,
+        );
+        if (user) {
+          navigate('/trips');
+        }
       }
     } catch (err) {
       setError('Make sure email and password meet requirements.');

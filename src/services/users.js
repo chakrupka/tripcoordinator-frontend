@@ -1,4 +1,5 @@
 import axios from 'axios';
+import AuthApi from './auth';
 
 const BASE_URL = import.meta.env.VITE_BACKEND_URL;
 const BACKEND_URL = `${BASE_URL}/api/users`;
@@ -33,8 +34,24 @@ const fetchPublicUser = async (idToken, idToFetch) => {
   return response.data;
 };
 
+const fetchUserByEmail = async (email) => {
+  const idToken = await AuthApi.getUser().getIdToken();
+  const response = await axios.post(
+    `${BACKEND_URL}/search`,
+    { email },
+    {
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `Bearer ${idToken}`,
+      },
+    },
+  );
+  return response.data;
+};
+
 export default {
   createUser,
   fetchOwnUser,
   fetchPublicUser,
+  fetchUserByEmail,
 };

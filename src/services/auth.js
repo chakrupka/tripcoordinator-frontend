@@ -3,7 +3,10 @@ import {
   getAuth,
   onAuthStateChanged,
   signInWithEmailAndPassword,
+  signInAnonymously,
   signOut,
+  EmailAuthProvider,
+  linkWithCredential,
 } from 'firebase/auth';
 import { initializeApp } from 'firebase/app';
 
@@ -29,12 +32,25 @@ const createUser = async (email, password) => {
   return idToken;
 };
 
+const linkAnonymousUser = async (email, password) => {
+  const credential = EmailAuthProvider.credential(email, password);
+  const userCredential = await linkWithCredential(auth.currentUser, credential);
+  const idToken = await userCredential.user.getIdToken();
+  return idToken;
+};
+
 const signInUser = async (email, password) => {
   const userCredential = await signInWithEmailAndPassword(
     auth,
     email,
     password,
   );
+  const idToken = await userCredential.user.getIdToken();
+  return idToken;
+};
+
+const signInAnonymousUser = async () => {
+  const userCredential = await signInAnonymously(auth);
   const idToken = await userCredential.user.getIdToken();
   return idToken;
 };
@@ -51,7 +67,9 @@ const getUser = () => {
 
 export default {
   createUser,
+  linkAnonymousUser,
   signInUser,
+  signInAnonymousUser,
   signOutUser,
   subscribeToUser,
   getUser,

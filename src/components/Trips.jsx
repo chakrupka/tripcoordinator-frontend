@@ -3,7 +3,7 @@ import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import React, { useEffect } from 'react';
 import { useNavigate } from 'react-router';
 import useStore from '../store';
-import * as dateLib from '../libraries/date';
+import dateLib from '../libraries/date';
 
 const Trips = () => {
   const { user } = useStore((store) => store.userSlice);
@@ -16,9 +16,8 @@ const Trips = () => {
   }, [user]);
 
   const renderTripWidget = (tripDetails) => {
-    const { _id, coverUrl, tripName, location, startDate, members } =
+    const { _id, coverUrl, tripName, location, startDate, membersCount } =
       tripDetails;
-    const numMembers = members.length;
     return (
       <button
         type="button"
@@ -29,20 +28,20 @@ const Trips = () => {
         <img alt="thumbnail" src={coverUrl} />
         <div className="info">
           <div className="overview">
-            <div className="name">{tripName}</div>
-            <div className="location-date">
+            <h2 className="name">{tripName}</h2>
+            <h3 className="location-date">
               {`${location.split(',')[0]}, ${dateLib.monthString(
                 startDate,
               )} ${dateLib.yearString(startDate)}`}
-            </div>
+            </h3>
           </div>
           <div className="status">
             <div className="availability">
               &nbsp;{/* not yet implemented */}
             </div>
-            <div className="members">
-              {numMembers} member{numMembers > 1 ? 's' : ''}
-            </div>
+            <p className="members">
+              {membersCount} member{membersCount > 1 ? 's' : ''}
+            </p>
           </div>
         </div>
       </button>
@@ -52,7 +51,7 @@ const Trips = () => {
   return user ? (
     <div className="trips-screen">
       <div className="header">
-        <div className="title">My Trips</div>
+        <h1 className="title">My Trips</h1>
         <button
           type="button"
           onClick={() => navigate('/trips/newtrip')}

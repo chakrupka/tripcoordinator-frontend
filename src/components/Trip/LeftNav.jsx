@@ -1,7 +1,6 @@
-/* eslint-disable import/no-extraneous-dependencies */
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { useParams } from 'react-router';
+import { useNavigate, useParams } from 'react-router';
 import '../../style.scss';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import {
@@ -9,11 +8,24 @@ import {
   faCalendarDays,
   faMap,
   faPersonWalkingArrowRight,
+  faArrowRightToBracket,
 } from '@fortawesome/free-solid-svg-icons';
+import useStore from '../../store';
 
 const LeftNav = () => {
-  const params = useParams();
-  const { view } = params;
+  const { user, anonymous, leaveTrip } = useStore((store) => store.userSlice);
+  const { current } = useStore((store) => store.tripSlice);
+  const { view } = useParams();
+  const navigate = useNavigate();
+
+  const handleLeaveJoin = async () => {
+    if (anonymous) {
+      navigate(`/login?redirect=${current._id}`);
+    } else {
+      await leaveTrip(current._id);
+      navigate('/trips');
+    }
+  };
 
   return (
     <nav className="left-nav">
@@ -43,10 +55,22 @@ const LeftNav = () => {
           <p>Map View</p>
         </Link>
       </div>
-      <Link className="nav-item leave" to="/#">
-        <FontAwesomeIcon icon={faPersonWalkingArrowRight} />
-        <p>Leave Group</p>
-      </Link>
+      <button
+        type="button"
+        className="nav-item leave"
+        onClick={handleLeaveJoin}
+      >
+        {user === undefined ? null : (
+          <>
+            <FontAwesomeIcon
+              icon={
+                anonymous ? faArrowRightToBracket : faPersonWalkingArrowRight
+              }
+            />
+            <p>{anonymous ? 'Join Trip' : 'Leave Trip'}</p>
+          </>
+        )}
+      </button>
     </nav>
   );
 };
