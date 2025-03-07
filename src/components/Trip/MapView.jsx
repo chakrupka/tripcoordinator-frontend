@@ -129,9 +129,7 @@ const MapView = () => {
                 return (
                   <div
                     key={event.id}
-                    className={`flight-item ${
-                      isHighlighted ? 'highlighted' : ''
-                    }`}
+                    className={`flight-item ${isHighlighted ? 'picked' : ''}`}
                     onClick={() => toggleHighlight(event.userId)}
                     onKeyDown={(e) =>
                       e.key === 'Enter' && toggleHighlight(event.userId)
