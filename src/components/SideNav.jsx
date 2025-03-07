@@ -77,16 +77,34 @@
 
 /* eslint-disable import/no-extraneous-dependencies */
 import React from 'react';
-import { Link, useParams } from 'react-router-dom';
+import { Link } from 'react-router-dom';
+import { useNavigate, useParams } from 'react-router';
 import '../style.scss';
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import {
+  faPersonWalkingArrowRight,
+  faArrowRightToBracket,
+} from '@fortawesome/free-solid-svg-icons';
+import useStore from '../store';
 import CalendarIcon from './icon_components/CalendarIcon';
 import OverviewIcon from './icon_components/OverviewIcon';
 import MapIcon from './icon_components/MapIcon';
-import LeaveGroupIcon from './icon_components/LeaveGroupIcon';
+// import LeaveGroupIcon from './icon_components/LeaveGroupIcon';
 
 const LeftNav = () => {
-  // Extract the "view" parameter from the URL
+  const { user, anonymous, leaveTrip } = useStore((store) => store.userSlice);
+  const { current } = useStore((store) => store.tripSlice);
   const { view } = useParams();
+  const navigate = useNavigate();
+
+  const handleLeaveJoin = async () => {
+    if (anonymous) {
+      navigate(`/login?redirect=${current._id}`);
+    } else {
+      await leaveTrip(current._id);
+      navigate('/trips');
+    }
+  };
 
   return (
     <nav className="left-nav">
@@ -101,7 +119,7 @@ const LeftNav = () => {
               />
             </div>
           </Link>
-          <Link to="/overview" className="nav-text">
+          <Link to="./../overview" className="nav-text">
             Overview
           </Link>
         </div>
@@ -115,7 +133,7 @@ const LeftNav = () => {
               />
             </div>
           </Link>
-          <Link to="/dates" className="nav-text">
+          <Link to="./../dates" className="nav-text">
             Dates
           </Link>
         </div>
@@ -130,12 +148,12 @@ const LeftNav = () => {
               />
             </div>
           </Link>
-          <Link to="/map" className="nav-text">
+          <Link to="./../map" className="nav-text">
             Map View
           </Link>
         </div>
       </div>
-      <div className="nav-item leave">
+      {/* <div className="nav-item leave">
         <Link to="/#" className="icon-link">
           <div className="icon-wrapper">
             <LeaveGroupIcon
@@ -149,7 +167,23 @@ const LeftNav = () => {
         <Link to="/trips" className="nav-text">
           Leave Group
         </Link>
-      </div>
+      </div> */}
+      <button
+        type="button"
+        className="nav-item leave"
+        onClick={handleLeaveJoin}
+      >
+        {user === undefined ? null : (
+          <>
+            <FontAwesomeIcon
+              icon={
+                      anonymous ? faArrowRightToBracket : faPersonWalkingArrowRight
+                    }
+            />
+            <p>{anonymous ? 'Join Trip' : 'Leave Trip'}</p>
+          </>
+        )}
+      </button>
     </nav>
   );
 };

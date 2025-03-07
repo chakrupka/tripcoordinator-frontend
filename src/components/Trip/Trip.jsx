@@ -6,6 +6,7 @@ import Dates from './Dates';
 import MapView from './MapView';
 import AuthApi from '../../services/auth';
 import useStore from '../../store';
+// import LeftNav from '../SideNav';
 
 const Trip = () => {
   const { user, anonymous } = useStore((store) => store.userSlice);
@@ -88,6 +89,7 @@ const Trip = () => {
 
   return (
     <div className="trip-screen">
+      {/* {view && <LeftNav view={view} />} */}
       {view && <LeftNav view={view} />}
       {renderControlledView()}
     </div>
