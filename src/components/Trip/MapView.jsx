@@ -42,6 +42,7 @@ const fetchCoordinates = async (location) => {
   }
   return null;
 };
+
 const MapView = () => {
   const { current, getTrip } = useStore((store) => store.tripSlice);
   const { user } = useStore((store) => store.userSlice);
@@ -98,9 +99,32 @@ const MapView = () => {
       );
 
       const validFlights = (await Promise.all(mappedFlights.flat())).filter((flight) => flight !== null);
-      setFlightPaths(validFlights);
 
-      const flightEvents = validFlights.flatMap((flight) => [
+      // *** START: Added lines to remove duplicate flights
+      const uniqueFlights = [];
+      const seen = new Set();
+
+      for (const flight of validFlights) {
+        const fromTime = flight.from.time ? flight.from.time.getTime() : null;
+        const toTime = flight.to.time ? flight.to.time.getTime() : null;
+        const signature = [
+          flight.userId,
+          flight.from.name,
+          fromTime,
+          flight.to.name,
+          toTime,
+        ].join('|');
+
+        if (!seen.has(signature)) {
+          seen.add(signature);
+          uniqueFlights.push(flight);
+        }
+      }
+      // *** END: Added lines to remove duplicate flights
+
+      setFlightPaths(uniqueFlights);
+
+      const flightEvents = uniqueFlights.flatMap((flight) => [
         {
           id: `${flight.id}-dep`,
           type: 'Departure',
@@ -123,7 +147,7 @@ const MapView = () => {
 
       const sortedEvents = flightEvents.filter((event) => event.time).sort((a, b) => a.time - b.time);
       setSortedFlightEvents(sortedEvents);
-      console.log('Generated Flight Paths:', validFlights);
+      console.log('Generated Flight Paths:', uniqueFlights);
     };
 
     fetchFlightPaths();
@@ -144,13 +168,13 @@ const MapView = () => {
         <MapContainer id="mapContainer" center={[39.8283, -98.5795]} zoom={4}>
           <TileLayer url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png" />
           {current?.hotelLatitude && current?.hotelLongitude && (
-          <Marker position={[current.hotelLatitude, current.hotelLongitude]} icon={hotelIcon}>
-            <Popup>
-              <strong>🏨 {current.hotelName}</strong>
-              <br />
-              📍 Location: {current.hotelLatitude}, {current.hotelLongitude}
-            </Popup>
-          </Marker>
+            <Marker position={[current.hotelLatitude, current.hotelLongitude]} icon={hotelIcon}>
+              <Popup>
+                <strong>🏨 {current.hotelName}</strong>
+                <br />
+                📍 Location: {current.hotelLatitude}, {current.hotelLongitude}
+              </Popup>
+            </Marker>
           )}
 
           {flightPaths.map((flight) => {
@@ -169,14 +193,12 @@ const MapView = () => {
                   </Marker>
                 )}
                 {flight.from.coords && flight.to.coords && (
-                  <>
-                    <AnimatedFlightPath
-                      from={flight.from.coords}
-                      to={flight.to.coords}
-                      color={flight.color}
-                      highlighted={isHighlighted}
-                    />
-                  </>
+                  <AnimatedFlightPath
+                    from={flight.from.coords}
+                    to={flight.to.coords}
+                    color={flight.color}
+                    highlighted={isHighlighted}
+                  />
                 )}
               </React.Fragment>
             );
@@ -187,11 +209,11 @@ const MapView = () => {
       <div className="flight-sidebar">
         <h3>Schedule</h3>
         {current?.hotelName && (
-        <div className="hotel-entry">
-          <h4>🏨 Hotel Booked</h4>
-          <p><strong>{current.hotelName}</strong></p>
-          <p>📍 Location: {current.hotelLatitude}, {current.hotelLongitude}</p>
-        </div>
+          <div className="hotel-entry">
+            <h4>🏨 Hotel Booked</h4>
+            <p><strong>{current.hotelName}</strong></p>
+            <p>📍 Location: {current.hotelLatitude}, {current.hotelLongitude}</p>
+          </div>
         )}
         <div className="flight-list">
           {Object.entries(
