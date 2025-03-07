@@ -119,8 +119,10 @@ const Dates = () => {
             <Calendar tileClassName={renderGroupDates} />
           </div>
           <div className="dates-info">
-            <p>Best Dates for this Trip:</p>
-            <h2>Placeholder</h2>
+            <p>Trip Window:</p>
+            <h2>{new Date(current.startDate).toLocaleDateString('en-US', { month: 'long', day: 'numeric' })}-
+              {new Date(current.endDate).toLocaleDateString('en-US', { month: 'long', day: 'numeric' })}
+            </h2>
             <p>Availability:</p>
             {Array.from(colorMap)
               .reverse()
