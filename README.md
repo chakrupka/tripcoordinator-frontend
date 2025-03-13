@@ -1,4 +1,4 @@
-Trip Coordinator
+# TripTies
 
 [Deployed URL](https://project-trip-coordinator.onrender.com/trips)
 
