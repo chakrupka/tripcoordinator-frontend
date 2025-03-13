@@ -21,7 +21,10 @@ const LeftNav = () => {
   const handleLeaveJoin = async () => {
     if (anonymous) {
       navigate(`/login?redirect=${current._id}`);
-    } else {
+    } else if (
+      // eslint-disable-next-line no-alert
+      window.confirm('Are you sure you want to leave this trip?')
+    ) {
       await leaveTrip(current._id);
       navigate('/trips');
     }

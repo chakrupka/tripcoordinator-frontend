@@ -124,6 +124,24 @@ const createFlightSlice = (set, get) => ({
       throw err;
     }
   },
+  setFlightPaths: (paths) => {
+    set(
+      ({ flightSlice }) => {
+        flightSlice.flightPaths = paths;
+      },
+      false,
+      'trip/setTrip',
+    );
+  },
+  setSortedFlightEvents: (events) => {
+    set(
+      ({ flightSlice }) => {
+        flightSlice.sortedFlightEvents = events;
+      },
+      false,
+      'trip/setTrip',
+    );
+  },
 });
 
 export default createFlightSlice;
