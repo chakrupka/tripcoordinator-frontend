@@ -4,6 +4,10 @@ import '../../style.scss';
 
 const ProgressBar = ({ current }) => {
   if (!current) return null;
+  const allUsersEnteredDates = current.members.every(
+    (member) => member.availability?.length > 0,
+  );
+
   const allUsersBookedArrival = current.members.every(
     (member) => member.flights?.arrival?.length > 0,
   );
@@ -14,16 +18,18 @@ const ProgressBar = ({ current }) => {
     typeof current.hotelName === 'string' && current.hotelName.trim() !== '';
 
   let step = -1;
-  if (allUsersBookedArrival) step = 0;
-  if (allUsersBookedArrival && allUsersBookedDeparture) step = 1;
-  if (allUsersBookedArrival && allUsersBookedDeparture && hotelBooked) step = 2;
-  if (step === 2) {
-    step = 3;
+  if (allUsersEnteredDates) step = 0;
+  if (allUsersBookedArrival) step = 1;
+  if (allUsersBookedArrival && allUsersBookedDeparture) step = 2;
+  if (allUsersBookedArrival && allUsersBookedDeparture && hotelBooked) step = 3;
+  if (step === 3) {
+    step = 4;
   }
 
   return (
     <Stepper
       steps={[
+        { label: 'All Dates Are Entered' },
         { label: 'All Arrival Flights Booked' },
         { label: 'All Departure Flights Booked' },
         { label: 'Hotel Booked' },

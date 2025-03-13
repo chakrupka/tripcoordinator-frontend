@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useRef, useState } from 'react';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import {
   faArrowLeft,
@@ -24,14 +24,33 @@ const CreateTrip = () => {
     endDate: new Date(),
     coverUrl: '',
   });
+  const [error, setError] = useState(null);
+  const errorTimeoutRef = useRef(null);
+
+  const flashError = (errorMessage) => {
+    setError(errorMessage);
+    if (errorTimeoutRef.current) {
+      clearTimeout(errorTimeoutRef.current);
+    }
+    errorTimeoutRef.current = setTimeout(() => {
+      setError(null);
+    }, 2000);
+  };
 
   const handleCreateTrip = async (e) => {
-    // need to do better error handling / form verification here
-
     e.preventDefault();
+    if (tripDetails.startDate > tripDetails.endDate) {
+      flashError('The trip must be at least one day long!');
+      return;
+    }
     try {
-      const coverImgUrl = await uploadImage(img.file);
-      const trip = await createTrip({ ...tripDetails, coverUrl: coverImgUrl });
+      const coverImgUrl = img
+        ? await uploadImage(img.file)
+        : 'https://tripcoordinator.s3.amazonaws.com/marco-tjokro-n1QrBjI5lVA-unsplash.jpg';
+      const trip = await createTrip({
+        ...tripDetails,
+        coverUrl: coverImgUrl,
+      });
       setTripUrl(
         `${window.location.origin}/trips/${trip._id}/overview?sharing=true`,
       );
@@ -96,7 +115,7 @@ const CreateTrip = () => {
             <input
               type="text"
               name="Destination"
-              placeholder="Enter a destination"
+              placeholder="Enter a destination (e.g. London, England)"
               value={tripDetails.location}
               onChange={(e) =>
                 setTripDetails({ ...tripDetails, location: e.target.value })
@@ -121,6 +140,7 @@ const CreateTrip = () => {
               Create Trip
             </button>
           </form>
+          {error && <p className="create-trip-error">{error}</p>}
         </div>
         <div
           className={

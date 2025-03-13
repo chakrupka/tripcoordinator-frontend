@@ -8,6 +8,9 @@ import dateLib from '../libraries/date';
 const Trips = () => {
   const { user } = useStore((store) => store.userSlice);
   const { setTrip } = useStore((store) => store.tripSlice);
+  const { setFlightPaths, setSortedFlightEvents } = useStore(
+    (store) => store.flightSlice,
+  );
   const navigate = useNavigate();
 
   useEffect(() => {
@@ -15,6 +18,8 @@ const Trips = () => {
       navigate('/');
     } else if (user) {
       setTrip(null);
+      setFlightPaths([]);
+      setSortedFlightEvents([]);
     }
   }, [user]);
 

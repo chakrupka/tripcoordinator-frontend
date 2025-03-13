@@ -50,7 +50,7 @@ const SignUp = () => {
         }
       }
     } catch (err) {
-      setError('Make sure email and password meet requirements.');
+      setError('That email already exists');
     }
   };
 
