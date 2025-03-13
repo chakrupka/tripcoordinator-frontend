@@ -17,10 +17,10 @@ const Dates = () => {
 
   // Adding key-value pairs
   colorMap.set(0, ['least-viable', 'No members available', 'white']);
-  colorMap.set(1, ['somewhat-viable', 'Some members available', '#af4c4c']);
-  colorMap.set(2, ['medium-viable', 'Half of members available', '#af9e4c']);
-  colorMap.set(3, ['fairly-viable', 'Most members available', '#91af4c']);
-  colorMap.set(4, ['most-viable', 'All members available', '#4caf50']);
+  colorMap.set(1, ['somewhat-viable', 'Some members available', '#ffa500']);
+  colorMap.set(2, ['medium-viable', 'Half of members available', '#ffdd00']);
+  colorMap.set(3, ['fairly-viable', 'Most members available', '#d4ff00']);
+  colorMap.set(4, ['most-viable', 'All members available', '#00ff00']);
 
   useEffect(() => {
     if (user && current === null) {
@@ -40,8 +40,6 @@ const Dates = () => {
   }, [params.tripId, current, user]);
 
   const handleUpdateDates = async (e) => {
-    // need to do better error handling / form verification here
-
     e.preventDefault();
     try {
       await updateDates(params.tripId, { selectedDates });
@@ -116,41 +114,24 @@ const Dates = () => {
             )}
           </div>
           <div className="dates-info">
-            <p>Trip Window:</p>
-            <h2>
-              {new Date(current.startDate).toLocaleDateString('en-US', {
-                month: 'long',
-                day: 'numeric',
-              })}
-              -
-              {new Date(current.endDate).toLocaleDateString('en-US', {
-                month: 'long',
-                day: 'numeric',
-              })}
-            </h2>
             <p>Availability:</p>
             {Array.from(colorMap)
               .reverse()
               .map(([key, value]) => (
                 <div className="availabilities" key={key}>
                   <p
-                    style={{
-                      display: 'inline-block',
-                      width: '20px',
-                      height: '20px',
-                      borderRadius: '50%',
-                      backgroundColor: value[2],
-                      marginRight: '5px',
-                    }}
-                  />
-                  <p>{value[1]}</p>
+                    className="color-key"
+                    style={{ backgroundColor: value[2] }}
+                  >
+                    {value[1]}
+                  </p>
                 </div>
               ))}
             <p>Members:</p>
             {current.members.map((member) => (
               <div className="availabilities" key={member._id}>
                 <span>{member.profile.firstName}</span>
-                {member.profile._id === user._id ? (
+                {member.profile._id === (user && user._id) ? (
                   <button onClick={handleEdit} type="button">
                     Edit your dates
                   </button>
@@ -187,39 +168,16 @@ const Dates = () => {
           <div className="dates-info">
             <h2 className="your-dates">Your Dates</h2>
             <p>Availability:</p>
-            <div className="availabilities">
-              <p
-                style={{
-                  display: 'inline-block',
-                  width: '20px',
-                  height: '20px',
-                  border: '1px solid black',
-                  borderRadius: '50%',
-                  backgroundColor: '#4caf50',
-                  marginRight: '5px',
-                }}
-              />
-              <p>You are available</p>
+            <div className="user-availabilities">
+              <p id="available">You are available</p>
+              <p id="not-available">You are not available</p>
             </div>
-            <div className="availabilities">
-              <p
-                style={{
-                  display: 'inline-block',
-                  width: '20px',
-                  height: '20px',
-                  border: '1px solid black',
-                  borderRadius: '50%',
-                  backgroundColor: 'white',
-                  marginRight: '5px',
-                }}
-              />
-              <p>You are not available</p>
-            </div>
+            <div className="availabilities" />
             <p>Members:</p>
             {current.members.map((member) => (
               <div className="availabilities" key={member._id}>
                 <span>{member.profile.firstName}</span>
-                {member.profile._id === user._id ? (
+                {member.profile._id === (user && user._id) ? (
                   <span className="selecting">Selecting...</span>
                 ) : (
                   <p>

@@ -513,6 +513,10 @@ nav {
           padding: 0.5rem;
           width: 100%;
           margin: 1rem 0;
+
+          &::placeholder {
+            @include fontQuestrial($white-grey, normal);
+          }
         }
 
         input,
@@ -538,6 +542,10 @@ nav {
             background-color: $orange-dark;
           }
         }
+      }
+
+      .create-trip-error {
+        @include fontNunito($orange, bold);
       }
     }
 
@@ -927,6 +935,17 @@ nav {
 
             &:hover {
               background-color: $white-soft;
+            }
+
+            span {
+              display: flex;
+              justify-content: space-between;
+
+              svg {
+                color: grey;
+                padding-top: 2px;
+                width: fit-content;
+              }
             }
 
             p {
@@ -1354,6 +1373,7 @@ nav {
       border-radius: 12px;
       cursor: pointer;
       transition: all 0.2s ease;
+      margin-bottom: 0.75rem;
 
       &:hover {
         background-color: #124d88;
@@ -1391,27 +1411,56 @@ nav {
 
       span.selecting {
         color: orange;
+        margin-bottom: 0.75rem;
       }
 
       p {
         font-weight: bold;
         font-size: large;
         border: none;
+        margin-top: 0.75rem;
+        margin-bottom: 0.75rem;
       }
 
       button {
-        background-color: orange;
+        background-color: $blue;
         border: none;
         padding: 12px;
+        margin-bottom: 0.75rem;
         border-radius: 12px;
         @include fontNunito($black, 600);
+        color: white;
+        transition: transform 0.25s;
       }
 
       button:hover {
         cursor: pointer;
         color: white;
         transform: scale(1.05);
-        transition: transform 0.25s;
+      }
+
+      .color-key {
+        text-align: center;
+        border-radius: 10px;
+        padding: 0.5rem 0.5rem;
+        width: 100%;
+      }
+    }
+
+    .user-availabilities {
+      width: 100%;
+      text-align: center;
+
+      #available {
+        background-color: #00ff00;
+        border-radius: 10px;
+        padding: 0.5rem 0.5rem;
+      }
+
+      #not-available {
+        background-color: #ffffff;
+        border-radius: 10px;
+        padding: 0.5rem 0.5rem;
       }
     }
 
@@ -1427,7 +1476,7 @@ nav {
   }
 
   button.dates-submit {
-    margin-top: 20px;
+    margin: 20px 0;
     background-color: $blue-dark;
     @include fontNunito($white, 600);
     font-size: 1.25rem;
@@ -1510,25 +1559,22 @@ nav {
 
 .selected,
 .most-viable {
-  // background-color: #4caf50 !important;
-  background: radial-gradient(circle, #1f9723, #4caf50) !important;
+  background-color: #00ff00 !important;
   color: white !important;
 }
 
 .fairly-viable {
-  // background-color: #91af4c !important;
-  background: radial-gradient(circle, #91af4c, #a8c95c) !important;
+  background-color: #d4ff00 !important;
   color: white !important;
 }
 
 .medium-viable {
-  // background-color: #af9e4c !important;
-  background: radial-gradient(circle, #af9e4c, #cab85b) !important;
+  background-color: #ffdd00 !important;
   color: white !important;
 }
 
 .somewhat-viable {
-  background-color: radial-gradient(circle, #af4c4c, #c86a6a) !important;
+  background: #ffa500 !important;
   color: white !important;
 }
 

@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { useNavigate, useParams } from 'react-router';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faUserPlus } from '@fortawesome/free-solid-svg-icons';
+import { faEdit, faUserPlus } from '@fortawesome/free-solid-svg-icons';
 import useStore from '../../store';
 import ProgressBar from './ProgressBar';
 import AddFlightModal from './AddFlightModal';
@@ -129,7 +129,14 @@ const Overview = () => {
           openFlightModal(member, type, user && member.profile._id === user._id)
         }
       >
-        {`${type.charAt(0).toUpperCase() + type.slice(1)}`}:{' '}
+        <span>
+          {`${type.charAt(0).toUpperCase() + type.slice(1)}`}:
+          {user && member.profile._id === user._id ? (
+            <FontAwesomeIcon icon={faEdit} />
+          ) : (
+            <div />
+          )}
+        </span>
         {renderFlightInfo(member, type)}
       </button>
     );
