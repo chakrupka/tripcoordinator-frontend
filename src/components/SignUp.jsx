@@ -26,6 +26,11 @@ const SignUp = () => {
       return;
     }
 
+    if (userDetails.password.length < 6) {
+      setError('Passwords must be at least 6 characters');
+      return;
+    }
+
     try {
       if (searchParams.get('redirect')) {
         const user = await convertAnonymousUser(
@@ -50,7 +55,9 @@ const SignUp = () => {
         }
       }
     } catch (err) {
-      setError('That email already exists');
+      setError(
+        'Make sure the email and password are valid and not already linked to an existing account',
+      );
     }
   };
 
