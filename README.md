@@ -21,6 +21,8 @@ Backend: Express.js, Firebase, MongoDB, Mongoose
 
 - To connect to the deployed backend, include a vite variable `VITE_BACKEND_URL=https://project-api-trip-coordinator.onrender.com`
 - To connect to the local backend, instead set vite variable `VITE_BACKEND_URL = 'http://localhost:9090'`
+- To enable flight lookup, add vite variable `VITE_API_KEY=60b11aba6b3873c7e024af5dc5fa4716`
+  - Sometimes the api key breaks. Use backup `79d9fb0050978f5826c8b1c52a4ec2c0`if not working.
 
 5. Run `npm run dev`
 
