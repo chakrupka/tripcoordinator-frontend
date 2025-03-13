@@ -8,6 +8,8 @@ The TripTies app is designed to help you get your trip off the ground. Our app e
 
 [More information and demos can be found here!](https://www.notion.so/brunchlabs/ea26acd6e0e7496dace6cf48a0ed63aa?v=7b295dc7436d4af0b2e86e48facf7145&p=1b38bd7f678780ac8240f32fcaf6e497&pm=c)
 
+[Some flights for demoing / testing](https://oil-broker-a80.notion.site/TripTies-Example-Flights-1af3ca485cec80968cf9ce13d0d5984e)
+
 ## Architecture
 
 The frontend was built using Vite using React + JavaScript. The following external libraries / modules were used:
