@@ -653,6 +653,10 @@ nav {
     .disable-pointer {
       height: 100%;
       width: 100%;
+
+      .trip-container {
+        padding-top: 3.7rem;
+      }
     }
 
     .trip-sign-up {
