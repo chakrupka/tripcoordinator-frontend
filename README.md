@@ -1,6 +1,6 @@
 # TripTies
 
-[Deployed URL](https://project-trip-coordinator.onrender.com/trips)
+[Deployed URL](https://project-trip-coordinator.onrender.com/)
 
 ![Team Photo](https://github.com/user-attachments/assets/1bc7dd95-9a44-4531-a615-6a86f4e7dac8)
 
