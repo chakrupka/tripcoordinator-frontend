@@ -1,24 +1,27 @@
-Trip Coordinator
+![Team Photo](https://github.com/user-attachments/assets/1bc7dd95-9a44-4531-a615-6a86f4e7dac8)
+
+# TripTies
 
 [Deployed URL](https://project-trip-coordinator.onrender.com/trips)
-
-![Team Photo](https://github.com/user-attachments/assets/1bc7dd95-9a44-4531-a615-6a86f4e7dac8)
 
 The TripTies app is designed to help you get your trip off the ground. Our app easily allows you to input your destination and trip window and see when your trip companions are available. From there, you can enter flight information and track when and from where people will arrive to your shared destination. TripTies is the app to help you turn your vacation ideas into a reality.
 
 ## Architecture
 
 Frontend: React, Sass CSS, FontAwesome, Vite
+
 Backend: Express.js, Firebase, MongoDB, Mongoose
 
 ## Setup
 
-### Installation
+### Installation and Local Deployment
 
 1. Run `npm install`
 2. Create a .env file
-3. To connect to the deployed backend, include a vite variable `VITE_BACKEND_URL=https://project-api-trip-coordinator.onrender.com`
-4. To connect to the local backend, instead set vite variable `VITE_BACKEND_URL = 'http://localhost:9090'`
+
+- To connect to the deployed backend, include a vite variable `VITE_BACKEND_URL=https://project-api-trip-coordinator.onrender.com`
+- To connect to the local backend, instead set vite variable `VITE_BACKEND_URL = 'http://localhost:9090'`
+
 5. Run `npm run dev`
 
 ### Image Upload
@@ -59,10 +62,6 @@ I also recommend adding the following rules to your VSCode settings.json file if
 "prettier.trailingComma": "all",
 "prettier.singleQuote": true,
 ```
-
-## Deployment
-
-TODO: how to deploy the project
 
 ## Authors
 
